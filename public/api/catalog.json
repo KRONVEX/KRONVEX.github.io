@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-14T22:51:02.880Z",
+  "generatedAt": "2026-12-14T22:59:13.711Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -998,172 +998,6 @@
       "sha256": "e1fc3c2a79f1a7b85697cea5f3a751762a91d938cb4afbf6b8a2cb8397d20dcc",
       "zeroDeps": true,
       "contentPreview": "---\nname: careerpilot-engine\ndescription: Local-First AI Job-Search, Posting-Guard Prompt-Injection Firewall, Weighted A-H Fit Evaluator, Zero-Fabrication ATS-CV Auditor, STAR+R Interview Prep & Offline Pipeline OS ($0 LLM, 0 deps). Use when evaluating job postings, ranking roles, tailoring CVs or cover letters, checking ATS hygiene, prepping interviews, analyzing rejection/upskill gaps, negotiating offers, or tracking job applications.\n---\n\n# CareerPilot Engine v1.0 — Signal-Over-Volume Career OS\n\n> **6 Iron Invariants (Never Violate):**\n> 1. **Human-in-the-Loop (HITL)**: Never auto-submit ap"
-    },
-    {
-      "id": "skill-quant-signal",
-      "slug": "kronvex-quant-signal-analyst",
-      "name": "Quant Signal & Macro Analyst",
-      "category": "Market Intelligence",
-      "version": "1.0.0",
-      "summary": "Structured financial telemetry, volatility regime classification, and macro catalyst synthesis.",
-      "description": "Equips AI coding and research agents with disciplined quantitative workflows: separating verified data from speculation, structuring options/macro regimes, and generating reproducible Python analytics.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Cursor",
-        "Gemini CLI"
-      ],
-      "tags": [
-        "quant",
-        "macro",
-        "python",
-        "telemetry"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-quant-signal-analyst\ndescription: Structured quantitative finance and macro signal analysis workflow engineered by KRONVEX.\n---\n\n# KRONVEX Quant Signal & Macro Analyst\n\n## Core Principles\n1. **Signal Over Noise:** Separate raw verified numerical series from narrative commentary.\n2. **Explicit Uncertainty:** Always report timestamps, data sources, sample windows, and fallback assumptions.\n3. **Reproducible Math:** Emit runnable Python scripts for every metric (volatility, drawdowns, EMA, z-scores).\n\n## Execution Workflow\n1. Validate input tickers, timeframes, and missing-bar h"
-    },
-    {
-      "id": "skill-cross-platform",
-      "slug": "kronvex-cross-platform-architect",
-      "name": "Cross-Platform Systems Architect",
-      "category": "Cross-Platform",
-      "version": "1.0.0",
-      "summary": "Blueprints unified Web, Windows, and Android apps with shared contracts and zero-bloat builds.",
-      "description": "Guides AI agents to design clean cross-platform codebases across React/TypeScript, Flutter, and Rust with strict type boundaries, offline resilience, and automated release pipelines.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Cursor",
-        "Gemini CLI"
-      ],
-      "tags": [
-        "typescript",
-        "flutter",
-        "windows",
-        "android"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-cross-platform-architect\ndescription: Blueprint and verify production cross-platform apps across Web, Windows, and Android.\n---\n\n# KRONVEX Cross-Platform Systems Architect\n\n## Architecture Standards\n- Keep domain logic and data contracts platform-agnostic.\n- Design offline-first local persistence before adding remote sync.\n- Enforce deterministic builds with SHA-256 checksum generation for every Windows (.exe/.msi) and Android (.apk) artifact.\n\n## Verification Checklist\n1. Type-check and lint pass with zero warnings.\n2. Responsive UI verified at 375px mobile, 1024px tablet, a"
-    },
-    {
-      "id": "skill-mission-ai-eval",
-      "slug": "kronvex-mission-ai-evaluator",
-      "name": "Mission-Critical AI Evaluator",
-      "category": "Mission-Critical AI",
-      "version": "1.0.0",
-      "summary": "Deterministic evaluation harness, hallucination guardrails, and latency benchmarking for production AI.",
-      "description": "Ensures every LLM prompt, RAG pipeline, or local ONNX/GGUF model passes automated accuracy, JSON-schema strictness, latency, and adversarial edge-case gates before shipping.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Cursor",
-        "Gemini CLI"
-      ],
-      "tags": [
-        "ai-eval",
-        "guardrails",
-        "onnx",
-        "gguf"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-mission-ai-evaluator\ndescription: Build deterministic evaluation harnesses and reliability guardrails for production AI models.\n---\n\n# KRONVEX Mission-Critical AI Evaluator\n\n## Reliability Mandate\nNever deploy a prompt or model change based on subjective vibes alone.\n\n## Required Evaluation Gates\n1. **Schema Conformance:** 100% valid JSON/typed output under malformed and edge-case inputs.\n2. **Latency Budget:** Track time-to-first-token (TTFT) and tokens/sec across target hardware tiers.\n3. **Failure Mode Fallback:** Explicitly verify timeout, offline, and low-confidence abst"
-    },
-    {
-      "id": "skill-local-llm-optimizer",
-      "slug": "kronvex-local-llm-optimizer",
-      "name": "Local LLM & WebGPU Optimizer",
-      "category": "Mission-Critical AI",
-      "version": "1.0.0",
-      "summary": "Quantization selection, GGUF/ONNX export, and browser WebGPU deployment engineering.",
-      "description": "Helps engineers convert PyTorch checkpoints into fast GGUF and ONNX-WebGPU artifacts with optimal quantization tradeoffs for consumer laptops and mobile devices.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Cursor"
-      ],
-      "tags": [
-        "webgpu",
-        "onnx",
-        "quantization",
-        "edge-ai"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-local-llm-optimizer\ndescription: Optimize and quantize neural models for local GGUF, llama.cpp, and browser WebGPU execution.\n---\n\n# KRONVEX Local LLM & WebGPU Optimizer\n\n## Optimization Flow\n1. Choose quantization tier by target RAM/VRAM budget (`Q4_K_M` default for 8GB consumer devices, `Q8_0` for high-precision workstations).\n2. Export clean ONNX graphs with `q4f16` weights for zero-server browser inference via WebGPU.\n3. Measure perplexity delta and token throughput before publishing to Hugging Face Hub.\n"
-    },
-    {
-      "id": "skill-security-hardener",
-      "slug": "kronvex-security-hardener",
-      "name": "Zero-Trust Security Hardener",
-      "category": "Security & DevOps",
-      "version": "1.0.0",
-      "summary": "Secret hygiene, supply-chain pinning, CSP headers, and static-site security auditing.",
-      "description": "Audits repositories, GitHub Actions workflows, and frontend bundles for leaked tokens, unpinned actions, XSS vectors, and insecure release pipelines.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Cursor",
-        "Gemini CLI"
-      ],
-      "tags": [
-        "security",
-        "github-actions",
-        "csp",
-        "audit"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-security-hardener\ndescription: Audit codebases, GitHub Actions workflows, and release pipelines for security vulnerabilities.\n---\n\n# KRONVEX Zero-Trust Security Hardener\n\n## Non-Negotiable Checks\n1. **Least-Privilege Workflows:** Explicitly scope `permissions:` on every GitHub Actions job.\n2. **Zero Embedded Secrets:** Never bundle private API keys into static client JS or public SVGs.\n3. **Artifact Integrity:** Publish SHA-256 checksums alongside every downloadable binary and model checkpoint.\n"
-    },
-    {
-      "id": "skill-release-automator",
-      "slug": "kronvex-github-release-automator",
-      "name": "Zero-Cost Release Automator",
-      "category": "Engineering",
-      "version": "1.0.0",
-      "summary": "Automates GitHub Releases, SHA-256 manifests, and live GitHub Pages catalog synchronization.",
-      "description": "Connects repository tags to automated cross-platform builds, checksum manifests, and scheduled static-site metadata refreshes with zero server infrastructure.",
-      "compatibleAgents": [
-        "Antigravity",
-        "Claude Code",
-        "Gemini CLI"
-      ],
-      "tags": [
-        "ci-cd",
-        "releases",
-        "github-pages",
-        "automation"
-      ],
-      "repoUrl": null,
-      "downloadUrl": null,
-      "packageSize": null,
-      "fileCount": null,
-      "sha256": null,
-      "zeroDeps": false,
-      "contentPreview": "---\nname: kronvex-github-release-automator\ndescription: Automate semantic GitHub Releases, checksum generation, and static site catalog syncing.\n---\n\n# KRONVEX Zero-Cost Release Automator\n\n## Distribution Pattern\n- Host binaries (Windows .exe/.msi, Android .apk) on **GitHub Releases**.\n- Host large AI weights (GGUF, ONNX, Safetensors) on **Hugging Face Hub**.\n- Sync metadata into static JSON via scheduled GitHub Actions so GitHub Pages stays fast, lightweight, and $0 forever.\n"
     }
   ],
   "services": [
@@ -1311,7 +1145,7 @@
       "title": "Modular AI Agent Skills Marketplace & .ZIP Composer",
       "category": "AI Core",
       "metrics": {
-        "curatedSkills": 18,
+        "curatedSkills": 12,
         "initialBundleImpact": "0 KB (Lazy)",
         "compatibleRuntimes": "4+"
       },
