@@ -4,15 +4,22 @@ import {
   Check,
   Copy,
   Download,
+  ExternalLink,
+  FolderGit2,
+  GitBranch,
+  Layers,
   Monitor,
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Terminal,
 } from 'lucide-react';
-import { KRONVEX_APPS } from '../data/catalog';
+import { KRONVEX_APPS, KRONVEX_GITHUB_PROJECTS } from '../data/catalog';
 import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
 import { useI18n } from '../i18n/I18nContext';
-import type { DetectedHardware, PlatformType } from '../types/kronvex';
+import type { DetectedHardware, KronvexGithubProject, PlatformType } from '../types/kronvex';
+
+const GITHUB_CATEGORIES = ['All', 'AI Academy', 'Golden Template', 'Core Tool'] as const;
 
 interface AppsPageProps {
   hardware: DetectedHardware;
@@ -21,7 +28,13 @@ interface AppsPageProps {
 export function AppsPage({ hardware }: AppsPageProps) {
   const { t } = useI18n();
   const [filter, setFilter] = useState<'all' | PlatformType>('all');
+  const [ghCategory, setGhCategory] = useState<(typeof GITHUB_CATEGORIES)[number]>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const filteredGithubProjects = useMemo(() => {
+    if (ghCategory === 'All') return KRONVEX_GITHUB_PROJECTS;
+    return KRONVEX_GITHUB_PROJECTS.filter((p: KronvexGithubProject) => p.category === ghCategory);
+  }, [ghCategory]);
 
   const filteredApps = useMemo(() => {
     if (filter === 'all') return KRONVEX_APPS;
@@ -72,6 +85,158 @@ export function AppsPage({ hardware }: AppsPageProps) {
           </div>
         </div>
       </div>
+
+      {/* Dedicated Section: Open-Source GitHub Projects & Golden Templates */}
+      <section id="github-projects" className="space-y-8 pt-2">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-300/80 dark:border-slate-800 pb-5">
+          <div className="space-y-2 max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-emerald-700 dark:text-emerald-300">
+              <FolderGit2 className="w-4 h-4" />
+              <span>KRONVEX GITHUB · OPEN-SOURCE PROJECTS &amp; GOLDEN TEMPLATES ({KRONVEX_GITHUB_PROJECTS.length})</span>
+            </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-black dark:text-white tracking-tight">
+              Open-Source GitHub Repositories
+            </h2>
+            <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+              Live public repositories on{' '}
+              <a
+                href="https://github.com/KRONVEX"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-sky-700 dark:text-sky-300 underline hover:text-emerald-500"
+              >
+                github.com/KRONVEX
+              </a>{' '}
+              — download any project directly as <code className="font-mono">.zip</code>, launch from a GitHub Template, or clone locally.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            {GITHUB_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setGhCategory(cat)}
+                className={`pb-1.5 text-xs font-mono font-bold border-b-2 transition ${
+                  ghCategory === cat
+                    ? 'border-emerald-500 text-black dark:text-white'
+                    : 'border-transparent text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                }`}
+              >
+                {cat === 'All' ? `All (${KRONVEX_GITHUB_PROJECTS.length})` : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+          {filteredGithubProjects.map((project, idx) => {
+            const cloneKey = `clone-${project.id}`;
+            return (
+              <ScrollReveal key={project.id} delayMs={(idx % 3) * 55} className="h-full">
+                <div
+                  className={`h-full pt-5 border-t-2 flex flex-col justify-between gap-5 transition-colors ${
+                    project.featured
+                      ? 'border-emerald-500'
+                      : project.category === 'Golden Template'
+                        ? 'border-sky-500/70 hover:border-emerald-500'
+                        : 'border-indigo-500/60 hover:border-sky-500'
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                      <span className="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
+                        {project.category === 'Golden Template' ? (
+                          <Layers className="w-3.5 h-3.5" />
+                        ) : (
+                          <GitBranch className="w-3.5 h-3.5" />
+                        )}
+                        {project.category}
+                      </span>
+                      <span className="text-slate-700 dark:text-slate-300">{project.license}</span>
+                    </div>
+
+                    <div>
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-black dark:text-white">
+                        {project.name}
+                      </h3>
+                      <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-0.5">
+                        KRONVEX/{project.repo}
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800/90 text-[10px] font-mono text-slate-900 dark:text-slate-200"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-300/60 dark:border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <a
+                        href={project.zipUrl}
+                        className="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download .ZIP</span>
+                      </a>
+
+                      {project.templateUrl && (
+                        <a
+                          href={project.templateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-bold inline-flex items-center gap-1 transition"
+                        >
+                          <span>Use Template</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => copyHash(cloneKey, `git clone ${project.repoUrl}.git`)}
+                        className="p-2 rounded-full border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-sky-500 transition"
+                        title={`Copy: git clone ${project.repoUrl}.git`}
+                        aria-label={`Copy git clone command for ${project.repo}`}
+                      >
+                        {copiedId === cloneKey ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        ) : (
+                          <Terminal className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-full border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-emerald-500 hover:text-emerald-500 transition"
+                        title={`Open ${project.repo} on GitHub`}
+                        aria-label={`Open ${project.name} on GitHub`}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Clean Minimalist Filter Bar */}
       <div className="flex flex-wrap items-center gap-6 border-b border-slate-300/80 dark:border-slate-800 pb-3">

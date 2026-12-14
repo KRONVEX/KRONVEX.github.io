@@ -90,6 +90,21 @@ export interface KronvexSkill {
   featured?: boolean;
 }
 
+export interface KronvexGithubProject {
+  id: string;
+  repo: string;
+  name: string;
+  category: 'AI Academy' | 'Golden Template' | 'Core Tool';
+  description: string;
+  stack: string[];
+  license: string;
+  repoUrl: string;
+  zipUrl: string;
+  templateUrl?: string;
+  liveUrl?: string;
+  featured?: boolean;
+}
+
 export interface RoadmapPhase {
   phase: string;
   title: string;

@@ -1,4 +1,4 @@
-import type { KronvexApp, KronvexModel, KronvexSkill, RoadmapPhase } from '../types/kronvex';
+import type { KronvexApp, KronvexGithubProject, KronvexModel, KronvexSkill, RoadmapPhase } from '../types/kronvex';
 import publishedSkillsPayload from './published-skills.json';
 
 export const KRONVEX_SKILLS_BUNDLE = {
@@ -562,6 +562,152 @@ export const KRONVEX_MODELS: KronvexModel[] = [
 ];
 
 export const KRONVEX_SKILLS: KronvexSkill[] = publishedSkillsPayload.skills as KronvexSkill[];
+
+export const KRONVEX_GITHUB_PROJECTS: KronvexGithubProject[] = [
+  {
+    id: 'gh-ai-for-beginners',
+    repo: 'kronvex-ai-for-beginners',
+    name: 'KRONVEX AI for Beginners',
+    category: 'AI Academy',
+    description:
+      'Flagship open-source AI engineering curriculum: 6 tracks, 24 bilingual (EN/AR) modules, 6 interactive $0 browser labs (Tokenizer, Perceptron, Hybrid RRF RAG, Code-Mode MCP, Red-Team Firewall, Edge VRAM), and standalone Python 3.15 zero-dep labs.',
+    stack: ['React 19', 'TypeScript', 'Python 3.15', 'RAG & MCP', '6-Lang RTL'],
+    license: 'Apache-2.0',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-ai-for-beginners',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-ai-for-beginners/archive/refs/heads/main.zip',
+    featured: true,
+  },
+  {
+    id: 'gh-template-ai',
+    repo: 'kronvex-template-ai',
+    name: 'KRONVEX Template — AI & MCP',
+    category: 'Golden Template',
+    description:
+      'Production-ready AI application & Code-Mode MCP server starter with built-in evaluation harness (8/8 eval suite), security guardrails, Dockerfile, and 100/100 NexusMCP & InfraPulse readiness.',
+    stack: ['TypeScript', 'MCP', 'AI Eval Harness', 'Docker', 'Vitest'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-ai',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-ai/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-ai/generate',
+  },
+  {
+    id: 'gh-template-saas',
+    repo: 'kronvex-template-saas',
+    name: 'KRONVEX Template — Full-Stack SaaS',
+    category: 'Golden Template',
+    description:
+      'Zero-bloat production SaaS starter engineered for multi-tenant architecture, strict TypeScript contracts, automated CI gates, and security-first deployment.',
+    stack: ['TypeScript', 'SaaS Core', 'PostgreSQL', 'CI/CD', 'Security Gates'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-saas',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-saas/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-saas/generate',
+  },
+  {
+    id: 'gh-template-web',
+    repo: 'kronvex-template-web',
+    name: 'KRONVEX Template — Edge Web',
+    category: 'Golden Template',
+    description:
+      'High-speed static & edge web application starter optimized for 100/100 Lighthouse performance, clean SEO/GEO metadata, and zero-server hosting.',
+    stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'SEO / GEO'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-web',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-web/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-web/generate',
+  },
+  {
+    id: 'gh-template-desktop',
+    repo: 'kronvex-template-desktop',
+    name: 'KRONVEX Template — Rust Desktop',
+    category: 'Golden Template',
+    description:
+      'Lightweight cross-platform desktop application template powered by a Rust backend and typed frontend for small binaries and low RAM overhead.',
+    stack: ['Rust', 'Tauri', 'TypeScript', 'Windows / macOS / Linux'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-desktop',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-desktop/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-desktop/generate',
+  },
+  {
+    id: 'gh-template-mobile',
+    repo: 'kronvex-template-mobile',
+    name: 'KRONVEX Template — Expo Mobile',
+    category: 'Golden Template',
+    description:
+      'Production-ready Expo + TypeScript starter for iOS and Android with strict typing, clean navigation structure, and automated CI verification.',
+    stack: ['Expo', 'React Native', 'TypeScript', 'Android / iOS'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-mobile',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-mobile/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-mobile/generate',
+  },
+  {
+    id: 'gh-template-cloud',
+    repo: 'kronvex-template-cloud',
+    name: 'KRONVEX Template — Cloud Native',
+    category: 'Golden Template',
+    description:
+      'Cloud-native backend starter with hardened multi-stage Dockerfiles, Kubernetes/Terraform readiness, health probes, and zero-downtime deployment patterns.',
+    stack: ['Docker', 'Kubernetes', 'Terraform', 'Cloud Run', 'CI/CD'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-cloud',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-cloud/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-cloud/generate',
+  },
+  {
+    id: 'gh-template-ui',
+    repo: 'kronvex-template-ui',
+    name: 'KRONVEX Template — UI Design System',
+    category: 'Golden Template',
+    description:
+      'Accessible WCAG 2.2 design-token & component library starter built with zero heavy runtime dependencies, optical surfaces, and smooth CSS motion.',
+    stack: ['Design Tokens', 'WCAG 2.2', 'CSS', 'TypeScript', 'Zero-GPU'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-template-ui',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-template-ui/archive/refs/heads/main.zip',
+    templateUrl: 'https://github.com/KRONVEX/kronvex-template-ui/generate',
+  },
+  {
+    id: 'gh-kronvex-mcp',
+    repo: 'kronvex-mcp',
+    name: 'KRONVEX MCP Server',
+    category: 'Core Tool',
+    description:
+      'Official Code-Mode Model Context Protocol server (-98.4% token reduction) available over stateless Streamable HTTP at mcp.kronvex.org/mcp and local zero-dep stdio.',
+    stack: ['MCP', 'Code Mode', 'Cloudflare Workers', 'Node.js 0-Deps'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-mcp',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-mcp/archive/refs/heads/main.zip',
+    liveUrl: 'https://kronvex.org/mcp',
+  },
+  {
+    id: 'gh-kronvex-cli',
+    repo: 'kronvex-cli',
+    name: 'KRONVEX OS CLI',
+    category: 'Core Tool',
+    description:
+      'Zero-dependency command-line interface for local security scanning, SHA-256 verification, MCP client config generation, and offline KRONVEX catalog queries.',
+    stack: ['Node.js 0-Deps', 'Security Scan', 'SHA-256', 'CLI'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-cli',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-cli/archive/refs/heads/main.zip',
+    liveUrl: 'https://kronvex.org/cli',
+  },
+  {
+    id: 'gh-kronvex-api',
+    repo: 'kronvex-api',
+    name: 'KRONVEX Open API',
+    category: 'Core Tool',
+    description:
+      'Zero-server REST & OpenAPI 3.1 platform API powering KRONVEX apps, models, skills, and Top 21 research feeds at api.kronvex.org.',
+    stack: ['OpenAPI 3.1', 'Cloudflare Workers', 'JSON-RPC', 'REST'],
+    license: 'MIT',
+    repoUrl: 'https://github.com/KRONVEX/kronvex-api',
+    zipUrl: 'https://github.com/KRONVEX/kronvex-api/archive/refs/heads/main.zip',
+    liveUrl: 'https://kronvex.org/api-docs',
+  },
+];
 
 export const KRONVEX_ROADMAP: RoadmapPhase[] = [
   {
