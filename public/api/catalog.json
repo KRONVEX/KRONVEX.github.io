@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-27T22:25:55.892Z",
+  "generatedAt": "2026-12-14T22:51:02.880Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -628,11 +628,384 @@
   ],
   "skills": [
     {
+      "id": "skill-nexus-mcp-engine",
+      "slug": "nexus-mcp-engine",
+      "name": "NexusMCP Engine",
+      "category": "Mission-Critical AI",
+      "version": "1.0.0",
+      "summary": "Code-Mode Universal MCP Super-Gateway (-98% tokens), Upstream Multiplexer & 4-Layer Security.",
+      "description": "NexusMCP v1.0 - Zero-Dependency Code-Mode Universal MCP Super-Gateway (-98% tokens), Upstream Multiplexer, Dual-Era Stdio/HTTP Transport & 4-Layer Security (0 deps, $0 LLM).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "mcp",
+        "model-context-protocol",
+        "ai-agents",
+        "agent-skills",
+        "zero-dependency",
+        "nodejs",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/nexus-mcp-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/nexus-mcp-engine.zip",
+      "packageSize": "64.9 KB",
+      "fileCount": 28,
+      "sha256": "9d1b8cf65c7f447f91df757cdaed84625f46406d7d8479796f75ae3706a6115d",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: nexus-mcp-engine\ndescription: Use when building, auditing, diffing, securing, scaffolding, or running MCP (Model Context Protocol) servers, collapsing tool schema bloat with Code Mode (search + execute), multiplexing multiple upstream MCP servers into one gateway, or orchestrating local flagship engines (IronWall, SynapseGraph, ZeroBurn, OptixZero, ForgeCore, TrueVoice, RankPulse) in a single turn.\n---\n\n# NexusMCP v1.0 — Code-Mode Universal MCP Super-Gateway & Builder\n\nZero-dependency Pure Node.js (`>=18`, `0 deps`, `$0` LLM) MCP runtime, multiplexer, and engineering toolkit.\n\n## 1. "
+    },
+    {
+      "id": "skill-zeroburn-token-optimizer",
+      "slug": "zeroburn-token-optimizer",
+      "name": "ZeroBurn Token Optimizer",
+      "category": "Mission-Critical AI",
+      "version": "1.0.0",
+      "summary": "6-Layer Full-Stack AI Token Optimizer ($0 LLM, 0 deps) with SmartCrusher, CCR Recall & KV Guard.",
+      "description": "ZeroBurn v1.0 - 6-Layer Full-Stack AI Token Optimizer ($0 LLM, 0 deps): SmartCrusher CLI/JSON/diff compression, local CCR recall, KV prompt-cache guard & 3-band effort routing.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "llm",
+        "token-optimization",
+        "ai-agents",
+        "agent-skills",
+        "finops",
+        "zero-dependency",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/zeroburn-token-optimizer",
+      "downloadUrl": "https://kronvex.org/downloads/skills/zeroburn-token-optimizer.zip",
+      "packageSize": "65.3 KB",
+      "fileCount": 31,
+      "sha256": "b3718f61e27420a43b5ec063696d6be695ddc54c5ba4664ec506dfeb4f63a88f",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: zeroburn-token-optimizer\ndescription: ZeroBurn v1.0 — 6-Layer Full-Stack Token Optimizer ($0 LLM, zero deps): engineering minimalism, SmartCrusher CLI/JSON/test/diff compression, local CCR recall, KV prompt-cache guard, EnvFacts/LoopGuard, and 3-band effort routing.\nwhen_to_use: Trigger on \"zeroburn\", \"save tokens\", \"reduce token burn\", \"cut context\", \"compress output\", \"compress CLAUDE.md\", \"compact tool schema\", \"cache lint\", \"be concise\", \"simplest solution\", \"yagni\", \"token gain\", \"route effort\", or optimizing agent cost and code bloat.\n---\n\n# ZeroBurn — 6-Layer Token Optimizer\n\n"
+    },
+    {
+      "id": "skill-ironwall-advanced-security",
+      "slug": "ironwall-advanced-security",
+      "name": "IronWall Advanced Security",
+      "category": "Security & DevOps",
+      "version": "4.5.0",
+      "summary": "10-Engine Zero-Dependency Security Scanner (OSV.dev, CISA KEV, EPSS, SAST/Taint & AI/MCP Shield).",
+      "description": "IronWall v4.5 - Zero-Dependency 10-Engine Security Scanner (OSV.dev, CISA KEV, EPSS, Slopsquatting, Entropy, Trojan Source, SAST/Taint, AI/MCP Shield & OWASP 2025-2026).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "security",
+        "sast",
+        "appsec",
+        "mcp-security",
+        "ai-agents",
+        "agent-skills",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/ironwall-advanced-security",
+      "downloadUrl": "https://kronvex.org/downloads/skills/ironwall-advanced-security.zip",
+      "packageSize": "230.4 KB",
+      "fileCount": 54,
+      "sha256": "ef83356d21502f48c049b8a78b690fa78567737327676d1d54f4744b37b30fd3",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: ironwall-advanced-security\ndescription: IronWall Advanced Security v4.5 (Deca-Engine) — Principal-Researcher Unified 10-Engine AI Security System (20 Deep Modules, 90+ SAST/Zero-Day Rules, Multi-Line Taint Flow, Shannon Entropy Secrets, Trojan Source & Invisible Unicode Prompt-Smuggling, SkillSpector AI-Skill/MCP Poisoning & Least-Privilege Shield, OWASP Top 10:2025 + LLM/Agentic 2026 Precision Engine, Live Google OSV.dev 270k+ CVEs, CISA KEV, FIRST.org EPSS, Google deps.dev OpenSSF Scorecard & License Radar, Slopsquatting 404 Guard, SARIF 2.1.0).\nwhen_to_use: Trigger on \"ironwall\", "
+    },
+    {
+      "id": "skill-optixzero-design-engine",
+      "slug": "optixzero-design-engine",
+      "name": "OptixZero Design Engine",
+      "category": "Cross-Platform",
+      "version": "1.0.0",
+      "summary": "Zero-GPU Photorealistic UI, Optical Materials, Compiled CSS linear() Springs & 2:1 Dimetric SVG.",
+      "description": "OptixZero v1.0 - Zero-GPU, Zero-Heavy-Library Photorealistic UI, Optical Materials, Compiled CSS linear() Spring Physics, 2:1 Dimetric SVG & Anti-Slop Design Engine.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "design-system",
+        "css",
+        "ui-ux",
+        "svg",
+        "agent-skills",
+        "zero-dependency",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/optixzero-design-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/optixzero-design-engine.zip",
+      "packageSize": "90.8 KB",
+      "fileCount": 44,
+      "sha256": "7490ac1b1a277d087ec7f84788a00755a8ee0939edf6af0a40b6064cc7514968",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: optixzero-design-engine\ndescription: OptixZero v1.0 — Zero-GPU, Zero-Heavy-Library Photorealistic UI, Optical Materials, Compiled CSS linear() Springs, 2:1 Dimetric 3D SVG, Orthogonal Diagrams & Anti-Slop Design Engine (0 WebGL/Three.js/GSAP/Framer, 60fps any CPU).\nwhen_to_use: Trigger on \"optixzero\", \"design\", \"ui\", \"ux\", \"landing page\", \"dashboard\", \"redesign\", \"polish\", \"audit design\", \"diagram\", \"3d svg\", \"isometric\", \"zero gpu\", \"anti-slop\", \"typography\", \"motion\", \"bolder\", \"quieter\", or crafting web UIs and diagrams.\n---\n\n# OptixZero — Zero-GPU Optical Design Engine\n\nBuild pho"
+    },
+    {
+      "id": "skill-forgecore-engineering-engine",
+      "slug": "forgecore-engineering-engine",
+      "name": "ForgeCore Engineering Engine",
+      "category": "Engineering",
+      "version": "1.0.0",
+      "summary": "Principal Software Engineering & Agent Harness: Risk-Tier Triage, TDD Gates & Contract Diff.",
+      "description": "ForgeCore v1.0 - Zero-Dependency Principal Software Engineering & Agent Harness Engine: Risk-Tier Triage, TDD Verification Gates, Breaking-Contract Diff & Production Audits.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "software-engineering",
+        "tdd",
+        "code-quality",
+        "ai-agents",
+        "agent-skills",
+        "zero-dependency",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/forgecore-engineering-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/forgecore-engineering-engine.zip",
+      "packageSize": "85.0 KB",
+      "fileCount": 28,
+      "sha256": "e98903c392ef898f64ad6953d54c77c33e0c6cf331f4f406b145c0eb0a2f9536",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: forgecore-engineering-engine\ndescription: Use when building features, fixing bugs, refactoring, reviewing code, designing specs/plans, enforcing TDD or verification gates, auditing web/React/TypeScript/backend performance and reliability, running E2E browser checks, configuring agent hooks, or shipping production changes.\n---\n\n# ForgeCore v1.0 — Principal Engineering & Agent Harness Engine\n\nZero-dependency Pure Node.js (`>=18`) engineering discipline, deterministic CLI gates, and production guardrails.\n\n## 1. Risk-Proportional Triage (First Action)\nClassify scope before coding (or ru"
+    },
+    {
+      "id": "skill-infrapulse-engine",
+      "slug": "infrapulse-engine",
+      "name": "InfraPulse DevOps Engine",
+      "category": "Security & DevOps",
+      "version": "1.0.0",
+      "summary": "Zero-Downtime SQL/Postgres Migration Guard, Dockerfile, Kubernetes, Terraform & CI Auditor.",
+      "description": "InfraPulse v1.0 - Zero-Downtime SQL/PostgreSQL Migration Guard, Dockerfile Optimizer, Kubernetes & Terraform Production Gate, GitHub Actions CI Auditor & Changelog CLI (0 deps).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "devops",
+        "postgresql",
+        "docker",
+        "kubernetes",
+        "terraform",
+        "github-actions",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/infrapulse-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/infrapulse-engine.zip",
+      "packageSize": "25.5 KB",
+      "fileCount": 17,
+      "sha256": "2de28bfe8e510fac5f65a4c3bce8126b34cde50c684b0c76b2480a0fffd52439",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: infrapulse-engine\ndescription: Zero-Downtime SQL/PostgreSQL Migration Guard, Dockerfile & Compose Optimizer, Kubernetes & Terraform Production Readiness Gate, GitHub Actions CI Auditor & Conventional Changelog CLI ($0 LLM, 0 deps). Use when writing or reviewing SQL migrations, queries, Dockerfiles, Kubernetes manifests, Terraform IaC, GitHub Actions CI workflows, or release changelogs.\n---\n\n# InfraPulse Engine v1.0 — Zero-Downtime DB, Docker, K8s & CI/CD OS\n\nDeterministic Pure Node.js (`>=18`, `0` external deps, `$0` LLM) pre-deploy SRE & database safety gate.\n\n## 1. Progressive Play"
+    },
+    {
+      "id": "skill-rankpulse-seo-geo-engine",
+      "slug": "rankpulse-seo-geo-engine",
+      "name": "RankPulse SEO & GEO Engine",
+      "category": "Market Intelligence",
+      "version": "1.0.0",
+      "summary": "Unified Technical SEO + Generative Engine Optimization (GEO), AI-Crawler Matrix & llms.txt.",
+      "description": "RankPulse v1.0 - Zero-Dependency Unified SEO + GEO (Generative Engine Optimization) Audit, AI-Crawler Matrix, llms.txt Validator/Generator, JSON-LD Schema & CI Gate Engine.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "seo",
+        "geo",
+        "llms-txt",
+        "json-ld",
+        "ai-search",
+        "agent-skills",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/rankpulse-seo-geo-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/rankpulse-seo-geo-engine.zip",
+      "packageSize": "69.8 KB",
+      "fileCount": 27,
+      "sha256": "d6336e1071a23c83da2dcaaf389e7271cd68b13bc079106d13c52b7ae1cd6182",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: rankpulse-seo-geo-engine\ndescription: Use when auditing, fixing, or optimizing websites, HTML/dist builds, sitemaps, robots.txt, JSON-LD schema, llms.txt, or content for traditional SEO and GEO (Generative Engine Optimization / AI search citation visibility across ChatGPT, Perplexity, Claude, and Google AI Overviews), or enforcing pre-deploy SEO/GEO CI gates.\n---\n\n# RankPulse v1.0 — Unified SEO + GEO Audit & Optimization Engine\n\nZero-dependency Pure Node.js (`>=18`, `$0` cost, no paid APIs, no Chromium) SEO + GEO auditor for both local static builds (`dist/`, `out/`, HTML) and live U"
+    },
+    {
+      "id": "skill-truevoice-writing-engine",
+      "slug": "truevoice-writing-engine",
+      "name": "TrueVoice Writing Engine",
+      "category": "Engineering",
+      "version": "1.0.0",
+      "summary": "Authentic Human Writing, Multilingual Anti-Slop (EN + AR), Stylometry & Watermark Sanitizer.",
+      "description": "TrueVoice v1.0 - Zero-Dependency Authentic Human Writing, Multilingual Anti-Slop (English + Arabic), Stylometry (Burstiness/MTLD), Fact-Lock Diff & Watermark Sanitizer Engine.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "writing",
+        "nlp",
+        "arabic",
+        "stylometry",
+        "anti-slop",
+        "agent-skills",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/truevoice-writing-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/truevoice-writing-engine.zip",
+      "packageSize": "68.9 KB",
+      "fileCount": 28,
+      "sha256": "22c347cdb1c082d248ce3dee3611f2259399209a4b9ad248bb3b790717039def",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: truevoice-writing-engine\ndescription: Use when editing, rewriting, auditing, or drafting English or Arabic prose to remove AI-sounding patterns (not-X-but-Y contrasts, staged openers, one-line closers, forced triads, em-dash overuse, inflated claims, false agency, stock AI words, chatbot residue, invisible Unicode watermarks), verify fact preservation, or match an author's natural writing voice.\n---\n\n# TrueVoice v1.0 — Authentic Human Writing & Anti-Slop Engine\n\nZero-dependency Pure Node.js (`>=18`) anti-slop discipline, multilingual (EN + AR) stylometry, fact-lock verification, and "
+    },
+    {
+      "id": "skill-synapse-graph",
+      "slug": "synapse-graph",
+      "name": "SynapseGraph Memory Engine",
+      "category": "Mission-Critical AI",
+      "version": "1.0.0",
+      "summary": "Unified Codebase, Knowledge & Episodic Memory Graph (SQLite WAL + FTS5, PageRank & Blast-Radius).",
+      "description": "SynapseGraph - Zero-Dependency Unified Code, Knowledge & Episodic Memory Graph Engine (SQLite WAL + FTS5, PageRank, Blast-Radius, Obsidian Canvas & Code-Mode MCP) for AI Agents.",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "knowledge-graph",
+        "sqlite",
+        "mcp",
+        "ai-memory",
+        "ai-agents",
+        "agent-skills",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/synapse-graph",
+      "downloadUrl": "https://kronvex.org/downloads/skills/synapse-graph.zip",
+      "packageSize": "115.7 KB",
+      "fileCount": 42,
+      "sha256": "a36d2b75b595be76d601f4afd4eafa8d7603a9eccae23cb59fd30d9142ed69de",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: synapse-graph\ndescription: Unified Codebase, Knowledge, and Episodic Memory Graph engine ($0 LLM, zero dependencies, SQLite WAL + FTS5). Use FIRST when onboarding a codebase, searching symbols/architecture/ADRs, analyzing change blast-radius or PR risk, tracing dependency paths, persisting recurring pitfalls and decisions across sessions, auditing doc-code drift or import cycles, or exporting an Obsidian Vault (JSON Canvas 1.0 + Obsidian Bases .base) and offline HTML dashboard.\nversion: 1.1.0\nlicense: MIT\ncompatibility: Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Gemini"
+    },
+    {
+      "id": "skill-docforge-engine",
+      "slug": "docforge-engine",
+      "name": "DocForge Office & PDF Engine",
+      "category": "Cross-Platform",
+      "version": "1.0.0",
+      "summary": "Zero-Dependency Local .docx, .xlsx, .pptx & PDF 1.4 Creation, Formula Audit & Slide-Density CLI.",
+      "description": "DocForge v1.0 - Zero-Dependency Local Office (.docx, .xlsx, .pptx) & PDF 1.4 Creation, Inspection, Formula-Error Audit, Placeholder Linting & Slide-Density CLI (0 deps, $0 LLM).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "docx",
+        "xlsx",
+        "pptx",
+        "pdf",
+        "office",
+        "zero-dependency",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/docforge-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/docforge-engine.zip",
+      "packageSize": "26.6 KB",
+      "fileCount": 17,
+      "sha256": "25f306010c6ecc2746c03ae45567da5ea5df5bb60c0897756932b522ef653802",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: docforge-engine\ndescription: Zero-Dependency Local Office (.docx, .xlsx, .pptx) & PDF 1.4 Creation, Inspection, Conversion, Formula-Error Audit, Placeholder Linting & Slide-Density OS ($0 LLM, 0 deps). Use when creating, reading, auditing, or converting Word documents, Excel spreadsheets, PowerPoint decks, or PDF reports locally without Microsoft Office.\n---\n\n# DocForge Engine v1.0 — Zero-Dependency Office & PDF CLI OS\n\nNative Pure Node.js (`>=18`, `node:zlib`, `0` external deps) OOXML & PDF 1.4 engine. Creates valid `.docx`, `.xlsx`, `.pptx`, and `.pdf` files directly without Micros"
+    },
+    {
+      "id": "skill-cleancraft-engine",
+      "slug": "cleancraft-engine",
+      "name": "CleanCraft UI & Parity Engine",
+      "category": "Cross-Platform",
+      "version": "1.0.0",
+      "summary": "Clean-Room Feature Adaptation, WCAG 2.2 Contrast Gate, Edge-Map Layout Diff & Parity Scorer.",
+      "description": "CleanCraft v1.0 - Clean-Room Feature Adaptation, Design-Token & WCAG 2.2 Contrast Gate, Edge-Map Layout Diff, Weighted Parity Scorer & Store Listing Linter (0 deps, $0 LLM).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "accessibility",
+        "wcag",
+        "design-tokens",
+        "clean-room",
+        "agent-skills",
+        "zero-dependency",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/cleancraft-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/cleancraft-engine.zip",
+      "packageSize": "40.0 KB",
+      "fileCount": 21,
+      "sha256": "317eba103ceef065a9a8b6df2246ddd8bf65608cfc6796d6f6e5073e6148ad58",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: cleancraft-engine\ndescription: Clean-Room Feature Adaptation, UI Design-Token & WCAG 2.2 Contrast Gate, Color-Agnostic Edge-Map Layout Diff, Weighted Feature Parity Scorer, Verified User-Review Pain-Point Ranker, Brand/Originality Sweep, Store Listing Linter & A/B Regression Triage ($0 LLM, 0 deps). Use when studying a feature or UI pattern you admire and building an original, rebranded clean-room implementation inside your own project.\n---\n\n# CleanCraft Engine v1.0 — Clean-Room Feature & Product Engineering OS\n\n> **5 Clean-Room Non-Negotiables:**\n> 1. **Rebuild Ideas & Flows, Never "
+    },
+    {
+      "id": "skill-careerpilot-engine",
+      "slug": "careerpilot-engine",
+      "name": "CareerPilot AI Pipeline OS",
+      "category": "Market Intelligence",
+      "version": "1.0.0",
+      "summary": "Local-First Job-Search OS, Prompt-Injection Firewall, Weighted Fit Evaluator & Zero-Fabrication ATS.",
+      "description": "CareerPilot v1.0 - Local-First AI Job-Search, Posting-Guard Prompt-Injection Firewall, Weighted A-H Fit Evaluator, Zero-Fabrication ATS-CV Auditor & Offline Pipeline OS (0 deps).",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "tags": [
+        "career",
+        "ats",
+        "cv",
+        "prompt-injection",
+        "local-first",
+        "agent-skills",
+        "kronvex"
+      ],
+      "repoUrl": "https://github.com/KRONVEX/careerpilot-engine",
+      "downloadUrl": "https://kronvex.org/downloads/skills/careerpilot-engine.zip",
+      "packageSize": "48.9 KB",
+      "fileCount": 22,
+      "sha256": "e1fc3c2a79f1a7b85697cea5f3a751762a91d938cb4afbf6b8a2cb8397d20dcc",
+      "zeroDeps": true,
+      "contentPreview": "---\nname: careerpilot-engine\ndescription: Local-First AI Job-Search, Posting-Guard Prompt-Injection Firewall, Weighted A-H Fit Evaluator, Zero-Fabrication ATS-CV Auditor, STAR+R Interview Prep & Offline Pipeline OS ($0 LLM, 0 deps). Use when evaluating job postings, ranking roles, tailoring CVs or cover letters, checking ATS hygiene, prepping interviews, analyzing rejection/upskill gaps, negotiating offers, or tracking job applications.\n---\n\n# CareerPilot Engine v1.0 — Signal-Over-Volume Career OS\n\n> **6 Iron Invariants (Never Violate):**\n> 1. **Human-in-the-Loop (HITL)**: Never auto-submit ap"
+    },
+    {
       "id": "skill-quant-signal",
+      "slug": "kronvex-quant-signal-analyst",
       "name": "Quant Signal & Macro Analyst",
       "category": "Market Intelligence",
       "version": "1.0.0",
-      "summary": "Equips AI coding and research agents with disciplined quantitative workflows: separating verified data from speculation, structuring options/macro regimes, and generating reproducible Python analytics.",
+      "summary": "Structured financial telemetry, volatility regime classification, and macro catalyst synthesis.",
       "description": "Equips AI coding and research agents with disciplined quantitative workflows: separating verified data from speculation, structuring options/macro regimes, and generating reproducible Python analytics.",
       "compatibleAgents": [
         "Antigravity",
@@ -646,14 +1019,21 @@
         "python",
         "telemetry"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-quant-signal-analyst\ndescription: Structured quantitative finance and macro signal analysis workflow engineered by KRONVEX.\n---\n\n# KRONVEX Quant Signal & Macro Analyst\n\n## Core Principles\n1. **Signal Over Noise:** Separate raw verified numerical series from narrative commentary.\n2. **Explicit Uncertainty:** Always report timestamps, data sources, sample windows, and fallback assumptions.\n3. **Reproducible Math:** Emit runnable Python scripts for every metric (volatility, drawdowns, EMA, z-scores).\n\n## Execution Workflow\n1. Validate input tickers, timeframes, and missing-bar h"
     },
     {
       "id": "skill-cross-platform",
+      "slug": "kronvex-cross-platform-architect",
       "name": "Cross-Platform Systems Architect",
       "category": "Cross-Platform",
       "version": "1.0.0",
-      "summary": "Guides AI agents to design clean cross-platform codebases across React/TypeScript, Flutter, and Rust with strict type boundaries, offline resilience, and automated release pipelines.",
+      "summary": "Blueprints unified Web, Windows, and Android apps with shared contracts and zero-bloat builds.",
       "description": "Guides AI agents to design clean cross-platform codebases across React/TypeScript, Flutter, and Rust with strict type boundaries, offline resilience, and automated release pipelines.",
       "compatibleAgents": [
         "Antigravity",
@@ -667,14 +1047,21 @@
         "windows",
         "android"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-cross-platform-architect\ndescription: Blueprint and verify production cross-platform apps across Web, Windows, and Android.\n---\n\n# KRONVEX Cross-Platform Systems Architect\n\n## Architecture Standards\n- Keep domain logic and data contracts platform-agnostic.\n- Design offline-first local persistence before adding remote sync.\n- Enforce deterministic builds with SHA-256 checksum generation for every Windows (.exe/.msi) and Android (.apk) artifact.\n\n## Verification Checklist\n1. Type-check and lint pass with zero warnings.\n2. Responsive UI verified at 375px mobile, 1024px tablet, a"
     },
     {
       "id": "skill-mission-ai-eval",
+      "slug": "kronvex-mission-ai-evaluator",
       "name": "Mission-Critical AI Evaluator",
       "category": "Mission-Critical AI",
       "version": "1.0.0",
-      "summary": "Ensures every LLM prompt, RAG pipeline, or local ONNX/GGUF model passes automated accuracy, JSON-schema strictness, latency, and adversarial edge-case gates before shipping.",
+      "summary": "Deterministic evaluation harness, hallucination guardrails, and latency benchmarking for production AI.",
       "description": "Ensures every LLM prompt, RAG pipeline, or local ONNX/GGUF model passes automated accuracy, JSON-schema strictness, latency, and adversarial edge-case gates before shipping.",
       "compatibleAgents": [
         "Antigravity",
@@ -688,14 +1075,21 @@
         "onnx",
         "gguf"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-mission-ai-evaluator\ndescription: Build deterministic evaluation harnesses and reliability guardrails for production AI models.\n---\n\n# KRONVEX Mission-Critical AI Evaluator\n\n## Reliability Mandate\nNever deploy a prompt or model change based on subjective vibes alone.\n\n## Required Evaluation Gates\n1. **Schema Conformance:** 100% valid JSON/typed output under malformed and edge-case inputs.\n2. **Latency Budget:** Track time-to-first-token (TTFT) and tokens/sec across target hardware tiers.\n3. **Failure Mode Fallback:** Explicitly verify timeout, offline, and low-confidence abst"
     },
     {
       "id": "skill-local-llm-optimizer",
+      "slug": "kronvex-local-llm-optimizer",
       "name": "Local LLM & WebGPU Optimizer",
       "category": "Mission-Critical AI",
       "version": "1.0.0",
-      "summary": "Helps engineers convert PyTorch checkpoints into fast GGUF and ONNX-WebGPU artifacts with optimal quantization tradeoffs for consumer laptops and mobile devices.",
+      "summary": "Quantization selection, GGUF/ONNX export, and browser WebGPU deployment engineering.",
       "description": "Helps engineers convert PyTorch checkpoints into fast GGUF and ONNX-WebGPU artifacts with optimal quantization tradeoffs for consumer laptops and mobile devices.",
       "compatibleAgents": [
         "Antigravity",
@@ -708,14 +1102,21 @@
         "quantization",
         "edge-ai"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-local-llm-optimizer\ndescription: Optimize and quantize neural models for local GGUF, llama.cpp, and browser WebGPU execution.\n---\n\n# KRONVEX Local LLM & WebGPU Optimizer\n\n## Optimization Flow\n1. Choose quantization tier by target RAM/VRAM budget (`Q4_K_M` default for 8GB consumer devices, `Q8_0` for high-precision workstations).\n2. Export clean ONNX graphs with `q4f16` weights for zero-server browser inference via WebGPU.\n3. Measure perplexity delta and token throughput before publishing to Hugging Face Hub.\n"
     },
     {
       "id": "skill-security-hardener",
+      "slug": "kronvex-security-hardener",
       "name": "Zero-Trust Security Hardener",
       "category": "Security & DevOps",
       "version": "1.0.0",
-      "summary": "Audits repositories, GitHub Actions workflows, and frontend bundles for leaked tokens, unpinned actions, XSS vectors, and insecure release pipelines.",
+      "summary": "Secret hygiene, supply-chain pinning, CSP headers, and static-site security auditing.",
       "description": "Audits repositories, GitHub Actions workflows, and frontend bundles for leaked tokens, unpinned actions, XSS vectors, and insecure release pipelines.",
       "compatibleAgents": [
         "Antigravity",
@@ -729,14 +1130,21 @@
         "csp",
         "audit"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-security-hardener\ndescription: Audit codebases, GitHub Actions workflows, and release pipelines for security vulnerabilities.\n---\n\n# KRONVEX Zero-Trust Security Hardener\n\n## Non-Negotiable Checks\n1. **Least-Privilege Workflows:** Explicitly scope `permissions:` on every GitHub Actions job.\n2. **Zero Embedded Secrets:** Never bundle private API keys into static client JS or public SVGs.\n3. **Artifact Integrity:** Publish SHA-256 checksums alongside every downloadable binary and model checkpoint.\n"
     },
     {
       "id": "skill-release-automator",
+      "slug": "kronvex-github-release-automator",
       "name": "Zero-Cost Release Automator",
       "category": "Engineering",
       "version": "1.0.0",
-      "summary": "Connects repository tags to automated cross-platform builds, checksum manifests, and scheduled static-site metadata refreshes with zero server infrastructure.",
+      "summary": "Automates GitHub Releases, SHA-256 manifests, and live GitHub Pages catalog synchronization.",
       "description": "Connects repository tags to automated cross-platform builds, checksum manifests, and scheduled static-site metadata refreshes with zero server infrastructure.",
       "compatibleAgents": [
         "Antigravity",
@@ -749,7 +1157,13 @@
         "github-pages",
         "automation"
       ],
-      "contentPreview": ""
+      "repoUrl": null,
+      "downloadUrl": null,
+      "packageSize": null,
+      "fileCount": null,
+      "sha256": null,
+      "zeroDeps": false,
+      "contentPreview": "---\nname: kronvex-github-release-automator\ndescription: Automate semantic GitHub Releases, checksum generation, and static site catalog syncing.\n---\n\n# KRONVEX Zero-Cost Release Automator\n\n## Distribution Pattern\n- Host binaries (Windows .exe/.msi, Android .apk) on **GitHub Releases**.\n- Host large AI weights (GGUF, ONNX, Safetensors) on **Hugging Face Hub**.\n- Sync metadata into static JSON via scheduled GitHub Actions so GitHub Pages stays fast, lightweight, and $0 forever.\n"
     }
   ],
   "services": [
@@ -897,7 +1311,7 @@
       "title": "Modular AI Agent Skills Marketplace & .ZIP Composer",
       "category": "AI Core",
       "metrics": {
-        "curatedSkills": 6,
+        "curatedSkills": 18,
         "initialBundleImpact": "0 KB (Lazy)",
         "compatibleRuntimes": "4+"
       },

@@ -1,4 +1,12 @@
 import type { KronvexApp, KronvexModel, KronvexSkill, RoadmapPhase } from '../types/kronvex';
+import publishedSkillsPayload from './published-skills.json';
+
+export const KRONVEX_SKILLS_BUNDLE = {
+  count: publishedSkillsPayload.count,
+  downloadUrl: publishedSkillsPayload.allBundle.downloadUrl,
+  packageSize: publishedSkillsPayload.allBundle.packageSize,
+  sha256: publishedSkillsPayload.allBundle.sha256,
+};
 
 export const ORG_META = {
   name: 'KRONVEX',
@@ -553,7 +561,10 @@ export const KRONVEX_MODELS: KronvexModel[] = [
   },
 ];
 
+const PUBLISHED_KRONVEX_SKILLS = publishedSkillsPayload.skills as KronvexSkill[];
+
 export const KRONVEX_SKILLS: KronvexSkill[] = [
+  ...PUBLISHED_KRONVEX_SKILLS,
   {
     id: 'skill-quant-signal',
     slug: 'kronvex-quant-signal-analyst',

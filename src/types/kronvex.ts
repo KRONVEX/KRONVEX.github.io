@@ -80,6 +80,14 @@ export interface KronvexSkill {
   pipeline: string[];
   tags: string[];
   skillMarkdown: string;
+  repoUrl?: string;
+  downloadUrl?: string;
+  packageSize?: string;
+  fileCount?: number;
+  sha256?: string;
+  publishedAt?: string;
+  zeroDeps?: boolean;
+  featured?: boolean;
 }
 
 export interface RoadmapPhase {
