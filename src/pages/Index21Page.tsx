@@ -13,7 +13,6 @@ import {
   FileText,
   Flame,
   GitFork,
-  Github,
   Heart,
   Loader2,
   Radio,
@@ -24,6 +23,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
+import { Github } from '../components/GithubIcon';
 import staticIndex from '../data/live-index-21.json';
 import {
   LANDMARK_RESEARCH_PAPERS,

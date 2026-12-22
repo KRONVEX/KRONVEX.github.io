@@ -1,4 +1,5 @@
-import { ArrowUpRight, CheckCircle2, Clock, Compass, Github, Mail, ShieldCheck, Target, Zap } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Compass, Mail, ShieldCheck, Target, Zap } from 'lucide-react';
+import { Github } from '../components/GithubIcon';
 import { KRONVEX_PILLARS, KRONVEX_ROADMAP, ORG_META } from '../data/catalog';
 import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
 import { useI18n } from '../i18n/I18nContext';

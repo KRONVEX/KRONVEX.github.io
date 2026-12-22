@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
+import { rolldown } from 'rolldown';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
@@ -13,18 +13,18 @@ fs.mkdirSync(apiDir, { recursive: true });
 fs.mkdirSync(wellKnownDir, { recursive: true });
 
 async function loadTsModule(entryRelPath) {
-  const result = await build({
-    entryPoints: [path.join(root, entryRelPath)],
-    bundle: true,
-    write: false,
-    format: 'esm',
+  const bundle = await rolldown({
+    input: path.join(root, entryRelPath),
     platform: 'node',
-    target: 'node18',
-    logLevel: 'silent',
   });
-  const code = result.outputFiles[0].text;
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf-8').toString('base64')}`;
-  return import(dataUrl);
+  try {
+    const { output } = await bundle.generate({ format: 'esm' });
+    const code = output[0].code;
+    const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf-8').toString('base64')}`;
+    return import(dataUrl);
+  } finally {
+    await bundle.close();
+  }
 }
 
 const catalogMod = await loadTsModule('src/data/catalog.ts');

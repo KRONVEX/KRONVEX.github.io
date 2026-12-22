@@ -9,7 +9,6 @@ import {
   Flame,
   FolderGit2,
   Gamepad2,
-  Github,
   Layers,
   MessageSquare,
   Network,
@@ -18,6 +17,7 @@ import {
   Terminal,
   Zap,
 } from 'lucide-react';
+import { Github } from '../components/GithubIcon';
 import { KRONVEX_APPS, KRONVEX_MODELS, KRONVEX_PILLARS, KRONVEX_SKILLS, ORG_META } from '../data/catalog';
 import blogPreview from '../data/blog-preview.json';
 import type { BlogCategory, BlogDiagramType } from '../types/blog';

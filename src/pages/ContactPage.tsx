@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Check, Copy, Github, Mail, MessageSquare, ShieldAlert } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, MessageSquare, ShieldAlert } from 'lucide-react';
+import { Github } from '../components/GithubIcon';
 import { ORG_META } from '../data/catalog';
 import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
 import { useI18n } from '../i18n/I18nContext';
