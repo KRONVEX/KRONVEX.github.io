@@ -58,9 +58,9 @@ export function BlogPage() {
             </span>
             <a
               href="/rss.xml"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-400 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition"
             >
-              <Rss className="w-3.5 h-3.5" />
+              <Rss className="w-3.5 h-3.5 text-[#F97316]" />
               RSS Feed
             </a>
             <Link

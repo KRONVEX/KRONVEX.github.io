@@ -39,10 +39,10 @@ export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps)
     { to: '/apps', label: t.nav.apps, icon: Layers },
     { to: '/models', label: t.nav.models, icon: Cpu },
     { to: '/skills', label: t.nav.skills, icon: Sparkles },
+    { to: '/blog', label: t.nav.blog, icon: BookOpen },
     { to: '/top-21', label: t.nav.top21, icon: Flame },
     { to: '/arcade', label: t.nav.arcade, icon: Gamepad2 },
     { to: '/constellation', label: t.nav.constellation, icon: Network },
-    { to: '/blog', label: t.nav.blog, icon: BookOpen },
     { to: '/vision', label: t.nav.vision, icon: Compass },
   ];
 
