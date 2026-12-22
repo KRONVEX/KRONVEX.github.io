@@ -73,6 +73,24 @@
       "minTier": 1
     },
     {
+      "name": "listProjects",
+      "description": "List all 11 open-source KRONVEX GitHub projects, AI Academy & Golden Templates with direct .ZIP URLs.",
+      "request": {
+        "method": "GET",
+        "url": "https://api.kronvex.org/v1/projects?category={category}"
+      },
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "example": "Golden Template"
+        }
+      ],
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
       "name": "getTop21",
       "description": "Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.",
       "request": {

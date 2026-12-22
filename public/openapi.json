@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "KRONVEX Official Public REST API",
-    "version": "1.0.0",
+    "version": "2.1.0",
     "summary": "Zero-auth, Tier-1 read-only REST API, OpenAPI 3.1 contract & Streamable HTTP MCP gateway for kronvex.org.",
     "description": "Unified edge API inspired by api-anything and NexusMCP. Serves deterministic JSON envelopes ({ ok, class, tier: 1, version, ms, data }) with field projection, batch execution, local AI hardware-fit recommendations, and BibTeX exports at $0 recurring server cost.",
     "contact": {
@@ -80,7 +80,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Search query (e.g. webgpu, deepmind, mcp)"
+            "description": "Search query (e.g. webgpu, deepmind, mcp, template)"
           },
           {
             "name": "category",
@@ -90,6 +90,7 @@
               "enum": [
                 "all",
                 "apps",
+                "projects",
                 "models",
                 "skills",
                 "research",
@@ -202,6 +203,89 @@
           },
           "404": {
             "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "listProjects",
+        "summary": "List all 11 open-source KRONVEX GitHub projects, AI Academy & Golden Templates with direct .ZIP downloads",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AI Academy",
+                "Golden Template",
+                "Core Tool"
+              ]
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open-source projects catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{id}": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "getProjectById",
+        "summary": "Get a single KRONVEX GitHub project by ID or repository slug",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {

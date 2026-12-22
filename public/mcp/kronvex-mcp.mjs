@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * KRONVEX Official MCP Server (kronvex-mcp.mjs) — v1.0.0
+ * KRONVEX Official MCP Server (kronvex-mcp.mjs) — v2.1.0
  * Architecture: NexusMCP Code Mode (2-tool ~650-token surface) + Classic Mode Escape Hatch
  * Zero dependencies · Pure Node.js >= 18 · Read-Only by Default · 4-Layer Security
  *
  * Usage:
  *   node kronvex-mcp.mjs                 # Code Mode (default: kronvex_search + kronvex_execute)
- *   node kronvex-mcp.mjs --mode classic  # Classic Mode (6 individual read-only tools)
+ *   node kronvex-mcp.mjs --mode classic  # Classic Mode (7 individual read-only tools)
  *   node kronvex-mcp.mjs --help
  */
 
@@ -15,7 +15,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 
 const SERVER_NAME = 'kronvex-mcp';
-const SERVER_VERSION = '1.0.0';
+const SERVER_VERSION = '2.1.0';
 const PROTOCOL_VERSION = '2025-03-26';
 const ALLOWED_ORIGIN = 'https://kronvex.org';
 const API_ENDPOINTS = {
@@ -148,6 +148,25 @@ async function runKronvexSearch(rawArgs = {}) {
       });
     }
   }
+  if (category === 'all' || category === 'projects') {
+    for (const pr of catalog.projects || []) {
+      pool.push({
+        type: 'project',
+        id: pr.id,
+        repo: pr.repo,
+        title: pr.name,
+        category: pr.category,
+        summary: pr.description,
+        stack: pr.stack,
+        license: pr.license,
+        repoUrl: pr.repoUrl,
+        zipUrl: pr.zipUrl,
+        templateUrl: pr.templateUrl || null,
+        url: 'https://kronvex.org/apps#github-projects',
+        _text: `${pr.name} ${pr.repo} ${pr.category} ${pr.description} ${(pr.stack || []).join(' ')}`,
+      });
+    }
+  }
   if (category === 'all' || category === 'models') {
     for (const m of catalog.models || []) {
       pool.push({
@@ -167,12 +186,18 @@ async function runKronvexSearch(rawArgs = {}) {
       pool.push({
         type: 'skill',
         id: s.id,
+        slug: s.slug || s.id,
         title: s.name,
         summary: s.summary,
         category: s.category,
         tags: s.tags,
+        repoUrl: s.repoUrl || null,
+        downloadUrl: s.downloadUrl || null,
+        packageSize: s.packageSize || null,
+        fileCount: s.fileCount || null,
+        sha256: s.sha256 || null,
         url: 'https://kronvex.org/skills',
-        _text: `${s.name} ${s.summary} ${s.description} ${(s.tags || []).join(' ')} ${s.category}`,
+        _text: `${s.name} ${s.slug || ''} ${s.summary} ${s.description} ${(s.tags || []).join(' ')} ${s.category}`,
       });
     }
   }
@@ -250,8 +275,10 @@ async function runKronvexExecute(rawArgs = {}) {
     org: Object.freeze(structuredClone(catalog.organization)),
     pillars: Object.freeze(structuredClone(catalog.pillars)),
     apps: Object.freeze(structuredClone(catalog.apps)),
+    projects: Object.freeze(structuredClone(catalog.projects || [])),
     models: Object.freeze(structuredClone(catalog.models)),
     skills: Object.freeze(structuredClone(catalog.skills)),
+    skillsBundle: Object.freeze(structuredClone(catalog.skillsBundle || null)),
     services: Object.freeze(structuredClone(catalog.services)),
     work: Object.freeze(structuredClone(catalog.caseStudies)),
     research: Object.freeze(structuredClone(research.papers)),
@@ -290,14 +317,14 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_search',
     description:
-      'Fuzzy search across KRONVEX apps, local WebGPU AI models, SKILL.md agent workflows, Top 21 research papers, services, and case studies.',
+      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 research papers, services, and case studies.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Search keywords (e.g. "webgpu", "windows", "deepseek", "rag")' },
+        query: { type: 'string', description: 'Search keywords (e.g. "webgpu", "template", "nexus-mcp", "deepseek", "rag")' },
         category: {
           type: 'string',
-          enum: ['all', 'apps', 'models', 'skills', 'research', 'services', 'work'],
+          enum: ['all', 'apps', 'projects', 'models', 'skills', 'research', 'services', 'work'],
           description: 'Optional dataset filter (default: all)',
         },
         limit: { type: 'number', description: 'Max results 1-25 (default: 10)' },
@@ -309,7 +336,7 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_execute',
     description:
-      'Execute a read-only multi-step JS query in an isolated sandbox using preloaded `kv` bindings (kv.org, kv.apps, kv.models, kv.skills, kv.research, kv.top21, kv.services, kv.work) and return the final value in 1 round-trip.',
+      'Execute a read-only multi-step JS query in an isolated sandbox using preloaded `kv` bindings (kv.org, kv.apps, kv.projects, kv.models, kv.skills, kv.skillsBundle, kv.research, kv.top21, kv.services, kv.work) and return the final value in 1 round-trip.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -329,6 +356,12 @@ const CLASSIC_TOOLS = [
   {
     name: 'kronvex_list_apps',
     description: 'List KRONVEX cross-platform Windows and Android applications with artifacts and requirements.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: RO_ANNOTATIONS,
+  },
+  {
+    name: 'kronvex_list_projects',
+    description: 'List all 11 open-source KRONVEX GitHub projects, AI Academy, Golden Templates, and core tools with direct .ZIP URLs.',
     inputSchema: { type: 'object', properties: {} },
     annotations: RO_ANNOTATIONS,
   },
@@ -454,6 +487,7 @@ async function handleRequest(msg) {
           if (name === 'kronvex_search') out = await runKronvexSearch(toolArgs);
           else if (name === 'kronvex_execute') out = await runKronvexExecute(toolArgs);
           else if (name === 'kronvex_list_apps') out = (await fetchKronvexJson('catalog')).apps;
+          else if (name === 'kronvex_list_projects') out = (await fetchKronvexJson('catalog')).projects || [];
           else if (name === 'kronvex_list_models') out = (await fetchKronvexJson('catalog')).models;
           else if (name === 'kronvex_list_skills') out = (await fetchKronvexJson('catalog')).skills;
           else if (name === 'kronvex_search_research')

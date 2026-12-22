@@ -36,13 +36,18 @@ const generatedAt = new Date().toISOString();
 
 // 1. /api/catalog.json
 const catalogPayload = {
-  schemaVersion: '1.0.0',
+  schemaVersion: '2.1.0',
   generatedAt,
   syncedAt: liveGithub.syncedAt,
   organization: catalogMod.ORG_META,
   pillars: catalogMod.KRONVEX_PILLARS,
   apps: catalogMod.KRONVEX_APPS,
+  projects: catalogMod.KRONVEX_GITHUB_PROJECTS,
   models: catalogMod.KRONVEX_MODELS,
+  skillsBundle: {
+    ...catalogMod.KRONVEX_SKILLS_BUNDLE,
+    downloadUrl: `https://kronvex.org${catalogMod.KRONVEX_SKILLS_BUNDLE.downloadUrl}`,
+  },
   skills: catalogMod.KRONVEX_SKILLS.map((s) => ({
     id: s.id,
     slug: s.slug,
@@ -155,9 +160,9 @@ const catalogPayload = {
     },
     {
       id: 'kronvex-official-cli',
-      title: 'KRONVEX Official Terminal CLI (kronvex / kvx v2.0.1)',
+      title: 'KRONVEX Official Terminal CLI (kronvex / kvx v2.1.0)',
       category: 'Systems',
-      metrics: { capabilities: 33, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
+      metrics: { capabilities: 34, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
       url: 'https://kronvex.org/cli',
     },
     {
@@ -216,10 +221,10 @@ const mcpManifest = {
   schemaVersion: '2026-07-28',
   name: 'kronvex-mcp',
   displayName: 'KRONVEX Official MCP Server',
-  version: '1.0.0',
+  version: '2.1.0',
   architecture: 'NexusMCP Code Mode (2-tool ~650-token surface + Classic escape hatch)',
   description:
-    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, local WebGPU AI models, SKILL.md agent workflows, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
+    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
   provider: {
     organization: 'KRONVEX',
     url: 'https://kronvex.org',
@@ -247,6 +252,7 @@ const mcpManifest = {
     codeMode: ['kronvex_search', 'kronvex_execute'],
     classicMode: [
       'kronvex_list_apps',
+      'kronvex_list_projects',
       'kronvex_list_models',
       'kronvex_list_skills',
       'kronvex_search_research',
@@ -279,7 +285,7 @@ const openapiSpec = {
   openapi: '3.1.0',
   info: {
     title: 'KRONVEX Official Public REST API',
-    version: '1.0.0',
+    version: '2.1.0',
     summary: 'Zero-auth, Tier-1 read-only REST API, OpenAPI 3.1 contract & Streamable HTTP MCP gateway for kronvex.org.',
     description:
       'Unified edge API inspired by api-anything and NexusMCP. Serves deterministic JSON envelopes ({ ok, class, tier: 1, version, ms, data }) with field projection, batch execution, local AI hardware-fit recommendations, and BibTeX exports at $0 recurring server cost.',
@@ -311,8 +317,8 @@ const openapiSpec = {
         operationId: 'searchKronvex',
         summary: 'Unified fuzzy search across KRONVEX datasets with optional field projection',
         parameters: [
-          { name: 'q', in: 'query', required: true, schema: { type: 'string' }, description: 'Search query (e.g. webgpu, deepmind, mcp)' },
-          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'models', 'skills', 'research', 'services', 'work'], default: 'all' } },
+          { name: 'q', in: 'query', required: true, schema: { type: 'string' }, description: 'Search query (e.g. webgpu, deepmind, mcp, template)' },
+          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'research', 'services', 'work'], default: 'all' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 25, default: 10 } },
           { name: 'fields', in: 'query', schema: { type: 'string' }, description: 'Comma-separated field projection list (e.g. id,title,url)' },
         ],
@@ -340,6 +346,30 @@ const openapiSpec = {
         responses: {
           200: { description: 'Application record', content: { 'application/json': { schema: envelopeRef } } },
           404: { description: 'App not found', content: { 'application/json': { schema: errRef } } },
+        },
+      },
+    },
+    '/v1/projects': {
+      get: {
+        tags: ['Catalog'],
+        operationId: 'listProjects',
+        summary: 'List all 11 open-source KRONVEX GitHub projects, AI Academy & Golden Templates with direct .ZIP downloads',
+        parameters: [
+          { name: 'category', in: 'query', schema: { type: 'string', enum: ['AI Academy', 'Golden Template', 'Core Tool'] } },
+          { name: 'fields', in: 'query', schema: { type: 'string' } },
+        ],
+        responses: { 200: { description: 'Open-source projects catalog', content: { 'application/json': { schema: envelopeRef } } } },
+      },
+    },
+    '/v1/projects/{id}': {
+      get: {
+        tags: ['Catalog'],
+        operationId: 'getProjectById',
+        summary: 'Get a single KRONVEX GitHub project by ID or repository slug',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: {
+          200: { description: 'Project record', content: { 'application/json': { schema: envelopeRef } } },
+          404: { description: 'Project not found', content: { 'application/json': { schema: errRef } } },
         },
       },
     },
@@ -577,9 +607,10 @@ const postmanCollection = {
     mkPostmanReq('GET Health', 'GET', '/v1/health'),
     mkPostmanReq('GET Unified Search (webgpu)', 'GET', '/v1/search?q=webgpu&limit=5&fields=type,id,title,url'),
     mkPostmanReq('GET Apps Catalog', 'GET', '/v1/apps'),
+    mkPostmanReq('GET Open-Source GitHub Projects (11)', 'GET', '/v1/projects'),
     mkPostmanReq('GET Local AI Models', 'GET', '/v1/models'),
     mkPostmanReq('GET Model Hardware Fit (16GB RAM)', 'GET', '/v1/models/recommend?ramGb=16'),
-    mkPostmanReq('GET AI Agent Skills', 'GET', '/v1/skills'),
+    mkPostmanReq('GET Official AI Agent Skills (12)', 'GET', '/v1/skills'),
     mkPostmanReq('GET Top 21 Research Papers', 'GET', '/v1/research?limit=5'),
     mkPostmanReq('GET Paper #1 BibTeX', 'GET', '/v1/research/1/bibtex'),
     mkPostmanReq('GET Top 21 GitHub Radar', 'GET', '/v1/top21?board=github&limit=5'),
@@ -634,6 +665,14 @@ const apiAnythingSpec = {
       minTier: 1,
     },
     {
+      name: 'listProjects',
+      description: 'List all 11 open-source KRONVEX GitHub projects, AI Academy & Golden Templates with direct .ZIP URLs.',
+      request: { method: 'GET', url: 'https://api.kronvex.org/v1/projects?category={category}' },
+      params: [{ name: 'category', type: 'string', required: false, example: 'Golden Template' }],
+      readOnly: true,
+      minTier: 1,
+    },
+    {
       name: 'getTop21',
       description: 'Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.',
       request: { method: 'GET', url: 'https://api.kronvex.org/v1/top21?board={board}&limit={limit}' },
@@ -654,6 +693,8 @@ fs.writeFileSync(
   JSON.stringify(
     {
       version: mcpManifest.version,
+      cliVersion: '2.1.0',
+      cliCapabilities: 34,
       generatedAt,
       stdioSha256,
       stdioBytes,
@@ -662,6 +703,7 @@ fs.writeFileSync(
       apiEndpointsCount: Object.keys(openapiSpec.paths).length,
       counts: {
         apps: catalogPayload.apps.length,
+        projects: catalogPayload.projects.length,
         models: catalogPayload.models.length,
         skills: catalogPayload.skills.length,
         papers: researchPayload.count,

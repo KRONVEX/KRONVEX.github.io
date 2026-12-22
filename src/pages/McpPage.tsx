@@ -17,7 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
-import { KRONVEX_APPS, KRONVEX_MODELS, KRONVEX_SKILLS } from '../data/catalog';
+import { KRONVEX_APPS, KRONVEX_GITHUB_PROJECTS, KRONVEX_MODELS, KRONVEX_SKILLS } from '../data/catalog';
 import { LANDMARK_RESEARCH_PAPERS } from '../data/researchPapers';
 import mcpMeta from '../data/mcp-meta.json';
 
@@ -149,12 +149,12 @@ export function McpPage() {
             tools: [
               {
                 name: 'kronvex_search',
-                description: 'Fuzzy search across KRONVEX apps, local WebGPU AI models, SKILL.md workflows, Top 21 papers, services & work.',
+                description: 'Fuzzy search across KRONVEX apps, 11 GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md packs, Top 21 papers, services & work.',
                 annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
               },
               {
                 name: 'kronvex_execute',
-                description: 'Execute a read-only multi-step JS query in an isolated sandbox using kv.* bindings in 1 round-trip.',
+                description: 'Execute a read-only multi-step JS query in an isolated sandbox using kv.* bindings (apps, projects, models, skills, skillsBundle, research, top21) in 1 round-trip.',
                 annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
               },
             ],
@@ -172,7 +172,7 @@ export function McpPage() {
           params: {
             name: 'kronvex_execute',
             arguments: {
-              code: 'return { apps: kv.apps.length, models: kv.models.map(m => m.name), skills: kv.skills.length, papers: kv.research.length };',
+              code: 'return { projects: kv.projects.length, skills: kv.skills.length, apps: kv.apps.length, models: kv.models.map(m => m.name), papers: kv.research.length };',
             },
           },
         },
@@ -181,9 +181,10 @@ export function McpPage() {
           id: 3,
           result: {
             structuredContent: {
+              projects: KRONVEX_GITHUB_PROJECTS.length,
+              skills: KRONVEX_SKILLS.length,
               apps: KRONVEX_APPS.length,
               models: KRONVEX_MODELS.map((m) => m.name),
-              skills: KRONVEX_SKILLS.length,
               papers: LANDMARK_RESEARCH_PAPERS.length,
             },
           },
@@ -199,14 +200,19 @@ export function McpPage() {
         matches.push({ type: 'app', title: a.name, summary: a.tagline, url: 'https://kronvex.org/apps' });
       }
     }
+    for (const pr of KRONVEX_GITHUB_PROJECTS) {
+      if (`${pr.name} ${pr.repo} ${pr.category} ${pr.description} ${pr.stack.join(' ')}`.toLowerCase().includes(effectiveQuery)) {
+        matches.push({ type: 'project', title: pr.name, summary: `${pr.category} · KRONVEX/${pr.repo}`, url: pr.repoUrl });
+      }
+    }
     for (const m of KRONVEX_MODELS) {
       if (`${m.name} ${m.tagline} ${m.description}`.toLowerCase().includes(effectiveQuery)) {
         matches.push({ type: 'model', title: m.name, summary: m.tagline, url: 'https://kronvex.org/models' });
       }
     }
     for (const s of KRONVEX_SKILLS) {
-      if (`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase().includes(effectiveQuery)) {
-        matches.push({ type: 'skill', title: s.name, summary: s.description, url: 'https://kronvex.org/skills' });
+      if (`${s.name} ${s.slug} ${s.description} ${s.tags.join(' ')}`.toLowerCase().includes(effectiveQuery)) {
+        matches.push({ type: 'skill', title: s.name, summary: s.description, url: s.downloadUrl ? `https://kronvex.org${s.downloadUrl}` : 'https://kronvex.org/skills' });
       }
     }
     for (const p of LANDMARK_RESEARCH_PAPERS) {
@@ -520,7 +526,7 @@ export function McpPage() {
           <div className="divide-y divide-slate-300/70 dark:divide-white/10 border-t border-b border-slate-300/70 dark:border-white/10">
             {[
               { label: 'MCP Discovery Manifest', href: '/.well-known/mcp.json', note: 'Dual-transport spec' },
-              { label: 'Full Catalog Snapshot', href: '/api/catalog.json', note: `${mcpMeta.counts.apps} apps · ${mcpMeta.counts.models} models · ${mcpMeta.counts.skills} skills` },
+              { label: 'Full Catalog Snapshot', href: '/api/catalog.json', note: `${mcpMeta.counts.skills} skills · ${mcpMeta.counts.projects ?? KRONVEX_GITHUB_PROJECTS.length} projects · ${mcpMeta.counts.models} models · ${mcpMeta.counts.apps} apps` },
               { label: 'Top 21 Research Papers', href: '/api/research.json', note: `${mcpMeta.counts.papers} arXiv papers` },
               { label: 'Top 21 Live Radar', href: '/api/top21.json', note: '6h automated GitHub/HF sync' },
               { label: 'Agent Card (A2A)', href: '/.well-known/agent-card.json', note: 'Agent-to-Agent metadata' },

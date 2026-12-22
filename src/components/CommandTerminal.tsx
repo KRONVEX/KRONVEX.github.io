@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Terminal, X } from 'lucide-react';
-import { KRONVEX_APPS, KRONVEX_MODELS, KRONVEX_SKILLS, ORG_META } from '../data/catalog';
+import {
+  KRONVEX_APPS,
+  KRONVEX_GITHUB_PROJECTS,
+  KRONVEX_MODELS,
+  KRONVEX_SKILLS,
+  KRONVEX_SKILLS_BUNDLE,
+  ORG_META,
+} from '../data/catalog';
 import {
   TOTAL_VAULT_TRIALS,
   VAULT_EPIGRAPH,
@@ -31,8 +38,11 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
   const navigate = useNavigate();
   const [cmdInput, setCmdInput] = useState('');
   const [history, setHistory] = useState<TermLine[]>([
-    { type: 'accent', text: 'KRONVEX OS // MISSION CONTROL CLI v1.0.0' },
-    { type: 'output', text: 'Type "help" to list available commands.' },
+    { type: 'accent', text: 'KRONVEX OS // MISSION CONTROL CLI v2.1.0' },
+    {
+      type: 'output',
+      text: `Synced: ${KRONVEX_SKILLS.length} Official Skills · ${KRONVEX_GITHUB_PROJECTS.length} GitHub Projects · ${KRONVEX_MODELS.length} AI Models. Type "help" for commands.`,
+    },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
   const termEndRef = useRef<HTMLDivElement>(null);
@@ -58,25 +68,38 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
 
     if (head === 'help') {
       next.push(
-        { type: 'accent', text: 'Available Commands:' },
-        { type: 'output', text: '  status          — Organization telemetry & local client status' },
+        { type: 'accent', text: 'Available Commands (KRONVEX Web CLI v2.1.0):' },
+        { type: 'output', text: '  status          — Organization telemetry & live catalog counts' },
+        { type: 'output', text: '  version         — CLI version & official terminal install command' },
         { type: 'output', text: '  hardware        — Inspect your PC CPU, RAM & WebGPU readiness' },
+        { type: 'output', text: '  skills          — List all 12 official KRONVEX Agent Skills (.ZIP packages)' },
+        { type: 'output', text: '  projects        — List all 11 open-source GitHub Projects & Golden Templates' },
+        { type: 'output', text: '  templates       — List the 7 official KRONVEX Golden Templates' },
         { type: 'output', text: '  apps            — List Windows & Android apps' },
         { type: 'output', text: '  models          — List downloadable & browser-runnable AI models' },
-        { type: 'output', text: '  skills          — List KRONVEX AI agent skills' },
-        { type: 'output', text: '  open <page>     — Navigate (home|apps|models|skills|top-21|papers|arcade|enterprise|constellation|vision|contact)' },
+        { type: 'output', text: '  open <page>     — Navigate (home|apps|projects|models|skills|mcp|cli|api|top-21|papers|arcade|enterprise|services|work|playbook|vision|contact)' },
         { type: 'output', text: '  whoami          — Organization founder & mission brief' },
         { type: 'output', text: '  clear           — Clear terminal screen' }
       );
     } else if (head === 'clear') {
-      setHistory([{ type: 'accent', text: 'Terminal cleared. Type "help" for commands.' }]);
+      setHistory([{ type: 'accent', text: 'Terminal cleared (v2.1.0). Type "help" for commands.' }]);
       setCmdInput('');
       return;
+    } else if (head === 'version' || head === '--version' || head === '-v') {
+      next.push(
+        { type: 'accent', text: 'KRONVEX OS CLI v2.1.0 (Web Shell + 34-Capability Terminal CLI)' },
+        { type: 'output', text: '  Install full CLI (Windows): irm https://kronvex.org/cli/install.ps1 | iex' },
+        { type: 'output', text: '  Install full CLI (Unix):    curl -fsSL https://kronvex.org/cli/install.sh | sh' },
+        { type: 'output', text: '  Remote MCP Gateway:         https://mcp.kronvex.org/mcp' }
+      );
     } else if (head === 'status') {
       next.push(
-        { type: 'accent', text: `ORG: ${ORG_META.name} (${ORG_META.githubUrl})` },
-        { type: 'output', text: `APPS: ${KRONVEX_APPS.length} tracked | MODELS: ${KRONVEX_MODELS.length} | SKILLS: ${KRONVEX_SKILLS.length}` },
-        { type: 'output', text: 'HOSTING: GitHub Pages (100% Static · $0 Server Cost · Local-First AI)' }
+        { type: 'accent', text: `ORG: ${ORG_META.name} (${ORG_META.githubUrl}) · CLI v2.1.0` },
+        {
+          type: 'output',
+          text: `SKILLS: ${KRONVEX_SKILLS.length} (.ZIP ready · ${KRONVEX_SKILLS_BUNDLE.packageSize}) | GITHUB PROJECTS: ${KRONVEX_GITHUB_PROJECTS.length} | APPS: ${KRONVEX_APPS.length} | MODELS: ${KRONVEX_MODELS.length}`,
+        },
+        { type: 'output', text: 'HOSTING: GitHub Pages + Cloudflare Edge ($0 Server Cost · Local-First AI)' }
       );
     } else if (head === 'hardware') {
       next.push(
@@ -90,6 +113,23 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
       KRONVEX_APPS.forEach((a) =>
         next.push({ type: 'output', text: `  • ${a.name} (${a.version}) [${a.platforms.join('/')}] — ${a.status.toUpperCase()}` })
       );
+    } else if (head === 'projects' || head === 'repos' || head === 'github') {
+      next.push({ type: 'accent', text: `OPEN-SOURCE GITHUB PROJECTS (${KRONVEX_GITHUB_PROJECTS.length}) — github.com/KRONVEX:` });
+      KRONVEX_GITHUB_PROJECTS.forEach((p) =>
+        next.push({
+          type: 'output',
+          text: `  • KRONVEX/${p.repo} [${p.category}] (${p.license}) — ${p.repoUrl}`,
+        })
+      );
+    } else if (head === 'templates') {
+      const tpls = KRONVEX_GITHUB_PROJECTS.filter((p) => p.category === 'Golden Template');
+      next.push({ type: 'accent', text: `KRONVEX GOLDEN TEMPLATES (${tpls.length}):` });
+      tpls.forEach((p) =>
+        next.push({
+          type: 'output',
+          text: `  • KRONVEX/${p.repo} — ${p.templateUrl || p.repoUrl}`,
+        })
+      );
     } else if (head === 'models') {
       KRONVEX_MODELS.forEach((m) =>
         next.push({
@@ -98,8 +138,15 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
         })
       );
     } else if (head === 'skills') {
+      next.push({
+        type: 'accent',
+        text: `OFFICIAL KRONVEX AGENT SKILLS (${KRONVEX_SKILLS.length}) · All-in-1 Bundle: ${KRONVEX_SKILLS_BUNDLE.packageSize}`,
+      });
       KRONVEX_SKILLS.forEach((s) =>
-        next.push({ type: 'output', text: `  • ${s.slug} (${s.category}) — ${s.tagline}` })
+        next.push({
+          type: 'output',
+          text: `  • ${s.slug} (${s.category}${s.packageSize ? ` · ${s.packageSize}` : ''}) — ${s.tagline}`,
+        })
       );
     } else if (head === 'whoami') {
       next.push(
@@ -110,9 +157,18 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
       const map: Record<string, string> = {
         home: '/',
         apps: '/apps',
+        projects: '/apps#github-projects',
+        github: '/apps#github-projects',
+        templates: '/apps#github-projects',
         models: '/models',
         chat: '/models',
         skills: '/skills',
+        mcp: '/mcp',
+        cli: '/cli',
+        terminal: '/cli',
+        api: '/api-docs',
+        'api-docs': '/api-docs',
+        developers: '/api-docs',
         top21: '/top-21',
         'top-21': '/top-21',
         radar: '/top-21',
@@ -143,7 +199,7 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
         setCmdInput('');
         return;
       }
-      next.push({ type: 'output', text: `Unknown target "${arg}". Try: open apps | models | skills | top-21 | arcade | chess | quiz | constellation | vision | contact` });
+      next.push({ type: 'output', text: `Unknown target "${arg}". Try: open apps | projects | skills | models | mcp | cli | api | top-21 | arcade | vision | contact` });
     } else if (head === 'vault') {
       const rest = parts.slice(1).join(' ').trim();
       const sub = parts[1]?.toLowerCase() || '';
@@ -303,7 +359,7 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
             dir="ltr"
             className="px-3 py-1 rounded-md text-xs font-mono flex items-center gap-1.5 whitespace-nowrap bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 font-semibold"
           >
-            <Terminal className="w-3.5 h-3.5" /> kronvex&gt; CLI
+            <Terminal className="w-3.5 h-3.5" /> kronvex&gt; CLI v2.1.0
           </div>
           <button
             type="button"
@@ -345,7 +401,7 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
                 ref={inputRef}
                 value={cmdInput}
                 onChange={(e) => setCmdInput(e.target.value)}
-                placeholder="help | hardware | models | apps | skills | open models"
+                placeholder="help | projects | skills | models | apps | hardware | open mcp"
                 className="w-full bg-transparent text-slate-100 placeholder-slate-400 focus:outline-none"
               />
             </form>

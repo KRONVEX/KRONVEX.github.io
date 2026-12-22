@@ -18,7 +18,7 @@ import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
 import mcpMeta from '../data/mcp-meta.json';
 
 type InstallTab = 'windows' | 'unix' | 'direct' | 'agent';
-type DemoTab = 'repl' | 'audit' | 'scan' | 'chess' | 'bench' | 'search' | 'mcp';
+type DemoTab = 'repl' | 'projects' | 'skills' | 'audit' | 'scan' | 'chess' | 'bench' | 'search' | 'mcp';
 
 const INSTALL_SNIPPETS: Record<InstallTab, { label: string; shell: string; cmd: string; note: string }> = {
   windows: {
@@ -62,15 +62,48 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   ◈ KRONVEX · Cross-Platform Apps · Market Intelligence · Mission-Critical AI
 
   Tips for getting started:
-  1. Run doctor, search "webgpu", or models recommend to inspect KRONVEX live.
+  1. Run projects, skills, doctor, or search "webgpu" to inspect KRONVEX live.
   2. Pass --json or toggle /json for deterministic AI-agent output.
-  3. Type /help for all commands · /crest for full Cyber-Owl Hex emblem · /theme for palettes.
+  3. Type /help for all 34 tools · /crest for Cyber-Owl Hex emblem · /theme for palettes.
 
   ╭──────────────────────────────────────────────────────────────────────────╮
-  │ ● 33 Capabilities · Live MCP (mcp.kronvex.org) · Arcade · Security       │
+  │ ● 34 Capabilities · 12 Skills · 11 Projects · Live MCP · Security       │
   ╰──────────────────────────────────────────────────────────────────────────╯
-  ~/projects (kronvex v2.0.0)  ·  mcp.kronvex.org/mcp (read-only)  ·  theme:kronvex
+  ~/projects (kronvex v2.1.0)  ·  mcp.kronvex.org/mcp (read-only)  ·  theme:kronvex
   ❯ `,
+  },
+  projects: {
+    label: 'projects (11)',
+    command: 'kronvex projects',
+    output: `  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Open-Source Projects  github.com/KRONVEX · 11 repos                   │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  REPO                       CATEGORY         LICENSE     STACK
+  kronvex-ai-for-beginners   AI Academy       Apache-2.0  React 19, TypeScript, Python 3.15
+  kronvex-template-ai        Golden Template  MIT         TypeScript, MCP, AI Eval Harness
+  kronvex-template-saas      Golden Template  MIT         TypeScript, SaaS Core, PostgreSQL
+  kronvex-template-web       Golden Template  MIT         React, Vite, TypeScript
+  kronvex-template-desktop   Golden Template  MIT         Rust, Tauri, TypeScript
+  kronvex-template-mobile    Golden Template  MIT         Expo, React Native, TypeScript
+  kronvex-template-cloud     Golden Template  MIT         Docker, Kubernetes, Terraform
+  kronvex-template-ui        Golden Template  MIT         Design Tokens, WCAG 2.2, CSS
+  kronvex-mcp / cli / api    Core Tool        MIT         MCP, Node.js 0-Deps, OpenAPI 3.1`,
+  },
+  skills: {
+    label: 'skills (12)',
+    command: 'kronvex skills',
+    output: `  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Official Agent Skills  12 Published KRONVEX SKILL.md .ZIP Packages    │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  SLUG                          CATEGORY             PACKAGE
+  nexus-mcp-engine              Mission-Critical AI  34.2 KB (full .zip)
+  zeroburn-token-optimizer      Mission-Critical AI  47.8 KB (full .zip)
+  ironwall-advanced-security    Security & DevOps    230.4 KB (full .zip)
+  optixzero-design-engine       Cross-Platform       56.9 KB (full .zip)
+  forgecore-engineering-engine  Engineering          88.5 KB (full .zip)
+  + 7 more skills (infrapulse, rankpulse, truevoice, synapse, docforge, cleancraft, careerpilot)`,
   },
   audit: {
     label: 'audit <url>',
@@ -156,7 +189,8 @@ const COMMAND_GROUPS = [
   { cmd: 'kronvex', mode: 'REPL', desc: 'Launch Cyber-Owl Hex-Core interactive REPL with persistent history, Tab autocomplete & /json toggle' },
   { cmd: 'kronvex doctor', mode: 'Platform', desc: 'Probe live latency of kronvex.org & mcp.kronvex.org/mcp + host CPU/RAM diagnostics' },
   { cmd: 'kronvex search "<q>"', mode: 'MCP', desc: 'Live fuzzy search via Remote Code-Mode MCP (auto-falls back to local offline cache)' },
-  { cmd: 'kronvex apps / models / skills', mode: 'Catalog', desc: 'Inspect signed apps, match local AI models to host RAM (`models recommend`), and install `SKILL.md`' },
+  { cmd: 'kronvex projects [list|templates|info]', mode: 'GitHub', desc: 'Inspect all 11 open-source KRONVEX GitHub repos, AI Academy & 7 Golden Templates with .ZIP links' },
+  { cmd: 'kronvex apps / models / skills', mode: 'Catalog', desc: 'Inspect signed apps, match local AI models to host RAM (`models recommend`), and install all 12 official `SKILL.md` packs' },
   { cmd: 'kronvex research / top21', mode: 'Intel', desc: 'Query Top 21 frontier arXiv papers (+ BibTeX export) and live 6h GitHub & Hugging Face radar' },
   { cmd: 'kronvex mcp [discover|tools|call|config]', mode: 'MCP', desc: 'Inspect mcp.kronvex.org/mcp, invoke Code-Mode tools, and generate configs for 8 coding agents' },
   { cmd: 'kronvex chat [prompt]', mode: 'Local AI', desc: 'Stream private local AI chat via Ollama (127.0.0.1:11434) with automatic model detection' },
@@ -201,7 +235,7 @@ export function CliPage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div className="lg:col-span-8 space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-emerald-700 dark:text-emerald-300 uppercase">
-            <Terminal className="w-4 h-4" /> KRONVEX OFFICIAL TERMINAL CLI · KRONVEX / KVX v{mcpMeta.version}
+            <Terminal className="w-4 h-4" /> KRONVEX OFFICIAL TERMINAL CLI · KRONVEX / KVX v{mcpMeta.cliVersion ?? mcpMeta.version}
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-5xl text-black dark:text-white leading-[1.08] tracking-tight">
             One Terminal Interface for{' '}
@@ -255,9 +289,11 @@ export function CliPage() {
             </div>
           </div>
           <div>
-            <div className="font-brand text-2xl sm:text-3xl font-bold text-black dark:text-white">33 Tools</div>
+            <div className="font-brand text-2xl sm:text-3xl font-bold text-black dark:text-white">
+              {mcpMeta.cliCapabilities ?? 34} Tools
+            </div>
             <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-1">
-              Arcade · Audits · Local AI · MCP
+              12 Skills · 11 Repos · Arcade · MCP
             </div>
           </div>
         </div>
@@ -392,7 +428,7 @@ export function CliPage() {
                 <Cpu className="w-3.5 h-3.5" /> Complete Command Surface
               </div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-black dark:text-white mt-1">
-                33 Self-Describing Terminal Capabilities
+                {mcpMeta.cliCapabilities ?? 34} Self-Describing Terminal Capabilities
               </h2>
             </div>
             <span className="font-mono text-xs text-slate-600 dark:text-slate-400">

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * KRONVEX Official CLI (kronvex / kvx) — v2.0.0
- * Flagship 33-Capability Agent-Native & Developer Terminal Suite
+ * KRONVEX Official CLI (kronvex / kvx) — v2.1.0
+ * Flagship 34-Capability Agent-Native & Developer Terminal Suite
  *
  * Zero Dependencies · Pure Node.js >= 18 · Cross-Platform (Windows / macOS / Linux)
  * - Cyber-Owl Hex-Core TrueColor Banner + 100% KRONVEX Owl Brand Palette
@@ -23,7 +23,8 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
 export const CLI_NAME = 'kronvex';
-export const CLI_VERSION = '2.0.1';
+export const CLI_VERSION = '2.1.0';
+export const CLI_CAPABILITIES = 34;
 export const SITE_ORIGIN = 'https://kronvex.org';
 export const MCP_ENDPOINT = 'https://mcp.kronvex.org/mcp';
 
@@ -305,7 +306,7 @@ export const ReplSkin = {
     const ramGb = (os.totalmem() / 1024 ** 3).toFixed(0);
     const cores = os.cpus().length;
 
-    const noticeText = `33 Capabilities · Live MCP (mcp.kronvex.org) · Arcade · Security · 0 Deps`;
+    const noticeText = `34 Capabilities · 12 Skills · 11 Projects · Live MCP · Security · 0 Deps`;
     const padNotice = Math.max(0, w - 4 - noticeText.length);
 
     return [
@@ -315,9 +316,9 @@ export const ReplSkin = {
       `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KRONVEX')} ${paint(C.gray, '·')} ${paint(C.slate, 'Cross-Platform Apps · Market Intelligence · Mission-Critical AI')}`,
       '',
       `${paint(C.slate, '  Tips for getting started:')}`,
-      `  ${paint(C.gray, '1.')} Engineering: ${paint(accentRgb, 'doctor')}, ${paint(accentRgb, 'scan')}, ${paint(accentRgb, 'audit https://kronvex.org')}, ${paint(accentRgb, 'bench')}, ${paint(accentRgb, 'tree')}`,
+      `  ${paint(C.gray, '1.')} Platform:    ${paint(accentRgb, 'projects')}, ${paint(accentRgb, 'skills')}, ${paint(accentRgb, 'doctor')}, ${paint(accentRgb, 'scan')}, ${paint(accentRgb, 'audit https://kronvex.org')}`,
       `  ${paint(C.gray, '2.')} AI & Arcade: ${paint(secRgb, 'chat')}, ${paint(secRgb, 'search "webgpu"')}, ${paint(secRgb, 'chess')}, ${paint(secRgb, 'quiz --lang ar')}, ${paint(secRgb, 'defender')}`,
-      `  ${paint(C.gray, '3.')} Agents & UI: ${paint(goldRgb, '/help')} for all 33 tools · ${paint(goldRgb, '/json')} for agents · ${paint(goldRgb, '/crest')} · ${paint(goldRgb, '/theme')}`,
+      `  ${paint(C.gray, '3.')} Agents & UI: ${paint(goldRgb, '/help')} for all 34 tools · ${paint(goldRgb, '/json')} for agents · ${paint(goldRgb, '/crest')} · ${paint(goldRgb, '/theme')}`,
       '',
       `  ${paint(borderRgb, `╭${'─'.repeat(w - 2)}╮`)}`,
       `  ${paint(borderRgb, '│')} ${paint(C.ruby, '●')} ${paint(C.white, noticeText)}${' '.repeat(padNotice)}${paint(borderRgb, '│')}`,
@@ -990,15 +991,15 @@ function splitReplLine(line) {
 function buildAgentSkillMarkdown() {
   return `---
 name: kronvex-cli
-description: Official KRONVEX Terminal CLI v${CLI_VERSION} (33 capabilities) — live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, SKILL.md installer, and terminal Arcade games.
+description: Official KRONVEX Terminal CLI v${CLI_VERSION} (34 capabilities) — 12 published SKILL.md packages, 11 GitHub projects & Golden Templates, live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, and terminal Arcade games.
 ---
 
 # KRONVEX Official CLI v${CLI_VERSION} (\`kronvex\` / \`kvx\`)
 
 Pass \`--json\` or \`--output-format stream-json\` on any command for deterministic AI-agent output.
 
-## Key Commands (33 Total Capabilities)
-- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`apps\`, \`models [recommend]\`, \`skills [install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
+## Key Commands (34 Total Capabilities)
+- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`projects [list|templates|info]\`, \`apps\`, \`models [recommend]\`, \`skills [list|inspect|install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
 - **Local AI & Knowledge:** \`chat "<prompt>"\` (local Ollama), \`playbook [term]\`, \`bench\` (Local-AI Tier S/A/B/C)
 - **Security & Code Audits:** \`scan [dir]\` (secret leak CI gate), \`audit <url>\` (Security + SEO/GEO/AEO score), \`hash <file> --verify <hex>\`, \`tree [dir]\` (topology + LOC)
 - **Terminal Arcade:** \`chess [--move e2e4]\`, \`quiz [--lang en|fr|ar]\`, \`defender\`
@@ -1011,12 +1012,13 @@ function renderMainHelp() {
     '',
     renderKronvexHeroHeader(ACTIVE_THEME),
     '',
-    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 33-Capability Agent-Native & Developer Terminal`,
+    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 34-Capability Agent-Native & Developer Terminal`,
     '',
     `  ${paint(C.bold + C.gold, 'PLATFORM & MCP')}`,
     `    ${paint(C.green, 'doctor')}                          Live health, latency & host hardware diagnostics`,
     `    ${paint(C.green, 'search <query>')}                  Live fuzzy search via https://mcp.kronvex.org/mcp`,
-    `    ${paint(C.green, 'apps / models / skills')}          Browse apps, recommend local AI models & install SKILL.md`,
+    `    ${paint(C.green, 'projects [list|templates|info]')}  11 open-source GitHub repos, AI Academy & 7 Golden Templates`,
+    `    ${paint(C.green, 'apps / models / skills')}          Browse apps, recommend local AI models & install 12 SKILL.md packs`,
     `    ${paint(C.green, 'research / top21')}                Top 21 frontier papers (+ BibTeX) & GitHub/HF radar`,
     `    ${paint(C.green, 'mcp [discover|tools|call|config]')}Inspect & configure KRONVEX Code-Mode MCP Server`,
     `    ${paint(C.green, 'services / work / open [page]')}   Explore services, case studies & launch pages`,
@@ -1087,6 +1089,7 @@ async function cmdDoctor(opts) {
       syncedAt: catalog.syncedAt ?? catalog.generatedAt,
       counts: {
         apps: catalog.apps?.length ?? 0,
+        projects: catalog.projects?.length ?? 0,
         models: catalog.models?.length ?? 0,
         skills: catalog.skills?.length ?? 0,
         caseStudies: catalog.caseStudies?.length ?? 0,
@@ -1095,7 +1098,7 @@ async function cmdDoctor(opts) {
   } else apiHealth.error = apiRes.reason instanceof Error ? apiRes.reason.message : String(apiRes.reason);
 
   const report = {
-    cli: { name: CLI_NAME, version: CLI_VERSION, theme: ACTIVE_THEME, capabilities: 33 },
+    cli: { name: CLI_NAME, version: CLI_VERSION, theme: ACTIVE_THEME, capabilities: CLI_CAPABILITIES },
     status: mcpHealth.reachable && apiHealth.reachable ? 'operational' : 'degraded',
     host,
     endpoints: { mcp: mcpHealth, catalogApi: apiHealth },
@@ -1120,7 +1123,7 @@ async function cmdDoctor(opts) {
 async function cmdSearch(args, opts) {
   const query = args.join(' ').trim();
   if (!query) {
-    process.stderr.write(ReplSkin.error('Usage: kronvex search <query> [--category apps|models|skills|research|services|work] [--limit 10]\n'));
+    process.stderr.write(ReplSkin.error('Usage: kronvex search <query> [--category apps|projects|models|skills|research|services|work] [--limit 10]\n'));
     return 2;
   }
   const category = typeof opts.flags.category === 'string' ? opts.flags.category : 'all';
@@ -1140,8 +1143,9 @@ async function cmdSearch(args, opts) {
     const q = query.toLowerCase();
     const results = [];
     for (const a of catalog.apps || []) if (`${a.name} ${a.tagline}`.toLowerCase().includes(q)) results.push({ type: 'app', id: a.id, title: a.name, summary: a.tagline, url: `${SITE_ORIGIN}/apps` });
+    for (const pr of catalog.projects || []) if (`${pr.name} ${pr.repo} ${pr.category} ${pr.description} ${(pr.stack || []).join(' ')}`.toLowerCase().includes(q)) results.push({ type: 'project', id: pr.id, title: pr.name, summary: `${pr.category} · KRONVEX/${pr.repo}`, url: pr.repoUrl });
     for (const m of catalog.models || []) if (`${m.name} ${m.tagline || ''} ${m.description || ''}`.toLowerCase().includes(q)) results.push({ type: 'model', id: m.id, title: m.name, summary: m.tagline || m.description, url: `${SITE_ORIGIN}/models` });
-    for (const s of catalog.skills || []) if (`${s.name} ${s.description}`.toLowerCase().includes(q)) results.push({ type: 'skill', id: s.id, title: s.name, summary: s.description, url: `${SITE_ORIGIN}/skills` });
+    for (const s of catalog.skills || []) if (`${s.name} ${s.slug || ''} ${s.description}`.toLowerCase().includes(q)) results.push({ type: 'skill', id: s.id, title: s.name, summary: s.description, url: s.downloadUrl || `${SITE_ORIGIN}/skills` });
     for (const p of research.papers || []) if (`${p.title} ${p.lab} ${p.category}`.toLowerCase().includes(q)) results.push({ type: 'paper', id: p.arxivId, title: p.title, summary: `${p.lab} (${p.year})`, url: p.arxivUrl });
     payload = { query, category, totalMatches: results.length, results: results.slice(0, limit) };
   } finally {
@@ -1251,22 +1255,90 @@ async function cmdModels(args, opts) {
   return 0;
 }
 
+async function cmdProjects(args, opts) {
+  const sub = (args[0] || 'list').toLowerCase();
+  const catalog = await fetchJsonWithCache('catalog', opts);
+  const allProjects = catalog.projects || [];
+  if (sub === 'info' && args[1]) {
+    const needle = args[1].toLowerCase();
+    const project = allProjects.find(
+      (p) =>
+        p.id.toLowerCase() === needle ||
+        p.repo.toLowerCase() === needle ||
+        p.name.toLowerCase().includes(needle)
+    );
+    if (!project) {
+      process.stderr.write(ReplSkin.error(`Project not found: ${args[1]}\n`));
+      return 1;
+    }
+    outputResult(opts, project, () =>
+      [
+        '',
+        ReplSkin.toolCard('GitHub Project', `${project.name} (KRONVEX/${project.repo})`, project.category),
+        '',
+        ReplSkin.kv('Repository', project.repoUrl),
+        ReplSkin.kv('Direct .ZIP', project.zipUrl),
+        ...(project.templateUrl ? [ReplSkin.kv('Use Template', project.templateUrl)] : []),
+        ReplSkin.kv('Git Clone', `git clone ${project.repoUrl}.git`),
+        ReplSkin.kv('License', project.license),
+        ReplSkin.kv('Stack', (project.stack || []).join(' · ')),
+        '',
+        paint(C.slate, project.description),
+        '',
+      ].join('\n')
+    );
+    return 0;
+  }
+  const projects =
+    sub === 'templates' || sub === 'template'
+      ? allProjects.filter((p) => p.category === 'Golden Template')
+      : allProjects;
+  outputResult(opts, { count: projects.length, projects }, () =>
+    [
+      '',
+      ReplSkin.toolCard(
+        sub === 'templates' || sub === 'template' ? 'Golden Templates' : 'Open-Source Projects',
+        'github.com/KRONVEX · AI Academy, Templates & Core Tools',
+        `${projects.length} repos`
+      ),
+      '',
+      ReplSkin.table(
+        ['REPO', 'CATEGORY', 'LICENSE', 'STACK'],
+        projects.map((p) => [p.repo, p.category, p.license, (p.stack || []).slice(0, 3).join(', ')])
+      ),
+      '',
+    ].join('\n')
+  );
+  return 0;
+}
+
 async function cmdSkills(args, opts) {
   const sub = (args[0] || 'list').toLowerCase();
   const catalog = await fetchJsonWithCache('catalog', opts);
   const skills = catalog.skills || [];
+  const findSkill = (needleRaw) => {
+    const needle = needleRaw.toLowerCase();
+    return skills.find(
+      (s) =>
+        s.id.toLowerCase() === needle ||
+        String(s.slug || '').toLowerCase() === needle ||
+        s.name.toLowerCase().includes(needle)
+    );
+  };
   if (sub === 'inspect' && args[1]) {
-    const needle = args[1].toLowerCase();
-    const skill = skills.find((s) => s.id.toLowerCase() === needle || s.name.toLowerCase().includes(needle));
+    const skill = findSkill(args[1]);
     if (!skill) { process.stderr.write(ReplSkin.error(`Skill not found: ${args[1]}\n`)); return 1; }
     outputResult(opts, skill, () =>
       [
         '',
         ReplSkin.toolCard('Skill Inspect', `${skill.name} v${skill.version || '1.0'}`, skill.category),
         '',
-        ReplSkin.kv('ID', skill.id),
+        ReplSkin.kv('Slug / ID', `${skill.slug || skill.id} (${skill.id})`),
         ReplSkin.kv('Agents', (skill.compatibleAgents || []).join(', ')),
         ReplSkin.kv('Tags', (skill.tags || []).join(', ')),
+        ...(skill.repoUrl ? [ReplSkin.kv('GitHub Repo', skill.repoUrl)] : []),
+        ...(skill.downloadUrl ? [ReplSkin.kv('Full .ZIP', `${skill.downloadUrl} (${skill.packageSize || 'zip'} · ${skill.fileCount || '?'} files)`)] : []),
+        ...(skill.sha256 ? [ReplSkin.kv('SHA-256', skill.sha256)] : []),
         '',
         paint(C.slate, skill.contentPreview || skill.description),
         '',
@@ -1275,28 +1347,38 @@ async function cmdSkills(args, opts) {
     return 0;
   }
   if (sub === 'install' && args[1]) {
-    const needle = args[1].toLowerCase();
-    const skill = skills.find((s) => s.id.toLowerCase() === needle || s.name.toLowerCase().includes(needle));
+    const skill = findSkill(args[1]);
     if (!skill) { process.stderr.write(ReplSkin.error(`Skill not found: ${args[1]}\n`)); return 1; }
     const baseDir = path.resolve(typeof opts.flags.dir === 'string' ? opts.flags.dir : path.join(process.cwd(), '.kronvex-skills'));
-    const safeId = skill.id.replace(/[^a-zA-Z0-9_-]/g, '');
+    const safeId = (skill.slug || skill.id).replace(/[^a-zA-Z0-9_-]/g, '');
     const targetDir = path.join(baseDir, safeId);
     fs.mkdirSync(targetDir, { recursive: true });
     const targetFile = path.join(targetDir, 'SKILL.md');
     const body = skill.contentPreview
-      ? `${skill.contentPreview}\n\n<!-- Full interactive skill bundle: ${SITE_ORIGIN}/skills -->\n`
+      ? `${skill.contentPreview}\n\n<!-- Full package .ZIP: ${skill.downloadUrl || `${SITE_ORIGIN}/skills`} | Repo: ${skill.repoUrl || 'https://github.com/KRONVEX'} -->\n`
       : `---\nname: ${safeId}\ndescription: ${skill.description}\n---\n\n# ${skill.name}\n\n${skill.description}\n`;
     fs.writeFileSync(targetFile, body, 'utf-8');
-    const out = { installed: true, id: skill.id, path: targetFile, bytes: Buffer.byteLength(body, 'utf-8') };
-    outputResult(opts, out, () => `\n${ReplSkin.success(`Installed ${paint(C.bold + C.white, skill.id)} -> ${paint(C.cyan, targetFile)} (${out.bytes} bytes)`)}\n`);
+    const out = {
+      installed: true,
+      id: skill.id,
+      slug: skill.slug || safeId,
+      downloadUrl: skill.downloadUrl || null,
+      repoUrl: skill.repoUrl || null,
+      path: targetFile,
+      bytes: Buffer.byteLength(body, 'utf-8'),
+    };
+    outputResult(opts, out, () => `\n${ReplSkin.success(`Installed ${paint(C.bold + C.white, skill.slug || skill.id)} -> ${paint(C.cyan, targetFile)} (${out.bytes} bytes)`)}\n`);
     return 0;
   }
-  outputResult(opts, { count: skills.length, skills }, () =>
+  outputResult(opts, { count: skills.length, bundle: catalog.skillsBundle || null, skills }, () =>
     [
       '',
-      ReplSkin.toolCard('Agent Skills', 'Portable SKILL.md Workflows', `${skills.length} curated`),
+      ReplSkin.toolCard('Official Agent Skills', '12 Published KRONVEX SKILL.md .ZIP Packages ($0 LLM · 0 Deps)', `${skills.length} published`),
       '',
-      ReplSkin.table(['ID', 'NAME', 'CATEGORY', 'TAGS'], skills.map((s) => [s.id, s.name, s.category, (s.tags || []).slice(0, 3).join(', ')])),
+      ReplSkin.table(
+        ['SLUG', 'NAME', 'CATEGORY', 'PACKAGE'],
+        skills.map((s) => [s.slug || s.id, s.name, s.category, s.packageSize ? `${s.packageSize} (${s.fileCount} files)` : 'SKILL.md'])
+      ),
       '',
     ].join('\n')
   );
@@ -2226,11 +2308,14 @@ async function cmdTree(args, opts) {
 const OPEN_ROUTES = {
   home: `${SITE_ORIGIN}/`,
   apps: `${SITE_ORIGIN}/apps`,
+  projects: `${SITE_ORIGIN}/apps#github-projects`,
+  templates: `${SITE_ORIGIN}/apps#github-projects`,
   models: `${SITE_ORIGIN}/models`,
   chat: `${SITE_ORIGIN}/models?tab=chat`,
   skills: `${SITE_ORIGIN}/skills`,
   mcp: `${SITE_ORIGIN}/mcp`,
   cli: `${SITE_ORIGIN}/cli`,
+  api: `${SITE_ORIGIN}/api-docs`,
   work: `${SITE_ORIGIN}/work`,
   services: `${SITE_ORIGIN}/services`,
   playbook: `${SITE_ORIGIN}/playbook`,
@@ -2269,7 +2354,7 @@ async function cmdOpen(args, opts) {
 
 // 12. `kronvex completion [powershell|bash|zsh]` — Native OS Tab-Completion
 const ALL_TOP_COMMANDS = [
-  'doctor', 'search', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
+  'doctor', 'search', 'projects', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
   'chat', 'playbook', 'glossary', 'bench', 'scan', 'audit', 'hash', 'tree', 'chess', 'quiz',
   'defender', 'open', 'completion', 'crest', 'theme', 'skill-md', 'cache', 'update', 'help',
 ];
@@ -2356,7 +2441,7 @@ export async function dispatch(argv) {
   const cmd = rawCmd ? rawCmd.replace(/^\//, '').toLowerCase() : '';
 
   if (opts.flags.version) {
-    outputResult(opts, { name: CLI_NAME, version: CLI_VERSION, capabilities: 33, theme: ACTIVE_THEME, node: process.version }, () => `${CLI_NAME} v${CLI_VERSION}`);
+    outputResult(opts, { name: CLI_NAME, version: CLI_VERSION, capabilities: CLI_CAPABILITIES, theme: ACTIVE_THEME, node: process.version }, () => `${CLI_NAME} v${CLI_VERSION}`);
     return 0;
   }
   if (opts.flags.help || cmd === 'help') {
@@ -2373,6 +2458,7 @@ export async function dispatch(argv) {
       case 'doctor': case 'status': return await cmdDoctor(opts);
       case 'search': return await cmdSearch(rest, opts);
       case 'apps': return await cmdApps(rest, opts);
+      case 'projects': case 'repos': case 'templates': return await cmdProjects(cmd === 'templates' ? ['templates', ...rest] : rest, opts);
       case 'models': return await cmdModels(rest, opts);
       case 'skills': return await cmdSkills(rest, opts);
       case 'research': case 'papers': return await cmdResearch(rest, opts);
@@ -2413,7 +2499,7 @@ export async function dispatch(argv) {
       }
       case 'cache': return await cmdCache(rest, opts);
       default:
-        process.stderr.write(ReplSkin.error(`Unknown command: "${rawCmd}". Run \`kronvex --help\` for all 33 capabilities.\n`));
+        process.stderr.write(ReplSkin.error(`Unknown command: "${rawCmd}". Run \`kronvex --help\` for all ${CLI_CAPABILITIES} capabilities.\n`));
         return 2;
     }
   } catch (err) {

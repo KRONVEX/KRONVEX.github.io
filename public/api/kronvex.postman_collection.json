@@ -88,6 +88,31 @@
       }
     },
     {
+      "name": "GET Open-Source GitHub Projects (11)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Envelope ok=true & tier=1\", () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.tier).to.eql(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/projects"
+      }
+    },
+    {
       "name": "GET Local AI Models",
       "event": [
         {
@@ -138,7 +163,7 @@
       }
     },
     {
-      "name": "GET AI Agent Skills",
+      "name": "GET Official AI Agent Skills (12)",
       "event": [
         {
           "listen": "test",

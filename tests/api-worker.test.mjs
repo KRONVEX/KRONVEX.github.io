@@ -77,6 +77,18 @@ test('GET /v1/apps, /v1/models/recommend, /v1/skills, /v1/research/:id/bibtex, /
   assert.equal(oneApp.status, 200);
   assert.equal(oneApp.json.data.id, firstAppId);
 
+  const projects = await callApi('/v1/projects');
+  assert.equal(projects.status, 200);
+  assert.equal(projects.json.data.count, 11);
+  const oneProj = await callApi('/v1/projects/kronvex-ai-for-beginners');
+  assert.equal(oneProj.status, 200);
+  assert.equal(oneProj.json.data.repo, 'kronvex-ai-for-beginners');
+
+  const skills = await callApi('/v1/skills');
+  assert.equal(skills.status, 200);
+  assert.equal(skills.json.data.count, 12);
+  assert.ok(skills.json.data.skillsBundle?.downloadUrl);
+
   const rec = await callApi('/v1/models/recommend?ramGb=16');
   assert.equal(rec.status, 200);
   assert.equal(rec.json.data.ramGb, 16);
@@ -133,8 +145,8 @@ test('Unified Worker maintains 100% backward compatibility on POST /mcp & retire
 
   const search = await callApi('/mcp', {
     method: 'POST',
-    body: { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'kronvex_search', arguments: { query: 'webgpu', limit: 2 } } },
+    body: { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'kronvex_search', arguments: { query: 'template', category: 'projects', limit: 7 } } },
   });
   assert.equal(search.status, 200);
-  assert.ok(search.json.result.structuredContent.totalMatches >= 1);
+  assert.equal(search.json.result.structuredContent.totalMatches, 7);
 });

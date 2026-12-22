@@ -34,8 +34,9 @@ const ENDPOINT_PRESETS: EndpointPreset[] = [
   { id: 'health', method: 'GET', path: '/v1/health', tag: 'System', summary: 'Operational health, surfaces & endpoint index' },
   { id: 'search', method: 'GET', path: '/v1/search?q=webgpu&limit=4&fields=type,id,title,url', tag: 'System', summary: 'Unified fuzzy search with field projection' },
   { id: 'apps', method: 'GET', path: '/v1/apps', tag: 'Catalog', summary: 'Signed cross-platform Windows & Android apps' },
+  { id: 'projects', method: 'GET', path: '/v1/projects', tag: 'Catalog', summary: '11 open-source GitHub repos, AI Academy & 7 Golden Templates (.ZIP)' },
   { id: 'recommend', method: 'GET', path: '/v1/models/recommend?ramGb=16', tag: 'Catalog', summary: 'Local AI model fit recommendations by RAM' },
-  { id: 'skills', method: 'GET', path: '/v1/skills?fields=id,name,category,tags', tag: 'Catalog', summary: 'Curated SKILL.md agent workflows' },
+  { id: 'skills', method: 'GET', path: '/v1/skills?fields=id,slug,name,category,downloadUrl,packageSize', tag: 'Catalog', summary: '12 official published KRONVEX SKILL.md .ZIP packages' },
   { id: 'bibtex', method: 'GET', path: '/v1/research/1/bibtex', tag: 'Intel', summary: 'Verified arXiv BibTeX citation for Paper #1' },
   { id: 'top21', method: 'GET', path: '/v1/top21?board=github&limit=5', tag: 'Intel', summary: 'Live 6h GitHub & Hugging Face Top 21 radar' },
   { id: 'playbook', method: 'GET', path: '/v1/playbook?q=mcp', tag: 'Knowledge', summary: 'Engineering laws & AI/MCP/GEO glossary' },
@@ -80,6 +81,8 @@ function buildCodeSnippet(lang: SnippetLang, preset: EndpointPreset): string {
     return `import requests\nres = requests.get("${url}")\nprint(res.json()["data"])`;
   }
   if (preset.id === 'search') return 'kronvex search "webgpu" --limit 4 --json';
+  if (preset.id === 'projects') return 'kronvex projects --json';
+  if (preset.id === 'skills') return 'kronvex skills --json';
   if (preset.id === 'recommend') return 'kronvex models recommend --json';
   if (preset.id === 'bibtex') return 'kronvex research bibtex 1 --json';
   if (preset.id === 'top21') return 'kronvex top21 github --limit 5 --json';
@@ -413,8 +416,8 @@ export function ApiDocsPage() {
             className="font-display font-bold text-2xl sm:text-3xl text-black dark:text-white"
           />
           <p className="text-sm text-slate-800 dark:text-slate-200">
-            Connect via <code>https://mcp.kronvex.org/mcp</code> or install the 33-tool zero-dependency{' '}
-            <code>kronvex</code> CLI.
+            Connect via <code>https://mcp.kronvex.org/mcp</code> or install the {mcpMeta.cliCapabilities ?? 34}-tool zero-dependency{' '}
+            <code>kronvex</code> CLI (v{mcpMeta.cliVersion ?? mcpMeta.version}).
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

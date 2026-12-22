@@ -8,7 +8,7 @@
 
 const SERVER_NAME = 'kronvex-edge-gateway';
 const MCP_SERVER_NAME = 'kronvex-mcp-remote';
-const API_VERSION = '1.0.0';
+const API_VERSION = '2.1.0';
 const PROTOCOL_VERSION = '2025-03-26';
 const MAX_MCP_BODY_BYTES = 4 * 1024 * 1024;
 const MAX_BATCH_BODY_BYTES = 1 * 1024 * 1024;
@@ -25,12 +25,12 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_search',
     description:
-      'Fuzzy search across KRONVEX apps, local WebGPU AI models, SKILL.md agent workflows, Top 21 research papers, services, and case studies.',
+      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 research papers, services, and case studies.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Search keywords' },
-        category: { type: 'string', enum: ['all', 'apps', 'models', 'skills', 'research', 'services', 'work'] },
+        category: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'research', 'services', 'work'] },
         limit: { type: 'number', description: 'Max results 1-25 (default 10)' },
       },
       required: ['query'],
@@ -40,11 +40,11 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_query',
     description:
-      'Structured single-round-trip dataset query across KRONVEX datasets (org, apps, models, skills, research, top21, services, work) with optional field projection and filtering.',
+      'Structured single-round-trip dataset query across KRONVEX datasets (org, pillars, apps, projects, models, skills, research, top21, services, work) with optional field projection and filtering.',
     inputSchema: {
       type: 'object',
       properties: {
-        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'models', 'skills', 'research', 'top21', 'services', 'work'] },
+        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'projects', 'models', 'skills', 'research', 'top21', 'services', 'work'] },
         filter: { type: 'string', description: 'Optional case-insensitive substring filter' },
         fields: { type: 'array', items: { type: 'string' }, description: 'Optional list of fields to project' },
         limit: { type: 'number', description: 'Max rows 1-25 (default 10)' },
@@ -185,6 +185,23 @@ async function runSearch(args = {}, fetchJson = defaultFetchJson) {
       pool.push({ type: 'app', id: a.id, title: a.name, summary: a.tagline, url: 'https://kronvex.org/apps', _t: `${a.name} ${a.tagline} ${a.description || ''}` });
     }
   }
+  if (category === 'all' || category === 'projects') {
+    for (const pr of catalog.projects || []) {
+      pool.push({
+        type: 'project',
+        id: pr.id,
+        repo: pr.repo,
+        title: pr.name,
+        category: pr.category,
+        summary: pr.description,
+        repoUrl: pr.repoUrl,
+        zipUrl: pr.zipUrl,
+        templateUrl: pr.templateUrl || null,
+        url: 'https://kronvex.org/apps#github-projects',
+        _t: `${pr.name} ${pr.repo} ${pr.category} ${pr.description} ${(pr.stack || []).join(' ')}`,
+      });
+    }
+  }
   if (category === 'all' || category === 'models') {
     for (const m of catalog.models || []) {
       pool.push({ type: 'model', id: m.id, title: m.name, summary: m.tagline ?? m.description, url: 'https://kronvex.org/models', _t: `${m.name} ${m.tagline || ''} ${m.description || ''}` });
@@ -192,7 +209,18 @@ async function runSearch(args = {}, fetchJson = defaultFetchJson) {
   }
   if (category === 'all' || category === 'skills') {
     for (const s of catalog.skills || []) {
-      pool.push({ type: 'skill', id: s.id, title: s.name, summary: s.summary ?? s.description, url: 'https://kronvex.org/skills', _t: `${s.name} ${s.summary || s.description || ''} ${(s.tags || []).join(' ')}` });
+      pool.push({
+        type: 'skill',
+        id: s.id,
+        slug: s.slug || s.id,
+        title: s.name,
+        summary: s.summary ?? s.description,
+        repoUrl: s.repoUrl || null,
+        downloadUrl: s.downloadUrl || null,
+        packageSize: s.packageSize || null,
+        url: 'https://kronvex.org/skills',
+        _t: `${s.name} ${s.slug || ''} ${s.summary || s.description || ''} ${(s.tags || []).join(' ')}`,
+      });
     }
   }
   if (category === 'all' || category === 'research') {
@@ -285,6 +313,7 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
           },
           endpoints: [
             'GET /v1/health', 'GET /v1/search?q=', 'GET /v1/apps', 'GET /v1/apps/:id',
+            'GET /v1/projects', 'GET /v1/projects/:id',
             'GET /v1/models', 'GET /v1/models/recommend?ramGb=', 'GET /v1/models/:id',
             'GET /v1/skills', 'GET /v1/skills/:id', 'GET /v1/research',
             'GET /v1/research/:id', 'GET /v1/research/:id/bibtex', 'GET /v1/top21',
@@ -319,6 +348,26 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
     return { status: 200, body: okEnvelope(found, t0) };
   }
 
+  if (pathname === '/v1/projects') {
+    const cat = await fetchJson('/api/catalog.json');
+    const categoryFilter = (sp.get('category') || '').trim().toLowerCase();
+    let projects = cat.projects || [];
+    if (categoryFilter) {
+      projects = projects.filter((p) => String(p.category || '').toLowerCase() === categoryFilter);
+    }
+    projects = projectRows(projects, fields);
+    return { status: 200, body: okEnvelope({ count: projects.length, projects }, t0) };
+  }
+  if (pathname.startsWith('/v1/projects/')) {
+    const id = decodeURIComponent(pathname.slice('/v1/projects/'.length)).toLowerCase();
+    const cat = await fetchJson('/api/catalog.json');
+    const found = (cat.projects || []).find(
+      (p) => p.id.toLowerCase() === id || String(p.repo || '').toLowerCase() === id
+    );
+    if (!found) return { status: 404, body: errEnvelope('not_found', `Project not found: ${id}`, 'Call GET /v1/projects to list valid IDs/repos') };
+    return { status: 200, body: okEnvelope(found, t0) };
+  }
+
   if (pathname === '/v1/models') {
     const cat = await fetchJson('/api/catalog.json');
     const models = projectRows(cat.models || [], fields);
@@ -345,13 +394,15 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
   if (pathname === '/v1/skills') {
     const cat = await fetchJson('/api/catalog.json');
     const skills = projectRows(cat.skills || [], fields);
-    return { status: 200, body: okEnvelope({ count: skills.length, skills }, t0) };
+    return { status: 200, body: okEnvelope({ count: skills.length, skillsBundle: cat.skillsBundle || null, skills }, t0) };
   }
   if (pathname.startsWith('/v1/skills/')) {
     const id = decodeURIComponent(pathname.slice('/v1/skills/'.length)).toLowerCase();
     const cat = await fetchJson('/api/catalog.json');
-    const found = (cat.skills || []).find((s) => s.id.toLowerCase() === id);
-    if (!found) return { status: 404, body: errEnvelope('not_found', `Skill not found: ${id}`, 'Call GET /v1/skills to list valid IDs') };
+    const found = (cat.skills || []).find(
+      (s) => s.id.toLowerCase() === id || String(s.slug || '').toLowerCase() === id
+    );
+    if (!found) return { status: 404, body: errEnvelope('not_found', `Skill not found: ${id}`, 'Call GET /v1/skills to list valid IDs/slugs') };
     return { status: 200, body: okEnvelope(found, t0) };
   }
 
