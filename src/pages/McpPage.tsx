@@ -319,9 +319,9 @@ export function McpPage() {
         </div>
       </section>
 
-      {/* Client Config Generator */}
+      {/* Client Config Generator — Open Editorial */}
       <ScrollReveal>
-        <section className="p-6 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-5">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
@@ -394,9 +394,9 @@ export function McpPage() {
             </pre>
           </div>
 
-          {/* SHA-256 Verification Bar */}
+          {/* SHA-256 Verification Strip (Open Hairline) */}
           {mcpMeta.stdioSha256 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-black/30 border border-slate-200 dark:border-white/10 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/60 dark:border-white/10 text-xs font-mono">
               <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 overflow-x-auto">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span className="font-bold">kronvex-mcp.mjs SHA-256:</span>
@@ -415,9 +415,9 @@ export function McpPage() {
         </section>
       </ScrollReveal>
 
-      {/* Live In-Browser MCP Playground */}
+      {/* Live In-Browser MCP Playground — Open Editorial */}
       <ScrollReveal>
-        <section className="p-6 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
@@ -491,17 +491,17 @@ export function McpPage() {
         </section>
       </ScrollReveal>
 
-      {/* 4-Layer Security & Static API Endpoints */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-4">
+      {/* 4-Layer Security & Static API Endpoints — Open Hairline Architecture */}
+      <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="lg:col-span-7 space-y-6">
           <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5" /> 4-Layer NexusMCP Production Security
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
             {SECURITY_LAYERS.map((layer) => (
               <div
                 key={layer.code}
-                className="p-5 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] space-y-2"
+                className="pt-5 border-t border-slate-300/80 dark:border-white/15 space-y-2"
               >
                 <div className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   {layer.code} // HARDENED
@@ -513,11 +513,11 @@ export function McpPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 lg:border-s border-slate-300/70 dark:border-white/15 lg:ps-10 space-y-5">
           <div className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
             Static Edge JSON & Discovery Endpoints
           </div>
-          <div className="p-5 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] space-y-3">
+          <div className="divide-y divide-slate-300/70 dark:divide-white/10 border-t border-b border-slate-300/70 dark:border-white/10">
             {[
               { label: 'MCP Discovery Manifest', href: '/.well-known/mcp.json', note: 'Dual-transport spec' },
               { label: 'Full Catalog Snapshot', href: '/api/catalog.json', note: `${mcpMeta.counts.apps} apps · ${mcpMeta.counts.models} models · ${mcpMeta.counts.skills} skills` },
@@ -530,10 +530,10 @@ export function McpPage() {
                 href={ep.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-white/10 hover:border-emerald-500 transition"
+                className="group flex items-center justify-between gap-3 py-3.5 hover:text-emerald-600 dark:hover:text-emerald-300 transition"
               >
                 <div>
-                  <div className="text-sm font-bold text-black dark:text-white">{ep.label}</div>
+                  <div className="text-sm font-bold text-black dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition">{ep.label}</div>
                   <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
                     {ep.href} · {ep.note}
                   </div>

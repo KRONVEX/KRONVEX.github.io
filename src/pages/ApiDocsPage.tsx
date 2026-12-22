@@ -236,9 +236,9 @@ export function ApiDocsPage() {
         </div>
       </section>
 
-      {/* Interactive Live API Playground */}
+      {/* Interactive Live API Playground — Open Editorial */}
       <ScrollReveal>
-        <section className="p-6 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-5">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
@@ -344,38 +344,38 @@ export function ApiDocsPage() {
         </section>
       </ScrollReveal>
 
-      {/* Endpoint Directory + Contracts */}
+      {/* Endpoint Directory + Contracts — Open Hairline Architecture */}
       <ScrollReveal>
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8 space-y-4">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-8 space-y-6">
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
               <Code2 className="w-3.5 h-3.5" /> Full REST v1 Endpoint Matrix
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
               {ENDPOINT_PRESETS.map((ep) => (
                 <div
                   key={ep.id}
-                  className="p-4 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] space-y-1.5"
+                  className="pt-4 border-t border-slate-300/80 dark:border-white/15 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 font-mono text-xs">
                     <span className={ep.method === 'POST' ? 'font-bold text-amber-600 dark:text-amber-400' : 'font-bold text-emerald-600 dark:text-emerald-400'}>
                       {ep.method} {ep.path.split('?')[0]}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-sky-500/15 text-sky-800 dark:text-sky-300">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
                       {ep.tag}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-700 dark:text-slate-300">{ep.summary}</p>
+                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{ep.summary}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 lg:border-s border-slate-300/70 dark:border-white/15 lg:ps-10 space-y-5">
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" /> Machine-Readable Contracts
             </div>
-            <div className="p-5 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] space-y-3">
+            <div className="divide-y divide-slate-300/70 dark:divide-white/10 border-t border-b border-slate-300/70 dark:border-white/10">
               {[
                 { label: 'OpenAPI 3.1.0 Contract', href: '/openapi.json', note: 'Import into Swagger, Postman, GPT Actions' },
                 { label: 'Postman Collection v2.1', href: '/api/kronvex.postman_collection.json', note: 'Pre-configured tests & variables' },
@@ -388,10 +388,10 @@ export function ApiDocsPage() {
                   href={doc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-white/10 hover:border-emerald-500 transition"
+                  className="group flex items-center justify-between gap-3 py-3.5 hover:text-emerald-600 dark:hover:text-emerald-300 transition"
                 >
                   <div>
-                    <div className="text-sm font-bold text-black dark:text-white">{doc.label}</div>
+                    <div className="text-sm font-bold text-black dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition">{doc.label}</div>
                     <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">{doc.note}</div>
                   </div>
                   <ExternalLink className="w-4 h-4 text-emerald-500 shrink-0" />

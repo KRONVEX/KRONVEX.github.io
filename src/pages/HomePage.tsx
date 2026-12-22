@@ -366,7 +366,7 @@ export function HomePage({ hardware, onOpenTerminal }: HomePageProps) {
                     onClick={() => navigate('/models?tab=chat')}
                     className="w-full text-left text-base sm:text-lg font-medium text-black dark:text-white hover:text-sky-600 dark:hover:text-sky-300 transition"
                   >
-                    Ask KRONVEX Local AI anything, inspect SKILL.md, or press Ctrl+K for actions...
+                    Ask KRONVEX Local AI anything, inspect SKILL.md, or launch kronvex&gt; CLI...
                   </button>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-300/70 dark:border-slate-800">

@@ -166,8 +166,8 @@ export function SkillsPage() {
         </div>
       </div>
 
-      {/* Flagship 12-Skill Direct Download Strip */}
-      <div className="rounded-2xl border border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-950/20 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Flagship 12-Skill Direct Download Strip — Open Editorial Accent Band */}
+      <div className="border-y border-emerald-500/40 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
             <ShieldCheck className="w-4 h-4" />

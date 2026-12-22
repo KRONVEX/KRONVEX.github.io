@@ -201,17 +201,17 @@ export function WorkPage() {
         </div>
       </section>
 
-      {/* Case Studies List */}
-      <section className="space-y-10">
+      {/* Case Studies List — Open Editorial Hairline Sections (Zero Opaque Boxes) */}
+      <section className="divide-y divide-slate-300/80 dark:divide-white/15 border-t border-slate-300/80 dark:border-white/15">
         {visible.map((cs, idx) => (
-          <ScrollReveal key={cs.id} delayMs={idx * 70}>
-            <article className="p-7 sm:p-9 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-7">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-6">
+          <ScrollReveal key={cs.id} delayMs={idx * 65}>
+            <article className="py-12 first:pt-10 space-y-7">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-2">
                 <div className="space-y-2 max-w-3xl">
                   <div className="flex items-center gap-3 font-mono text-xs">
                     <span className="font-brand font-bold text-emerald-600 dark:text-emerald-400">{cs.code}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30">
-                      {cs.category}
+                    <span className="text-sky-700 dark:text-sky-300 font-bold uppercase tracking-wider">
+                      · {cs.category}
                     </span>
                   </div>
                   <h2 className="font-display font-bold text-2xl sm:text-3xl text-black dark:text-white">
@@ -247,17 +247,17 @@ export function WorkPage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 space-y-5 lg:border-s border-slate-200/80 dark:border-white/10 lg:ps-8">
+                <div className="lg:col-span-5 space-y-5 lg:border-s border-slate-300/70 dark:border-white/15 lg:ps-8">
                   <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                     03 // Verified Outcomes
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+                  <div className="divide-y divide-slate-300/60 dark:divide-white/10 border-y border-slate-300/60 dark:border-white/10">
                     {cs.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 flex items-center justify-between gap-3"
+                        className="py-3 flex items-center justify-between gap-3"
                       >
-                        <span className="text-xs text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                        <span className="text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                           {m.label}
                         </span>
@@ -267,15 +267,8 @@ export function WorkPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {cs.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-white/5 border border-slate-300/70 dark:border-white/10 text-slate-900 dark:text-slate-100"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="font-mono text-xs font-medium text-slate-700 dark:text-slate-300 tracking-wide pt-1">
+                    {cs.stack.join(' · ')}
                   </div>
                 </div>
               </div>

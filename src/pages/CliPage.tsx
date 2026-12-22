@@ -263,9 +263,9 @@ export function CliPage() {
         </div>
       </section>
 
-      {/* 1-Line Installers */}
+      {/* 1-Line Installers — Open Editorial */}
       <ScrollReveal>
-        <section className="p-6 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-5">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
@@ -314,7 +314,7 @@ export function CliPage() {
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">{activeInstall.note}</p>
 
           {mcpMeta.cliSha256 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-black/30 border border-slate-200 dark:border-white/10 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/60 dark:border-white/10 text-xs font-mono">
               <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 overflow-x-auto">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span className="font-bold">kronvex.mjs SHA-256:</span>
@@ -333,9 +333,9 @@ export function CliPage() {
         </section>
       </ScrollReveal>
 
-      {/* Interactive Terminal Preview */}
+      {/* Interactive Terminal Preview — Open Editorial */}
       <ScrollReveal>
-        <section className="p-6 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
@@ -389,9 +389,9 @@ export function CliPage() {
         </section>
       </ScrollReveal>
 
-      {/* Command Reference Table */}
+      {/* Command Reference — Open Hairline Grid */}
       <ScrollReveal>
-        <section className="space-y-6">
+        <section className="border-t border-slate-300/70 dark:border-white/15 pt-14 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="font-mono text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
@@ -406,17 +406,17 @@ export function CliPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-7">
             {COMMAND_GROUPS.map((item) => (
               <div
                 key={item.cmd}
-                className="p-5 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] flex flex-col justify-between gap-2"
+                className="pt-5 border-t border-slate-300/80 dark:border-white/15 flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between gap-3">
                   <code className="font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300">
                     {item.cmd}
                   </code>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30 shrink-0">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 shrink-0">
                     {item.mode}
                   </span>
                 </div>

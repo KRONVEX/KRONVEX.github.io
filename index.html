@@ -239,21 +239,13 @@
     </script>
 
     <script>
-      // Prevent SEO static-shell FOUC on refresh & sync theme before first paint
+      // Sync saved theme before first paint (zero flash on refresh)
       (function () {
-        var root = document.documentElement;
-        root.classList.add('js-hydrating');
         try {
           var saved = localStorage.getItem('kronvex-theme');
-          if (saved === 'light') root.classList.remove('dark');
-          else root.classList.add('dark');
+          if (saved === 'light') document.documentElement.classList.remove('dark');
+          else document.documentElement.classList.add('dark');
         } catch (e) {}
-        var st = document.createElement('style');
-        st.textContent =
-          'html.js-hydrating #kronvex-seo-shell{display:none!important}' +
-          'html:not(.dark) body{background-color:#ffffff;color:#000000}' +
-          'html.dark body{background-color:#050811;color:#ffffff}';
-        document.head.appendChild(st);
       })();
 
       // Restore SPA route redirected by GitHub Pages 404.html
@@ -272,9 +264,10 @@
     </script>
   </head>
   <body class="bg-white text-black dark:bg-[#050811] dark:text-white antialiased selection:bg-sky-600 selection:text-white dark:selection:bg-sky-500/40 dark:selection:text-white">
-    <div id="root">
-      <!-- Semantic Static Shell (Replaced Immediately Upon React Mount — Full Crawler, SEO & AEO Readiness) -->
-      <div id="kronvex-seo-shell" style="max-width:1200px;margin:0 auto;padding:24px;color:#f8fafc;background:#050811;font-family:system-ui,-apple-system,sans-serif;">
+    <div id="root"></div>
+    <noscript>
+      <!-- Non-JS Semantic Fallback (Never rendered in JS-enabled browsers — zero refresh flash) -->
+      <div style="max-width:1200px;margin:0 auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;">
         <a href="#main-content" class="sr-only focus:not-sr-only">Skip to main content</a>
         <header>
           <nav aria-label="Primary Navigation">
@@ -363,7 +356,7 @@
           </nav>
         </footer>
       </div>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

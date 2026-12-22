@@ -83,7 +83,6 @@ export function App() {
   });
 
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [cmdMode, setCmdMode] = useState<'palette' | 'terminal'>('palette');
   const [vaultState, setVaultState] = useState<{
     payload: DecryptedArchitectVault;
     proofCode: string;
@@ -114,7 +113,6 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setCmdMode('palette');
         setCmdOpen((v) => !v);
       } else if (e.key === 'Escape') {
         setCmdOpen(false);
@@ -144,8 +142,7 @@ export function App() {
     };
   }, []);
 
-  const openCommand = (mode: 'palette' | 'terminal' = 'palette') => {
-    setCmdMode(mode);
+  const openTerminal = () => {
     setCmdOpen(true);
   };
 
@@ -159,7 +156,7 @@ export function App() {
           <Navbar
             darkMode={darkMode}
             onToggleTheme={() => setDarkMode((d) => !d)}
-            onOpenCommand={openCommand}
+            onOpenTerminal={openTerminal}
             hardware={hardware}
           />
 
@@ -168,7 +165,7 @@ export function App() {
               <Routes>
                 <Route
                   path="/"
-                  element={<HomePage hardware={hardware} onOpenTerminal={() => openCommand('terminal')} />}
+                  element={<HomePage hardware={hardware} onOpenTerminal={openTerminal} />}
                 />
                 <Route path="/apps" element={<AppsPage hardware={hardware} />} />
                 <Route path="/models" element={<ModelsPage hardware={hardware} />} />
@@ -196,19 +193,18 @@ export function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route
                   path="*"
-                  element={<HomePage hardware={hardware} onOpenTerminal={() => openCommand('terminal')} />}
+                  element={<HomePage hardware={hardware} onOpenTerminal={openTerminal} />}
                 />
               </Routes>
             </Suspense>
           </main>
 
-          <Footer onOpenTerminal={() => openCommand('terminal')} />
+          <Footer onOpenTerminal={openTerminal} />
 
           {cmdOpen && (
             <Suspense fallback={null}>
               <CommandTerminal
                 open={cmdOpen}
-                initialMode={cmdMode}
                 onClose={() => setCmdOpen(false)}
                 hardware={hardware}
               />
@@ -222,7 +218,7 @@ export function App() {
                 onClose={() => setGatewayView(null)}
                 onOpenBuiltInCli={() => {
                   setGatewayView(null);
-                  openCommand('terminal');
+                  openTerminal();
                 }}
                 onUnlocked={({ payload, proofCode }) => {
                   setGatewayView(null);

@@ -209,10 +209,10 @@ export function PlaybookPage() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
           {PLAYBOOK_LAWS.map((law, idx) => (
             <ScrollReveal key={law.num} delayMs={idx * 60}>
-              <div className="h-full p-6 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/75 dark:bg-white/[0.03] space-y-3">
+              <div className="h-full pt-6 border-t-2 border-emerald-500/60 space-y-3">
                 <div className="font-brand text-base font-bold text-emerald-600 dark:text-emerald-400">
                   LAW {law.num}
                 </div>
@@ -269,20 +269,20 @@ export function PlaybookPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
           {filteredTerms.map((item) => (
             <article
               key={item.term}
-              className="p-6 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] space-y-3"
+              className="pt-6 border-t border-slate-300/80 dark:border-white/15 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display font-bold text-lg text-black dark:text-white">{item.term}</h3>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30 shrink-0">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 shrink-0">
                   {item.category}
                 </span>
               </div>
               <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">{item.definition}</p>
-              <div className="pt-2 border-t border-slate-200/80 dark:border-white/10 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+              <div className="pt-2 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                 <span>
                   <strong>Why it matters:</strong> {item.whyItMatters}

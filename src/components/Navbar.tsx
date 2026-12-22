@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Command,
   Cpu,
   Flame,
   Gamepad2,
@@ -24,11 +23,11 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 interface NavbarProps {
   darkMode: boolean;
   onToggleTheme: () => void;
-  onOpenCommand: (mode?: 'palette' | 'terminal') => void;
+  onOpenTerminal: () => void;
   hardware: DetectedHardware;
 }
 
-export function Navbar({ darkMode, onToggleTheme, onOpenCommand }: NavbarProps) {
+export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps) {
   const { pathname } = useLocation();
   const { t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -97,21 +96,7 @@ export function Navbar({ darkMode, onToggleTheme, onOpenCommand }: NavbarProps) 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={() => onOpenCommand('palette')}
-            className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap shrink-0 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-950 dark:text-white transition"
-            title={`${t.nav.search} (Ctrl+K)`}
-            aria-label={t.nav.search}
-          >
-            <Command className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-            <span className="hidden xl:inline">{t.nav.search}</span>
-            <kbd className="hidden 2xl:inline px-1.5 py-0.5 text-[10px] rounded whitespace-nowrap bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-black dark:text-white">
-              Ctrl K
-            </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenCommand('terminal')}
+            onClick={onOpenTerminal}
             className="hidden sm:inline-flex p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-sky-700 dark:text-sky-300 transition"
             title={t.nav.openCli}
             aria-label={t.nav.openCli}
@@ -168,7 +153,7 @@ export function Navbar({ darkMode, onToggleTheme, onOpenCommand }: NavbarProps) 
             type="button"
             onClick={() => {
               setMobileOpen(false);
-              onOpenCommand('terminal');
+              onOpenTerminal();
             }}
             className="w-full sm:hidden flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-mono font-semibold text-sky-700 dark:text-sky-300 hover:bg-slate-100 dark:hover:bg-slate-800/60"
           >
