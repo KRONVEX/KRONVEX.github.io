@@ -62,3 +62,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout notifier script
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for IndexNow
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Notify Bing / IndexNow of updated sitemap URLs
+        continue-on-error: true
+        run: |
+          sleep 10
+          npm run indexnow

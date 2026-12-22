@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "sync": "node scripts/sync-catalog.mjs",
+    "indexnow": "node scripts/notify-indexnow.mjs",
     "test:cli": "node --test tests/cli.test.mjs",
     "test:api": "node --test tests/api-worker.test.mjs",
     "test": "node --test tests/cli.test.mjs tests/api-worker.test.mjs",
