@@ -91,6 +91,7 @@ export function Footer({ onOpenTerminal }: FooterProps) {
           { label: t.footer.links.platformDocs, href: 'https://github.com/KRONVEX/KRONVEX.github.io#readme' },
           { label: t.footer.links.controlPlane, href: ORG_META.orgProfileRepoUrl },
           { label: t.footer.links.constellation, to: '/constellation' },
+          { label: 'RSS Feed (/rss.xml)', href: '/rss.xml' },
           { label: t.footer.links.agentDiscovery, href: '/llms.txt' },
         ],
       },
@@ -109,6 +110,7 @@ export function Footer({ onOpenTerminal }: FooterProps) {
       {
         heading: t.footer.groups.organization,
         items: [
+          { label: t.footer.links.blog, to: '/blog' },
           { label: t.footer.links.visionManifesto, to: '/vision' },
           { label: t.footer.links.strategicRoadmap, to: '/vision#roadmap' },
           { label: t.footer.links.leadership, to: '/vision#leadership' },

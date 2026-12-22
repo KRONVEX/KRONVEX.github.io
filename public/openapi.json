@@ -93,6 +93,7 @@
                 "projects",
                 "models",
                 "skills",
+                "blog",
                 "research",
                 "services",
                 "work"
@@ -166,6 +167,91 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blog": {
+      "get": {
+        "tags": [
+          "Knowledge"
+        ],
+        "operationId": "listBlogPosts",
+        "summary": "List published KRONVEX Blog engineering & science dispatches",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "company",
+                "projects",
+                "languages",
+                "technology",
+                "science"
+              ]
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published blog posts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blog/{slug}": {
+      "get": {
+        "tags": [
+          "Knowledge"
+        ],
+        "operationId": "getBlogPost",
+        "summary": "Fetch full structured JSON for a published KRONVEX Blog post",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Blog post detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Post not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             }

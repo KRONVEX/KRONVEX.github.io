@@ -150,3 +150,44 @@ test('Unified Worker maintains 100% backward compatibility on POST /mcp & retire
   assert.equal(search.status, 200);
   assert.equal(search.json.result.structuredContent.totalMatches, 7);
 });
+
+test('GET /v1/blog, /v1/blog/:slug, RSS 2.0 & daily scheduler publish only current posts', async () => {
+  const blog = await callApi('/v1/blog');
+  assert.equal(blog.status, 200);
+  assert.equal(blog.json.ok, true);
+  assert.ok(blog.json.data.count >= 3, 'Day-1 launch should publish at least 3 dispatches');
+  assert.ok(blog.json.data.schedule?.totalPlanned === 24);
+  assert.ok(blog.json.data.rssUrl === 'https://kronvex.org/rss.xml');
+
+  const first = blog.json.data.posts[0];
+  const one = await callApi(`/v1/blog/${first.slug}`);
+  assert.equal(one.status, 200);
+  assert.equal(one.json.data.slug, first.slug);
+
+  const missing = await callApi('/v1/blog/non-existent-future-post');
+  assert.equal(missing.status, 404);
+
+  // Verify RSS 2.0 XML & sitemap.xml include /blog and published slugs
+  const rss = fs.readFileSync(path.join(publicDir, 'rss.xml'), 'utf-8');
+  assert.match(rss, /<rss version="2\.0"/);
+  assert.match(rss, new RegExp(`https://kronvex\\.org/blog/${first.slug}`));
+
+  const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf-8');
+  assert.match(sitemap, /https:\/\/kronvex\.org\/blog<\/loc>/);
+  assert.match(sitemap, new RegExp(`https://kronvex\\.org/blog/${first.slug}<\\/loc>`));
+
+  // Verify MCP search supports category=blog and resources/read supports kronvex://blog
+  const mcpBlog = await callApi('/mcp', {
+    method: 'POST',
+    body: { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'kronvex_search', arguments: { query: 'python', category: 'blog', limit: 5 } } },
+  });
+  assert.equal(mcpBlog.status, 200);
+  assert.ok(mcpBlog.json.result.structuredContent.totalMatches >= 1);
+
+  const mcpBlogRes = await callApi('/mcp', {
+    method: 'POST',
+    body: { jsonrpc: '2.0', id: 4, method: 'resources/read', params: { uri: 'kronvex://blog' } },
+  });
+  assert.equal(mcpBlogRes.status, 200);
+  assert.equal(mcpBlogRes.json.result.contents[0].uri, 'kronvex://blog');
+});

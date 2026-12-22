@@ -4,7 +4,7 @@
   "displayName": "KRONVEX Official MCP Server",
   "version": "2.1.0",
   "architecture": "NexusMCP Code Mode (2-tool ~650-token surface + Classic escape hatch)",
-  "description": "Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.",
+  "description": "Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.",
   "provider": {
     "organization": "KRONVEX",
     "url": "https://kronvex.org",
@@ -24,8 +24,8 @@
     "stdio": {
       "downloadUrl": "https://kronvex.org/mcp/kronvex-mcp.mjs",
       "runtime": "node >= 18 (0 dependencies)",
-      "sha256": "289ce3b885762ae9ddb1c11d5e60da5f12af40e449d5403d2f74130b405dedc7",
-      "bytes": 21081,
+      "sha256": "7890eb3a797f35c81c521fba8d12c4d54beec558070101977d7cb42b3b4e356d",
+      "bytes": 22734,
       "command": "node",
       "args": [
         "kronvex-mcp.mjs"
@@ -47,6 +47,7 @@
       "kronvex_list_projects",
       "kronvex_list_models",
       "kronvex_list_skills",
+      "kronvex_list_blog",
       "kronvex_search_research",
       "kronvex_get_top21",
       "kronvex_get_services"
@@ -61,6 +62,8 @@
   },
   "staticEndpoints": {
     "catalog": "https://kronvex.org/api/catalog.json",
+    "blog": "https://kronvex.org/api/blog.json",
+    "rss": "https://kronvex.org/rss.xml",
     "research": "https://kronvex.org/api/research.json",
     "top21": "https://kronvex.org/api/top21.json",
     "openapi": "https://kronvex.org/openapi.json",

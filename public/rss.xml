@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>KRONVEX Blog</title>
+    <link>https://kronvex.org/blog</link>
+    <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 12:08:45 GMT</lastBuildDate>
+    <atom:link href="https://kronvex.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Welcome to KRONVEX: Local-First AI &amp; Open Infrastructure</title>
+      <link>https://kronvex.org/blog/welcome-to-kronvex-open-ecosystem</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/welcome-to-kronvex-open-ecosystem</guid>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Company</category>
+      <description>Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.</description>
+    </item>
+    <item>
+      <title>Python 3.15 &amp; the Free-Threaded Era for AI Systems</title>
+      <link>https://kronvex.org/blog/python-315-free-threaded-ai-era</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/python-315-free-threaded-ai-era</guid>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Programming Languages</category>
+      <description>A deep technical analysis of Python 3.15 free-threaded execution (PEP 703/779), biased reference counting, mimalloc heaps, and what changes for AI engineers.</description>
+    </item>
+    <item>
+      <title>The Physics of Silicon &amp; AI Compute: Memory Bandwidth</title>
+      <link>https://kronvex.org/blog/physics-of-silicon-and-ai-compute</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/physics-of-silicon-and-ai-compute</guid>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Science &amp; Math</category>
+      <description>Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.</description>
+    </item>
+  </channel>
+</rss>

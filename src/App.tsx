@@ -26,6 +26,8 @@ const PlaybookPage = lazy(() => import('./pages/PlaybookPage').then((m) => ({ de
 const McpPage = lazy(() => import('./pages/McpPage').then((m) => ({ default: m.McpPage })));
 const CliPage = lazy(() => import('./pages/CliPage').then((m) => ({ default: m.CliPage })));
 const ApiDocsPage = lazy(() => import('./pages/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage })));
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 const CommandTerminal = lazy(() =>
   import('./components/CommandTerminal').then((m) => ({ default: m.CommandTerminal }))
 );
@@ -189,6 +191,8 @@ export function App() {
                 <Route path="/terminal" element={<CliPage />} />
                 <Route path="/api-docs" element={<ApiDocsPage />} />
                 <Route path="/developers" element={<ApiDocsPage />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/vision" element={<VisionPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route

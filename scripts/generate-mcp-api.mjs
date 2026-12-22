@@ -29,10 +29,14 @@ async function loadTsModule(entryRelPath) {
 
 const catalogMod = await loadTsModule('src/data/catalog.ts');
 const papersMod = await loadTsModule('src/data/researchPapers.ts');
+const blogMod = await loadTsModule('src/data/blog/index.ts');
 const liveGithub = JSON.parse(fs.readFileSync(path.join(root, 'src/data/live-github.json'), 'utf-8'));
 const liveIndex21 = JSON.parse(fs.readFileSync(path.join(root, 'src/data/live-index-21.json'), 'utf-8'));
 
 const generatedAt = new Date().toISOString();
+const todayUtc = blogMod.getTodayUtcIso();
+const publishedBlogPosts = blogMod.getPublishedBlogPosts(todayUtc);
+const blogSchedule = blogMod.getUpcomingScheduleMeta(todayUtc);
 
 // 1. /api/catalog.json
 const catalogPayload = {
@@ -162,7 +166,7 @@ const catalogPayload = {
       id: 'kronvex-official-cli',
       title: 'KRONVEX Official Terminal CLI (kronvex / kvx v2.1.0)',
       category: 'Systems',
-      metrics: { capabilities: 34, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
+      metrics: { capabilities: 35, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
       url: 'https://kronvex.org/cli',
     },
     {
@@ -175,9 +179,148 @@ const catalogPayload = {
   ],
   githubStats: liveGithub.stats,
   repositories: liveGithub.repos,
+  blog: publishedBlogPosts.map((p) => ({
+    slug: p.slug,
+    issueNumber: p.issueNumber,
+    title: p.title,
+    subtitle: p.subtitle,
+    excerpt: p.excerpt,
+    category: p.category,
+    categoryLabel: p.categoryLabel,
+    publishDate: p.publishDate,
+    readingMinutes: p.readingMinutes,
+    author: p.author,
+    tags: p.tags,
+    url: `https://kronvex.org/blog/${p.slug}`,
+  })),
 };
 
 fs.writeFileSync(path.join(apiDir, 'catalog.json'), JSON.stringify(catalogPayload, null, 2), 'utf-8');
+
+// 1b. /api/blog.json (published dispatches only — future scheduled posts stay hidden until publishDate)
+const blogPayload = {
+  schemaVersion: '2.1.0',
+  generatedAt,
+  asOfDate: todayUtc,
+  count: publishedBlogPosts.length,
+  schedule: blogSchedule,
+  rssUrl: 'https://kronvex.org/rss.xml',
+  posts: publishedBlogPosts.map((p) => ({
+    ...p,
+    url: `https://kronvex.org/blog/${p.slug}`,
+  })),
+};
+fs.writeFileSync(path.join(apiDir, 'blog.json'), JSON.stringify(blogPayload, null, 2), 'utf-8');
+
+// 1b-ii. Lightweight build-time blog preview for HomePage & CommandTerminal (keeps main JS chunk lean!)
+fs.writeFileSync(
+  path.join(root, 'src/data/blog-preview.json'),
+  JSON.stringify(
+    {
+      asOfDate: todayUtc,
+      schedule: blogSchedule,
+      posts: publishedBlogPosts.map((p) => ({
+        slug: p.slug,
+        issueNumber: p.issueNumber,
+        title: p.title,
+        excerpt: p.excerpt,
+        category: p.category,
+        categoryLabel: p.categoryLabel,
+        publishDate: p.publishDate,
+        readingMinutes: p.readingMinutes,
+        diagramType: p.diagramType,
+        coverAlt: p.coverAlt,
+      })),
+    },
+    null,
+    2
+  ),
+  'utf-8'
+);
+
+// 1c. /rss.xml (RSS 2.0 + Atom self-link — published dispatches only)
+const escapeXml = (str) =>
+  String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const rssItems = publishedBlogPosts
+  .map((p) => {
+    const pubRfc = new Date(`${p.publishDate}T10:00:00Z`).toUTCString();
+    const link = `https://kronvex.org/blog/${p.slug}`;
+    return [
+      '    <item>',
+      `      <title>${escapeXml(p.title)}</title>`,
+      `      <link>${link}</link>`,
+      `      <guid isPermaLink="true">${link}</guid>`,
+      `      <pubDate>${pubRfc}</pubDate>`,
+      `      <category>${escapeXml(p.categoryLabel)}</category>`,
+      `      <description>${escapeXml(p.excerpt)}</description>`,
+      '    </item>',
+    ].join('\n');
+  })
+  .join('\n');
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>KRONVEX Blog</title>
+    <link>https://kronvex.org/blog</link>
+    <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="https://kronvex.org/rss.xml" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`;
+fs.writeFileSync(path.join(publicDir, 'rss.xml'), rssXml, 'utf-8');
+
+// 1d. /sitemap.xml (regenerated dynamically so each day's newly published blog post enters sitemap automatically)
+const STATIC_SITEMAP_URLS = [
+  { loc: 'https://kronvex.org/', lastmod: todayUtc, changefreq: 'daily', priority: '1.0' },
+  { loc: 'https://kronvex.org/blog', lastmod: todayUtc, changefreq: 'daily', priority: '0.95' },
+  { loc: 'https://kronvex.org/services', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/mcp', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/cli', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/api-docs', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/apps', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/models', lastmod: '2026-11-21', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/skills', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/work', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/enterprise', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.9' },
+  { loc: 'https://kronvex.org/playbook', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.85' },
+  { loc: 'https://kronvex.org/top-21', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
+  { loc: 'https://kronvex.org/research', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
+  { loc: 'https://kronvex.org/arcade', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
+  { loc: 'https://kronvex.org/constellation', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.7' },
+  { loc: 'https://kronvex.org/vision', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.7' },
+  { loc: 'https://kronvex.org/contact', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.6' },
+];
+const blogSitemapUrls = publishedBlogPosts.map((p) => ({
+  loc: `https://kronvex.org/blog/${p.slug}`,
+  lastmod: p.publishDate,
+  changefreq: 'monthly',
+  priority: '0.85',
+}));
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...STATIC_SITEMAP_URLS, ...blogSitemapUrls]
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
 // 2. /api/research.json
 const researchPayload = {
@@ -224,7 +367,7 @@ const mcpManifest = {
   version: '2.1.0',
   architecture: 'NexusMCP Code Mode (2-tool ~650-token surface + Classic escape hatch)',
   description:
-    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
+    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
   provider: {
     organization: 'KRONVEX',
     url: 'https://kronvex.org',
@@ -255,6 +398,7 @@ const mcpManifest = {
       'kronvex_list_projects',
       'kronvex_list_models',
       'kronvex_list_skills',
+      'kronvex_list_blog',
       'kronvex_search_research',
       'kronvex_get_top21',
       'kronvex_get_services',
@@ -269,6 +413,8 @@ const mcpManifest = {
   },
   staticEndpoints: {
     catalog: 'https://kronvex.org/api/catalog.json',
+    blog: 'https://kronvex.org/api/blog.json',
+    rss: 'https://kronvex.org/rss.xml',
     research: 'https://kronvex.org/api/research.json',
     top21: 'https://kronvex.org/api/top21.json',
     openapi: 'https://kronvex.org/openapi.json',
@@ -318,7 +464,7 @@ const openapiSpec = {
         summary: 'Unified fuzzy search across KRONVEX datasets with optional field projection',
         parameters: [
           { name: 'q', in: 'query', required: true, schema: { type: 'string' }, description: 'Search query (e.g. webgpu, deepmind, mcp, template)' },
-          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'research', 'services', 'work'], default: 'all' } },
+          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'services', 'work'], default: 'all' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 25, default: 10 } },
           { name: 'fields', in: 'query', schema: { type: 'string' }, description: 'Comma-separated field projection list (e.g. id,title,url)' },
         ],
@@ -335,6 +481,30 @@ const openapiSpec = {
         summary: 'List signed cross-platform Windows & Android apps',
         parameters: [{ name: 'fields', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'Apps catalog', content: { 'application/json': { schema: envelopeRef } } } },
+      },
+    },
+    '/v1/blog': {
+      get: {
+        tags: ['Knowledge'],
+        operationId: 'listBlogPosts',
+        summary: 'List published KRONVEX Blog engineering & science dispatches',
+        parameters: [
+          { name: 'category', in: 'query', schema: { type: 'string', enum: ['company', 'projects', 'languages', 'technology', 'science'] } },
+          { name: 'fields', in: 'query', schema: { type: 'string' } },
+        ],
+        responses: { 200: { description: 'Published blog posts', content: { 'application/json': { schema: envelopeRef } } } },
+      },
+    },
+    '/v1/blog/{slug}': {
+      get: {
+        tags: ['Knowledge'],
+        operationId: 'getBlogPost',
+        summary: 'Fetch full structured JSON for a published KRONVEX Blog post',
+        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: {
+          200: { description: 'Blog post detail', content: { 'application/json': { schema: envelopeRef } } },
+          404: { description: 'Post not found', content: { 'application/json': { schema: errRef } } },
+        },
       },
     },
     '/v1/apps/{id}': {
@@ -608,6 +778,7 @@ const postmanCollection = {
     mkPostmanReq('GET Unified Search (webgpu)', 'GET', '/v1/search?q=webgpu&limit=5&fields=type,id,title,url'),
     mkPostmanReq('GET Apps Catalog', 'GET', '/v1/apps'),
     mkPostmanReq('GET Open-Source GitHub Projects (11)', 'GET', '/v1/projects'),
+    mkPostmanReq('GET Published KRONVEX Blog Dispatches', 'GET', '/v1/blog'),
     mkPostmanReq('GET Local AI Models', 'GET', '/v1/models'),
     mkPostmanReq('GET Model Hardware Fit (16GB RAM)', 'GET', '/v1/models/recommend?ramGb=16'),
     mkPostmanReq('GET Official AI Agent Skills (12)', 'GET', '/v1/skills'),
@@ -673,6 +844,14 @@ const apiAnythingSpec = {
       minTier: 1,
     },
     {
+      name: 'listBlog',
+      description: 'List published KRONVEX Blog dispatches with daily schedule metadata and RSS link.',
+      request: { method: 'GET', url: 'https://api.kronvex.org/v1/blog?category={category}' },
+      params: [{ name: 'category', type: 'string', required: false, example: 'languages' }],
+      readOnly: true,
+      minTier: 1,
+    },
+    {
       name: 'getTop21',
       description: 'Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.',
       request: { method: 'GET', url: 'https://api.kronvex.org/v1/top21?board={board}&limit={limit}' },
@@ -694,7 +873,7 @@ fs.writeFileSync(
     {
       version: mcpManifest.version,
       cliVersion: '2.1.0',
-      cliCapabilities: 34,
+      cliCapabilities: 35,
       generatedAt,
       stdioSha256,
       stdioBytes,
@@ -706,6 +885,7 @@ fs.writeFileSync(
         projects: catalogPayload.projects.length,
         models: catalogPayload.models.length,
         skills: catalogPayload.skills.length,
+        blog: blogPayload.count,
         papers: researchPayload.count,
         services: catalogPayload.services.length,
         caseStudies: catalogPayload.caseStudies.length,

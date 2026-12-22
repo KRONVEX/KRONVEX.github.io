@@ -1,0 +1,47 @@
+{
+  "asOfDate": "2026-12-22",
+  "schedule": {
+    "totalPlanned": 24,
+    "publishedCount": 3,
+    "upcomingCount": 21,
+    "nextPublishDate": "2026-12-23"
+  },
+  "posts": [
+    {
+      "slug": "welcome-to-kronvex-open-ecosystem",
+      "issueNumber": 1,
+      "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "category": "company",
+      "categoryLabel": "Company",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 6,
+      "diagramType": "ecosystem",
+      "coverAlt": "Architectural obsidian prism and luminous cyan horizon lines representing KRONVEX open infrastructure"
+    },
+    {
+      "slug": "python-315-free-threaded-ai-era",
+      "issueNumber": 2,
+      "title": "Python 3.15 & the Free-Threaded Era for AI Systems",
+      "excerpt": "A deep technical analysis of Python 3.15 free-threaded execution (PEP 703/779), biased reference counting, mimalloc heaps, and what changes for AI engineers.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "diagramType": "python-gil",
+      "coverAlt": "Parallel emerald and sapphire optical fibers weaving through a dark anodized titanium chamber"
+    },
+    {
+      "slug": "physics-of-silicon-and-ai-compute",
+      "issueNumber": 3,
+      "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "diagramType": "silicon-bandwidth",
+      "coverAlt": "Macro illuminated dark silicon processor wafer die with cyan and amber optical memory bandwidth traces"
+    }
+  ]
+}

@@ -18,6 +18,7 @@
     <link rel="ard" href="/.well-known/ard.json" type="application/json" />
     <link rel="llms" href="/llms.txt" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="KRONVEX LLMs Context" />
+    <link rel="alternate" type="application/rss+xml" href="https://kronvex.org/rss.xml" title="KRONVEX Blog RSS Feed" />
 
     <!-- OpenGraph -->
     <meta property="og:site_name" content="KRONVEX" />
@@ -248,6 +249,9 @@
         } catch (e) {}
       })();
 
+      // Hide static crawler shell permanently in JS browsers (React replaces #root on mount -> zero refresh flash)
+      document.documentElement.classList.add('kvx-js');
+
       // Restore SPA route redirected by GitHub Pages 404.html
       (function (l) {
         if (l.search[1] === '/') {
@@ -262,16 +266,17 @@
         }
       })(window.location);
     </script>
+    <style>html.kvx-js #kronvex-ssr-shell{display:none!important}</style>
   </head>
   <body class="bg-white text-black dark:bg-[#050811] dark:text-white antialiased selection:bg-sky-600 selection:text-white dark:selection:bg-sky-500/40 dark:selection:text-white">
-    <div id="root"></div>
-    <noscript>
-      <!-- Non-JS Semantic Fallback (Never rendered in JS-enabled browsers — zero refresh flash) -->
-      <div style="max-width:1200px;margin:0 auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;">
+    <div id="root">
+      <!-- Static Semantic Shell for Crawlers & Non-JS (Hidden immediately via html.kvx-js & replaced by React — zero refresh flash) -->
+      <div id="kronvex-ssr-shell" style="max-width:1200px;margin:0 auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;">
         <a href="#main-content" class="sr-only focus:not-sr-only">Skip to main content</a>
         <header>
           <nav aria-label="Primary Navigation">
             <a href="/">KRONVEX</a> |
+            <a href="/blog">Blog</a> |
             <a href="/services">Services</a> |
             <a href="/work">Case Studies</a> |
             <a href="/playbook">Playbook</a> |
@@ -342,6 +347,7 @@
         <footer>
           <p>&copy; 2026 KRONVEX Organization — Founded by Khalid Naami.</p>
           <nav aria-label="Footer Links">
+            <a href="/blog">Blog</a> |
             <a href="/services">Services</a> |
             <a href="/work">Case Studies</a> |
             <a href="/playbook">Playbook &amp; Glossary</a> |
@@ -350,13 +356,11 @@
             <a href="/vision#privacy">Privacy Policy</a> |
             <a href="https://github.com/KRONVEX/.github/blob/main/SECURITY.md" rel="noopener noreferrer">Security Policy</a> |
             <a href="https://github.com/KRONVEX" rel="me noopener noreferrer">GitHub</a> |
-            <a href="https://github.com/khalid-naami" rel="me noopener noreferrer">Khalid Naami</a> |
-            <a href="/llms.txt">LLMs.txt</a> |
-            <a href="/sitemap.xml">Sitemap</a>
+            <a href="https://github.com/khalid-naami" rel="me noopener noreferrer">Khalid Naami</a>
           </nav>
         </footer>
       </div>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

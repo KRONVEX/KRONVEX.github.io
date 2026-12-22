@@ -91,6 +91,24 @@
       "minTier": 1
     },
     {
+      "name": "listBlog",
+      "description": "List published KRONVEX Blog dispatches with daily schedule metadata and RSS link.",
+      "request": {
+        "method": "GET",
+        "url": "https://api.kronvex.org/v1/blog?category={category}"
+      },
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "example": "languages"
+        }
+      ],
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
       "name": "getTop21",
       "description": "Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.",
       "request": {

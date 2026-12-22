@@ -25,12 +25,12 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_search',
     description:
-      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, Top 21 research papers, services, and case studies.',
+      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 research papers, services, and case studies.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Search keywords' },
-        category: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'research', 'services', 'work'] },
+        category: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'services', 'work'] },
         limit: { type: 'number', description: 'Max results 1-25 (default 10)' },
       },
       required: ['query'],
@@ -40,11 +40,11 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_query',
     description:
-      'Structured single-round-trip dataset query across KRONVEX datasets (org, pillars, apps, projects, models, skills, research, top21, services, work) with optional field projection and filtering.',
+      'Structured single-round-trip dataset query across KRONVEX datasets (org, pillars, apps, projects, models, skills, blog, research, top21, services, work) with optional field projection and filtering.',
     inputSchema: {
       type: 'object',
       properties: {
-        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'projects', 'models', 'skills', 'research', 'top21', 'services', 'work'] },
+        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'top21', 'services', 'work'] },
         filter: { type: 'string', description: 'Optional case-insensitive substring filter' },
         fields: { type: 'array', items: { type: 'string' }, description: 'Optional list of fields to project' },
         limit: { type: 'number', description: 'Max rows 1-25 (default 10)' },
@@ -57,6 +57,7 @@ const CODE_MODE_TOOLS = [
 
 const RESOURCES = [
   { uri: 'kronvex://catalog', name: 'KRONVEX Full Catalog', mimeType: 'application/json' },
+  { uri: 'kronvex://blog', name: 'KRONVEX Blog Dispatches', mimeType: 'application/json' },
   { uri: 'kronvex://research', name: 'Top 21 Research Papers', mimeType: 'application/json' },
   { uri: 'kronvex://top21', name: 'Top 21 GitHub & Hugging Face Radar', mimeType: 'application/json' },
 ];
@@ -223,6 +224,20 @@ async function runSearch(args = {}, fetchJson = defaultFetchJson) {
       });
     }
   }
+  if (category === 'all' || category === 'blog') {
+    for (const bp of catalog.blog || []) {
+      pool.push({
+        type: 'blog',
+        id: bp.slug,
+        title: bp.title,
+        category: bp.categoryLabel || bp.category,
+        publishDate: bp.publishDate,
+        summary: bp.excerpt || bp.subtitle,
+        url: bp.url || `https://kronvex.org/blog/${bp.slug}`,
+        _t: `${bp.title} ${bp.subtitle || ''} ${bp.excerpt || ''} ${bp.categoryLabel || ''} ${(bp.tags || []).join(' ')}`,
+      });
+    }
+  }
   if (category === 'all' || category === 'research') {
     for (const p of research.papers || []) {
       pool.push({ type: 'paper', id: p.arxivId || String(p.rank), title: p.title, summary: `${p.lab} (${p.year})`, arxivUrl: p.arxivUrl, url: 'https://kronvex.org/research', _t: `${p.title} ${p.lab} ${p.category}` });
@@ -314,6 +329,7 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
           endpoints: [
             'GET /v1/health', 'GET /v1/search?q=', 'GET /v1/apps', 'GET /v1/apps/:id',
             'GET /v1/projects', 'GET /v1/projects/:id',
+            'GET /v1/blog', 'GET /v1/blog/:slug',
             'GET /v1/models', 'GET /v1/models/recommend?ramGb=', 'GET /v1/models/:id',
             'GET /v1/skills', 'GET /v1/skills/:id', 'GET /v1/research',
             'GET /v1/research/:id', 'GET /v1/research/:id/bibtex', 'GET /v1/top21',
@@ -365,6 +381,22 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
       (p) => p.id.toLowerCase() === id || String(p.repo || '').toLowerCase() === id
     );
     if (!found) return { status: 404, body: errEnvelope('not_found', `Project not found: ${id}`, 'Call GET /v1/projects to list valid IDs/repos') };
+    return { status: 200, body: okEnvelope(found, t0) };
+  }
+
+  if (pathname === '/v1/blog') {
+    const blogData = await fetchJson('/api/blog.json');
+    const catFilter = (sp.get('category') || '').trim().toLowerCase();
+    let posts = blogData.posts || [];
+    if (catFilter) posts = posts.filter((p) => String(p.category || '').toLowerCase() === catFilter);
+    posts = projectRows(posts, fields);
+    return { status: 200, body: okEnvelope({ count: posts.length, rssUrl: blogData.rssUrl, schedule: blogData.schedule, posts }, t0) };
+  }
+  if (pathname.startsWith('/v1/blog/')) {
+    const slug = decodeURIComponent(pathname.slice('/v1/blog/'.length)).toLowerCase();
+    const blogData = await fetchJson('/api/blog.json');
+    const found = (blogData.posts || []).find((p) => String(p.slug || '').toLowerCase() === slug);
+    if (!found) return { status: 404, body: errEnvelope('not_found', `Blog post not found: ${slug}`, 'Call GET /v1/blog to list published dispatches') };
     return { status: 200, body: okEnvelope(found, t0) };
   }
 
@@ -507,7 +539,16 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
       return { jsonrpc: '2.0', id, result: { resources: RESOURCES } };
     case 'resources/read': {
       const uri = String(params.uri || '');
-      const key = uri === 'kronvex://catalog' ? '/api/catalog.json' : uri === 'kronvex://research' ? '/api/research.json' : uri === 'kronvex://top21' ? '/api/top21.json' : null;
+      const key =
+        uri === 'kronvex://catalog'
+          ? '/api/catalog.json'
+          : uri === 'kronvex://blog'
+            ? '/api/blog.json'
+            : uri === 'kronvex://research'
+              ? '/api/research.json'
+              : uri === 'kronvex://top21'
+                ? '/api/top21.json'
+                : null;
       if (!key) return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown resource URI: ${uri}` } };
       const data = await fetchJson(key);
       return { jsonrpc: '2.0', id, result: { contents: [{ uri, mimeType: 'application/json', text: wrapUntrusted(data) }] } };

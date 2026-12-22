@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "2.1.0",
+  "generatedAt": "2026-12-22T12:08:45.245Z",
+  "asOfDate": "2026-12-22",
+  "count": 3,
+  "schedule": {
+    "totalPlanned": 24,
+    "publishedCount": 3,
+    "upcomingCount": 21,
+    "nextPublishDate": "2026-12-23"
+  },
+  "rssUrl": "https://kronvex.org/rss.xml",
+  "posts": [
+    {
+      "slug": "welcome-to-kronvex-open-ecosystem",
+      "issueNumber": 1,
+      "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
+      "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "category": "company",
+      "categoryLabel": "Company",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 6,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Architectural obsidian prism and luminous cyan horizon lines representing KRONVEX open infrastructure",
+      "diagramType": "ecosystem",
+      "diagramCaption": "KRONVEX unites cross-platform client software, local WebGPU inference, 12 Agent Skills, and edge APIs over one auditable stack.",
+      "tags": [
+        "KRONVEX",
+        "Local-First",
+        "Open Source",
+        "Architecture",
+        "Company"
+      ],
+      "featured": true,
+      "tldr": [
+        "KRONVEX operates 25 public GitHub repositories spanning cross-platform software, 12 zero-dependency Agent Skills, 7 Golden Templates, and an open AI Academy.",
+        "Every product follows six engineering laws: local-first execution, zero-bloat performance, verifiable SHA-256 artifacts, zero tracking, agent-native contracts, and edge security.",
+        "This blog is our parent-company engineering journal—covering our open-source work alongside deep studies in programming languages, hardware physics, and systems science."
+      ],
+      "metrics": [
+        {
+          "label": "Public GitHub Repos",
+          "value": "25"
+        },
+        {
+          "label": "Zero-Dep Agent Skills",
+          "value": "12 Engines"
+        },
+        {
+          "label": "Edge Server Overhead",
+          "value": "$0 / mo"
+        },
+        {
+          "label": "Tracking Pixels",
+          "value": "Zero"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why-we-built-kronvex",
+          "heading": "Why KRONVEX Exists",
+          "paragraphs": [
+            "Modern software has drifted toward an expensive default: thin client shells tethered to opaque cloud APIs, bloated dependency trees, and silent behavioral telemetry. Even simple developer utilities now expect monthly subscriptions and send private source code across remote endpoints.",
+            "KRONVEX started with a direct counter-hypothesis. Consumer laptops, phones, and edge isolates already have extraordinary compute capacity. When you pair native runtimes, quantized ONNX/GGUF models, and zero-dependency tooling with clean web standards, you can deliver fast, private software without server lock-in."
+          ],
+          "bullets": [
+            "Cross-Platform Apps: native Windows, Android, and web tools built on shared type-safe cores.",
+            "Market Intelligence: low-latency quantitative telemetry pipelines that separate signal from noise.",
+            "Mission-Critical AI: browser-native WebGPU models, verifiable agent workflows, and 12 deterministic SKILL.md engines."
+          ]
+        },
+        {
+          "id": "six-engineering-laws",
+          "heading": "The Six Laws Behind Every Repository",
+          "paragraphs": [
+            "Across all 25 repositories on github.com/KRONVEX, we hold every release to the same operational baseline. Performance and security are structural constraints rather than post-launch cleanup tasks.",
+            "Our public platform at kronvex.org serves static HTTP-200 routes, exposes a live REST v1 API and Code-Mode MCP server on a single Cloudflare Worker, and ships reproducible SHA-256 digests for every downloadable archive."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "kronvex-cli-quickstart.sh",
+            "snippet": "# Inspect the full KRONVEX ecosystem from any terminal (Node >= 18, 0 deps)\nnode kronvex.mjs status --json\nnode kronvex.mjs projects list\nnode kronvex.mjs skills list"
+          }
+        },
+        {
+          "id": "what-you-will-read-here",
+          "heading": "What This Blog Will Publish",
+          "paragraphs": [
+            "A parent technology company should contribute to the broader engineering craft, not only announce its own releases. Alongside deep architectural teardowns of our GitHub projects, we will publish daily technical essays on modern programming languages—Python 3.15, Rust, Mojo, Go, TypeScript, Zig, and WebAssembly—plus foundational computer science, GPU memory physics, quantization math, and post-quantum cryptography.",
+            "Every article ships with an executive summary, an inline architectural SVG diagram, reproducible code or formulas, and direct links to inspect or run what we describe."
+          ],
+          "callout": {
+            "label": "Editorial Cadence",
+            "text": "New technical dispatches publish daily at 10:00 UTC and syndicate automatically to /rss.xml, /sitemap.xml, REST API v1, and our Code-Mode MCP gateway."
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Explore All 25 Repos on GitHub",
+          "href": "https://github.com/KRONVEX",
+          "external": true
+        },
+        {
+          "label": "Browse 12 Agent Skills (.ZIP)",
+          "href": "/skills"
+        },
+        {
+          "label": "Try Local WebGPU AI Studio",
+          "href": "/models?tab=chat"
+        },
+        {
+          "label": "Read the Engineering Playbook",
+          "href": "/playbook"
+        }
+      ],
+      "url": "https://kronvex.org/blog/welcome-to-kronvex-open-ecosystem"
+    },
+    {
+      "slug": "python-315-free-threaded-ai-era",
+      "issueNumber": 2,
+      "title": "Python 3.15 & the Free-Threaded Era for AI Systems",
+      "subtitle": "How removing the Global Interpreter Lock reshapes multi-core agent pipelines, data loaders, and local inference orchestration.",
+      "excerpt": "A deep technical analysis of Python 3.15 free-threaded execution (PEP 703/779), biased reference counting, mimalloc heaps, and what changes for AI engineers.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Parallel emerald and sapphire optical fibers weaving through a dark anodized titanium chamber",
+      "diagramType": "python-gil",
+      "diagramCaption": "Python 3.15 replaces single-thread GIL serialization with biased reference counting and thread-local mimalloc heaps.",
+      "tags": [
+        "Python 3.15",
+        "Free-Threaded",
+        "Concurrency",
+        "AI Systems",
+        "Languages"
+      ],
+      "tldr": [
+        "Free-threaded Python eliminates the single-core Global Interpreter Lock bottleneck for CPU-bound orchestration, preprocessing, and multi-agent routing.",
+        "Biased reference counting keeps single-threaded objects fast while safely handing off shared objects across OS threads using per-thread mimalloc heaps.",
+        "In our kronvex-ai-for-beginners CI suite, targeting Python 3.15 natively catches subtle importlib and dataclass edge cases early."
+      ],
+      "metrics": [
+        {
+          "label": "Target Runtime",
+          "value": "Python 3.15"
+        },
+        {
+          "label": "Core Mechanism",
+          "value": "PEP 703 / 779"
+        },
+        {
+          "label": "Allocator",
+          "value": "mimalloc"
+        },
+        {
+          "label": "IPC Serialization",
+          "value": "Eliminated"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why-the-gil-mattered",
+          "heading": "The Real Cost of the Global Interpreter Lock",
+          "paragraphs": [
+            "For three decades, Python developers worked around the GIL by pushing heavy linear algebra into C, C++, or CUDA extensions while using multiprocessing for pure-Python parallelism. That model works well for single monolithic matrix multiplications, yet it breaks down quickly in modern AI applications.",
+            "Agentic systems spend massive time tokenizing prompts, running BM25 + RRF retrieval fusion, validating JSON tool arguments, redacting PII, and coordinating concurrent local inference calls. Spawning separate OS processes for those tasks duplicates memory and adds costly pickle serialization between workers."
+          ]
+        },
+        {
+          "id": "how-free-threaded-python-works",
+          "heading": "Under the Hood: Biased Refcounting and Deferred Reclamation",
+          "paragraphs": [
+            "Simply replacing reference-count increments with atomic CPU instructions would cripple single-threaded speed because atomic operations stall cache lines. Free-threaded Python solves this through biased reference counting: each object records an owning thread ID. The owning thread updates a local non-atomic counter, while remote threads accumulate deltas in a shared atomic field merged safely when needed.",
+            "Container mutations on dict and list use fine-grained per-object locks combined with optimistic lock-free reads, and object allocation runs on Microsoft mimalloc arenas so threads stop fighting over a single global heap lock."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "parallel_rrf_score.py",
+            "snippet": "import sys\nfrom concurrent.futures import ThreadPoolExecutor\n\ndef score_chunk(query_terms: set[str], docs: list[str]) -> list[int]:\n    return [sum(1 for t in query_terms if t in d.lower()) for d in docs]\n\nif __name__ == \"__main__\":\n    gil_enabled = getattr(sys, \"_is_gil_enabled\", lambda: True)()\n    print(f\"Python {sys.version.split()[0]} | GIL enabled: {gil_enabled}\")\n    shards = [[\"mcp code mode\", \"webgpu onnx\"], [\"sqlite fts5\", \"hybrid rag\"]]\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        results = list(pool.map(lambda s: score_chunk({\"mcp\", \"rag\"}, s), shards))\n    print(\"Parallel shard scores:\", results)"
+          }
+        },
+        {
+          "id": "lessons-from-migrating-to-315",
+          "heading": "Practical Migration Notes for 2026 Teams",
+          "paragraphs": [
+            "Running continuous integration on Python 3.15 already pays dividends. Dynamic module loading with importlib.util.spec_from_file_location, for instance, requires registering the module in sys.modules before exec_module whenever dataclasses inspect type annotations across Python 3.13+.",
+            "For teams choosing a stack today, Python 3.15 remains the fastest path for research, model evaluation, and zero-dependency AI labs—especially when paired with Rust or C++ extensions for hot inner loops."
+          ],
+          "bullets": [
+            "Pin CI to match your real production interpreter rather than silently testing two minor versions behind.",
+            "Prefer immutable dataclasses and pure functions when sharing read-heavy corpora across worker threads.",
+            "Audit C-extension wheels to confirm they declare Py_MOD_GIL_NOT_USED before deploying free-threaded builds."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect Python 3.15 Labs in kronvex-ai-for-beginners",
+          "href": "https://github.com/KRONVEX/kronvex-ai-for-beginners",
+          "external": true
+        },
+        {
+          "label": "Explore Local AI Models",
+          "href": "/models"
+        }
+      ],
+      "url": "https://kronvex.org/blog/python-315-free-threaded-ai-era"
+    },
+    {
+      "slug": "physics-of-silicon-and-ai-compute",
+      "issueNumber": 3,
+      "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
+      "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Compute Physics & Hardware",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Macro illuminated dark silicon processor wafer die with cyan and amber optical memory bandwidth traces",
+      "diagramType": "silicon-bandwidth",
+      "diagramCaption": "Autoregressive token decoding sits far left on the roofline curve: tensor cores wait on memory bandwidth.",
+      "tags": [
+        "Hardware Physics",
+        "GPU",
+        "Memory Bandwidth",
+        "Roofline Model",
+        "Science"
+      ],
+      "tldr": [
+        "During single-user autoregressive decoding (batch size 1), generating one token requires streaming nearly every weight of the model from RAM into compute registers.",
+        "Because arithmetic intensity is roughly 2 FLOPs per weight byte loaded, modern GPUs leave 80–90% of their tensor cores idle waiting on memory bandwidth.",
+        "Cutting weight precision from FP16 (2 bytes) to INT4 (0.5 bytes) cuts memory traffic by ~4x, directly multiplying real-world tokens per second."
+      ],
+      "metrics": [
+        {
+          "label": "Decode Bottleneck",
+          "value": "GB/s Bandwidth"
+        },
+        {
+          "label": "INT4 Traffic Cut",
+          "value": "~4.0x Less"
+        },
+        {
+          "label": "Energy Ratio",
+          "value": "DRAM >> ALU"
+        },
+        {
+          "label": "Key Equation",
+          "value": "BW ÷ Weights"
+        }
+      ],
+      "sections": [
+        {
+          "id": "energy-of-moving-bits",
+          "heading": "It Costs Far More Energy to Move a Bit Than to Multiply It",
+          "paragraphs": [
+            "Headline GPU marketing focuses on teraFLOPS and petaFLOPS—how many multiply-accumulate operations silicon can finish per second. Yet solid-state physics imposes a much harsher bottleneck: charging and discharging microscopic copper wires across chip packages.",
+            "A single 16-bit floating-point multiply inside an SRAM-adjacent tensor core consumes fractions of a picojoule. Fetching that same weight from off-chip DRAM or HBM across millimeters of interconnect consumes orders of magnitude more energy and hundreds of clock cycles."
+          ]
+        },
+        {
+          "id": "roofline-model-llm-decode",
+          "heading": "The Roofline Math Behind Tokens Per Second",
+          "paragraphs": [
+            "Autoregressive language models generate output one token at a time. To emit token t+1 for a single user, the processor performs matrix-vector multiplications across every layer. Each parameter participates in only two floating-point operations (one multiply, one add), meaning the ratio of math to memory traffic—arithmetic intensity—is tiny.",
+            "Consequently, you can estimate the theoretical upper bound of local inference speed with a remarkably simple formula: divide effective memory bandwidth (GB/s) by active model footprint in memory (GB)."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "bandwidth_ceiling.py",
+            "snippet": "def max_tokens_per_sec(bandwidth_gb_s: float, active_params_b: float, bytes_per_param: float) -> float:\n    weight_gb = active_params_b * bytes_per_param\n    # Practical sustained memory efficiency is typically 70%–85% of peak spec\n    return (bandwidth_gb_s * 0.78) / weight_gb\n\n# Example: Laptop with 100 GB/s memory running a 7B model\nprint(\"FP16 (14 GB):\", round(max_tokens_per_sec(100, 7.0, 2.0), 1), \"tok/s\")\nprint(\"INT4 (3.5 GB):\", round(max_tokens_per_sec(100, 7.0, 0.5), 1), \"tok/s\")"
+          },
+          "callout": {
+            "label": "Why Mixture-of-Experts (MoE) Wins on Edge",
+            "text": "An MoE model with 30B total parameters but only 3B active parameters per token only reads 3B weights per step—giving small-model decode speed with large-model knowledge capacity."
+          }
+        },
+        {
+          "id": "implications-for-local-ai",
+          "heading": "Designing Software Around Hardware Reality",
+          "paragraphs": [
+            "Once you recognize that inference is memory-bound, architectural choices clarify immediately. Quantization (Q4/Q8), KV-cache pruning, speculative decoding, and WebGPU shared-memory tiling are not optional tweaks—they attack the exact physical wall limiting speed.",
+            "That insight directly shaped our Local WebGPU Studio on kronvex.org: we curate compact 135M to 0.5B quantized ONNX weights that fit comfortably inside standard browser memory budgets without stalling user machines."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Test Local WebGPU Inference Now",
+          "href": "/models?tab=chat"
+        },
+        {
+          "label": "Run the Edge Quantization Lab",
+          "href": "https://github.com/KRONVEX/kronvex-ai-for-beginners",
+          "external": true
+        }
+      ],
+      "url": "https://kronvex.org/blog/physics-of-silicon-and-ai-compute"
+    }
+  ]
+}

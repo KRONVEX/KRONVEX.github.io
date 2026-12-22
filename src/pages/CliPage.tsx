@@ -18,7 +18,7 @@ import { ScrollReveal, ScrollScrubText } from '../components/KineticScrollText';
 import mcpMeta from '../data/mcp-meta.json';
 
 type InstallTab = 'windows' | 'unix' | 'direct' | 'agent';
-type DemoTab = 'repl' | 'projects' | 'skills' | 'audit' | 'scan' | 'chess' | 'bench' | 'search' | 'mcp';
+type DemoTab = 'repl' | 'blog' | 'projects' | 'skills' | 'audit' | 'scan' | 'chess' | 'bench' | 'search' | 'mcp';
 
 const INSTALL_SNIPPETS: Record<InstallTab, { label: string; shell: string; cmd: string; note: string }> = {
   windows: {
@@ -62,15 +62,29 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   ◈ KRONVEX · Cross-Platform Apps · Market Intelligence · Mission-Critical AI
 
   Tips for getting started:
-  1. Run projects, skills, doctor, or search "webgpu" to inspect KRONVEX live.
+  1. Run blog, projects, skills, doctor, or search "webgpu" to inspect KRONVEX live.
   2. Pass --json or toggle /json for deterministic AI-agent output.
-  3. Type /help for all 34 tools · /crest for Cyber-Owl Hex emblem · /theme for palettes.
+  3. Type /help for all 35 tools · /crest for Cyber-Owl Hex emblem · /theme for palettes.
 
   ╭──────────────────────────────────────────────────────────────────────────╮
-  │ ● 34 Capabilities · 12 Skills · 11 Projects · Live MCP · Security       │
+  │ ● 35 Capabilities · Blog · 12 Skills · 11 Projects · Live MCP · 0 Deps   │
   ╰──────────────────────────────────────────────────────────────────────────╯
   ~/projects (kronvex v2.1.0)  ·  mcp.kronvex.org/mcp (read-only)  ·  theme:kronvex
   ❯ `,
+  },
+  blog: {
+    label: 'blog (daily)',
+    command: 'kronvex blog',
+    output: `  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ ◈ KRONVEX Blog  Parent-Company Dispatches (published / 24 scheduled)    │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  #   DATE        CATEGORY               TITLE
+  1   2026-12-22  KRONVEX & Ecosystem    Welcome to KRONVEX: Building an Open...
+  2   2026-12-22  Programming Languages  Python 3.15 & Free-Threaded Execution...
+  3   2026-12-22  Science & Math         The Physics of Silicon: Transistors...
+
+  ◈ Read any issue: kronvex blog read 1  ·  RSS: https://kronvex.org/rss.xml`,
   },
   projects: {
     label: 'projects (11)',
@@ -188,7 +202,8 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
 const COMMAND_GROUPS = [
   { cmd: 'kronvex', mode: 'REPL', desc: 'Launch Cyber-Owl Hex-Core interactive REPL with persistent history, Tab autocomplete & /json toggle' },
   { cmd: 'kronvex doctor', mode: 'Platform', desc: 'Probe live latency of kronvex.org & mcp.kronvex.org/mcp + host CPU/RAM diagnostics' },
-  { cmd: 'kronvex search "<q>"', mode: 'MCP', desc: 'Live fuzzy search via Remote Code-Mode MCP (auto-falls back to local offline cache)' },
+  { cmd: 'kronvex search "<q>"', mode: 'MCP', desc: 'Live fuzzy search via Remote Code-Mode MCP across apps, projects, blog, models, skills & papers' },
+  { cmd: 'kronvex blog [list|read <slug|#>]', mode: 'Blog', desc: 'Read published KRONVEX Blog dispatches (AI, Languages, Science & Projects) with --json support' },
   { cmd: 'kronvex projects [list|templates|info]', mode: 'GitHub', desc: 'Inspect all 11 open-source KRONVEX GitHub repos, AI Academy & 7 Golden Templates with .ZIP links' },
   { cmd: 'kronvex apps / models / skills', mode: 'Catalog', desc: 'Inspect signed apps, match local AI models to host RAM (`models recommend`), and install all 12 official `SKILL.md` packs' },
   { cmd: 'kronvex research / top21', mode: 'Intel', desc: 'Query Top 21 frontier arXiv papers (+ BibTeX export) and live 6h GitHub & Hugging Face radar' },
@@ -290,10 +305,10 @@ export function CliPage() {
           </div>
           <div>
             <div className="font-brand text-2xl sm:text-3xl font-bold text-black dark:text-white">
-              {mcpMeta.cliCapabilities ?? 34} Tools
+              {mcpMeta.cliCapabilities ?? 35} Tools
             </div>
             <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-1">
-              12 Skills · 11 Repos · Arcade · MCP
+              Blog · 12 Skills · 11 Repos · MCP
             </div>
           </div>
         </div>
@@ -428,7 +443,7 @@ export function CliPage() {
                 <Cpu className="w-3.5 h-3.5" /> Complete Command Surface
               </div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-black dark:text-white mt-1">
-                {mcpMeta.cliCapabilities ?? 34} Self-Describing Terminal Capabilities
+                {mcpMeta.cliCapabilities ?? 35} Self-Describing Terminal Capabilities
               </h2>
             </div>
             <span className="font-mono text-xs text-slate-600 dark:text-slate-400">

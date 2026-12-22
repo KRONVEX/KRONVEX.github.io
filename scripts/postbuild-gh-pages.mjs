@@ -150,6 +150,12 @@ const ROUTES = [
     canonicalSlug: 'api-docs',
   },
   {
+    slug: 'blog',
+    title: 'KRONVEX Blog — Engineering, AI, Languages & Science',
+    description: 'Official KRONVEX blog covering 25 open-source GitHub repos, Python 3.15, Rust, Mojo, Go, local WebGPU AI, security & science.',
+    h1: 'KRONVEX Blog — Engineering Dispatches, Languages, AI & Systems Science',
+  },
+  {
     slug: 'vision',
     title: 'Vision, Privacy & Strategic Roadmap | KRONVEX',
     description: 'Read the KRONVEX engineering manifesto, zero-tracking privacy guarantees, open-source governance, and multi-phase roadmap.',
@@ -211,3 +217,146 @@ for (const r of ROUTES) {
 }
 
 console.log(`[POSTBUILD] Generated ${ROUTES.length} static HTTP-200 route entrypoints for GitHub Pages.`);
+
+// Dynamically generate static HTTP-200 HTML routes + BlogPosting JSON-LD for /blog and every published dispatch
+const blogApiPath = path.resolve(process.cwd(), 'public', 'api', 'blog.json');
+if (fs.existsSync(blogApiPath)) {
+  const blogData = JSON.parse(fs.readFileSync(blogApiPath, 'utf-8'));
+  const posts = Array.isArray(blogData.posts) ? blogData.posts : [];
+
+  const clampMeta = (str, maxLen) => {
+    const clean = String(str || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—\s]+$/, '') + '…';
+  };
+
+  // Enrich /blog/index.html with real published index content for crawlers & answer engines
+  const blogIndexPath = path.join(distDir, 'blog', 'index.html');
+  if (fs.existsSync(blogIndexPath)) {
+    const blogIndexMain = `<main id="main-content">
+          <article>
+            <h1>KRONVEX Blog — Engineering Dispatches, Languages, AI &amp; Systems Science</h1>
+            <p>Official parent-company publication from KRONVEX pairing architectural teardowns of our 25 open-source GitHub repositories with deep engineering essays on Python 3.15, Rust, Mojo, Go, TypeScript, Zig, WebAssembly, local-first WebGPU AI, cybersecurity, and compute physics.</p>
+            <section aria-label="TL;DR Summary">
+              <h2>Key Takeaways (TL;DR)</h2>
+              <ul>
+                <li><strong>Daily Automated Publishing:</strong> One new technical dispatch releases automatically every day at 10:00 UTC and syndicates to RSS 2.0, Sitemap, REST API v1, and Code-Mode MCP.</li>
+                <li><strong>Balanced Technical Coverage:</strong> Covers KRONVEX open-source projects alongside foundational programming languages, AI infrastructure, and hardware mathematics.</li>
+                <li><strong>Zero-GPU Vector Visuals:</strong> Every article pairs crisp OptixZero 2:1 dimetric SVG artwork with inline technical architecture diagrams and verified code examples.</li>
+              </ul>
+            </section>
+            <h2>What are the latest published KRONVEX Blog dispatches?</h2>
+            <ul>
+              ${posts
+                .map(
+                  (p) =>
+                    `<li><strong><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></strong> (${escapeHtml(p.publishDate)} · ${escapeHtml(p.categoryLabel)}) — ${escapeHtml(p.excerpt)}</li>`
+                )
+                .join('\n              ')}
+            </ul>
+            <h2>How can developers and AI agents subscribe to KRONVEX Blog?</h2>
+            <p>Human readers can follow new issues via standard RSS 2.0 at <a href="/rss.xml">https://kronvex.org/rss.xml</a>. Software pipelines and AI coding agents can query published articles programmatically via <code>GET https://api.kronvex.org/v1/blog</code>, <code>https://kronvex.org/api/blog.json</code>, or our Code-Mode MCP gateway at <code>https://mcp.kronvex.org/mcp</code>.</p>
+          </article>
+        </main>`;
+    const existingBlogIndex = fs.readFileSync(blogIndexPath, 'utf-8');
+    fs.writeFileSync(
+      blogIndexPath,
+      existingBlogIndex.replace(/<main id="main-content">[\s\S]*?<\/main>/, blogIndexMain),
+      'utf-8'
+    );
+  }
+
+  for (const post of posts) {
+    const canonicalUrl = `https://kronvex.org/blog/${post.slug}`;
+    const rawSeoTitle = post.title.length <= 50 ? `${post.title} | KRONVEX` : clampMeta(post.title, 60);
+    const safeTitle = escapeHtml(rawSeoTitle);
+    const safeDesc = escapeHtml(clampMeta(post.excerpt, 136));
+    const safeH1 = escapeHtml(post.title);
+
+    const blogPostingLd = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      alternativeHeadline: post.subtitle,
+      description: clampMeta(post.excerpt, 136),
+      image: `https://kronvex.org${post.coverImage || '/kronvex-og.png'}`,
+      datePublished: `${post.publishDate}T10:00:00Z`,
+      dateModified: `${post.publishDate}T10:00:00Z`,
+      inLanguage: 'en',
+      articleSection: post.categoryLabel,
+      keywords: (post.tags || []).join(', '),
+      author: {
+        '@type': 'Person',
+        name: post.author?.name || 'Khalid Naami',
+        url: post.author?.url || 'https://khalidnaami.com',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'KRONVEX',
+        url: 'https://kronvex.org/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://kronvex.org/kronvex-logo.png',
+        },
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+    };
+
+    const ssrArticleMain = `<main id="main-content">
+          <article>
+            <h1>${safeH1}</h1>
+            <p>${escapeHtml(post.subtitle)}</p>
+            <p>By <a href="${escapeHtml(post.author?.url || 'https://khalidnaami.com')}" rel="author">${escapeHtml(post.author?.name || 'Khalid Naami')}</a> · <time datetime="${escapeHtml(post.publishDate)}">${escapeHtml(post.publishDate)}</time> · ${escapeHtml(post.categoryLabel)} · ${post.readingMinutes} min read</p>
+            <section aria-label="TL;DR Summary">
+              <h2>Key Takeaways (TL;DR)</h2>
+              <ul>${(post.tldr || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+            </section>
+            ${(post.sections || [])
+              .map(
+                (s) => `<section>
+              <h2>${escapeHtml(s.heading)}</h2>
+              ${(s.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('\n              ')}
+              ${s.bullets && s.bullets.length ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+            </section>`
+              )
+              .join('\n            ')}
+            <section>
+              <h2>Where can I explore related KRONVEX resources?</h2>
+              <ul>
+                ${(post.relatedLinks || [])
+                  .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`)
+                  .join('\n                ')}
+                <li><a href="/blog">Return to KRONVEX Blog</a></li>
+              </ul>
+            </section>
+          </article>
+        </main>`;
+
+    let postHtml = baseHtml
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${safeDesc}" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, `<meta property="og:type" content="article" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${safeTitle}" />`)
+      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${safeDesc}" />`)
+      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${safeTitle}" />`)
+      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${safeDesc}" />`)
+      .replace(
+        /<\/head>/,
+        `    <script type="application/ld+json">${JSON.stringify(blogPostingLd)}</script>\n  </head>`
+      )
+      .replace(/<main id="main-content">[\s\S]*?<\/main>/, ssrArticleMain);
+
+    const postDir = path.join(distDir, 'blog', post.slug);
+    fs.mkdirSync(postDir, { recursive: true });
+    fs.writeFileSync(path.join(postDir, 'index.html'), postHtml, 'utf-8');
+  }
+
+  console.log(`[POSTBUILD] Generated ${posts.length} static HTTP-200 blog post routes with BlogPosting JSON-LD.`);
+}

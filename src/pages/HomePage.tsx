@@ -19,6 +19,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { KRONVEX_APPS, KRONVEX_MODELS, KRONVEX_PILLARS, KRONVEX_SKILLS, ORG_META } from '../data/catalog';
+import blogPreview from '../data/blog-preview.json';
+import type { BlogCategory, BlogDiagramType } from '../types/blog';
+import { BlogCoverArtwork } from '../components/BlogCoverArtwork';
 import liveGithub from '../data/live-github.json';
 import { useI18n } from '../i18n/I18nContext';
 import {
@@ -491,6 +494,69 @@ export function HomePage({ hardware, onOpenTerminal }: HomePageProps) {
               </ScrollReveal>
             );
           })}
+        </div>
+      </section>
+
+      {/* Latest Dispatches from KRONVEX Blog — Open-Canvas Hairline Strip */}
+      <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-12 border-t border-slate-300/80 dark:border-slate-700/80">
+          <div className="space-y-2">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400 font-bold">
+              KRONVEX BLOG · DAILY ENGINEERING DISPATCHES
+            </span>
+            <ScrollScrubText
+              as="h2"
+              text="Latest From Our Research, Languages & Open-Source Blog"
+              className="font-display font-bold text-3xl sm:text-4xl text-black dark:text-white tracking-tight"
+            />
+          </div>
+          <Link
+            to="/blog"
+            className="text-sm font-bold text-sky-600 dark:text-sky-400 hover:text-sky-500 inline-flex items-center gap-1.5 group shrink-0"
+          >
+            Read All Dispatches{' '}
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {blogPreview.posts
+            .slice(0, 3)
+            .map((post, idx) => (
+              <ScrollReveal key={post.slug} delayMs={idx * 75} className="h-full">
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="group h-full flex flex-col justify-between gap-4 pt-5 border-t border-slate-300/80 dark:border-slate-700/80 hover:border-sky-500 transition-colors"
+                >
+                  <div className="space-y-4">
+                    <BlogCoverArtwork
+                      type={post.diagramType as BlogDiagramType}
+                      category={post.category as BlogCategory}
+                      issueNumber={post.issueNumber}
+                      alt={post.coverAlt}
+                      compact
+                      className="aspect-[16/9] group-hover:border-sky-500 transition-colors"
+                    />
+                    <div className="flex items-center justify-between text-[11px] font-mono font-bold text-sky-700 dark:text-sky-400">
+                      <span>
+                        #{String(post.issueNumber).padStart(2, '0')} · {post.categoryLabel.toUpperCase()}
+                      </span>
+                      <span className="text-slate-700 dark:text-slate-300 font-normal">{post.publishDate}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-xl text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition leading-snug">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-black dark:text-white group-hover:text-sky-500 transition pt-2">
+                    <span>Read Dispatch ({post.readingMinutes} min)</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
         </div>
       </section>
 

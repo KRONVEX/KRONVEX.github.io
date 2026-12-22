@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
+  BookOpen,
   Cpu,
   Flame,
   Gamepad2,
@@ -41,6 +42,7 @@ export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps)
     { to: '/top-21', label: t.nav.top21, icon: Flame },
     { to: '/arcade', label: t.nav.arcade, icon: Gamepad2 },
     { to: '/constellation', label: t.nav.constellation, icon: Network },
+    { to: '/blog', label: t.nav.blog, icon: BookOpen },
     { to: '/vision', label: t.nav.vision, icon: Compass },
   ];
 
@@ -73,7 +75,8 @@ export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps)
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-0.5 min-w-0" aria-label="Main navigation">
           {navItems.map((item) => {
-            const active = pathname === item.to;
+            const active =
+              item.to === '/blog' ? pathname === '/blog' || pathname.startsWith('/blog/') : pathname === item.to;
             const Icon = item.icon;
             return (
               <Link
@@ -131,7 +134,8 @@ export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps)
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070B14] px-4 py-3 space-y-1">
           {navItems.map((item) => {
-            const active = pathname === item.to;
+            const active =
+              item.to === '/blog' ? pathname === '/blog' || pathname.startsWith('/blog/') : pathname === item.to;
             const Icon = item.icon;
             return (
               <Link

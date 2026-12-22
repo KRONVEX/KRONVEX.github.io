@@ -26,6 +26,7 @@ export interface TranslationSchema {
     top21: string;
     arcade: string;
     constellation: string;
+    blog: string;
     vision: string;
     search: string;
     tagline: string;
@@ -84,6 +85,7 @@ export interface TranslationSchema {
       neuralChess: string;
       orbitalDefender: string;
       kronvexCli: string;
+      blog: string;
       visionManifesto: string;
       strategicRoadmap: string;
       leadership: string;

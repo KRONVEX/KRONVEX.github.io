@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T10:53:40.292Z",
+  "generatedAt": "2026-12-22T12:08:45.245Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -1369,7 +1369,7 @@
       "title": "KRONVEX Official Terminal CLI (kronvex / kvx v2.1.0)",
       "category": "Systems",
       "metrics": {
-        "capabilities": 34,
+        "capabilities": 35,
         "dependencies": "0 Deps (Node >=18)",
         "protocols": "REPL + --json + stream-json",
         "mcpClient": "Live mcp.kronvex.org/mcp"
@@ -1437,6 +1437,80 @@
         "webgpu"
       ],
       "pushedAt": "2026-11-21T15:24:26Z"
+    }
+  ],
+  "blog": [
+    {
+      "slug": "welcome-to-kronvex-open-ecosystem",
+      "issueNumber": 1,
+      "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
+      "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "category": "company",
+      "categoryLabel": "Company",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 6,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "KRONVEX",
+        "Local-First",
+        "Open Source",
+        "Architecture",
+        "Company"
+      ],
+      "url": "https://kronvex.org/blog/welcome-to-kronvex-open-ecosystem"
+    },
+    {
+      "slug": "python-315-free-threaded-ai-era",
+      "issueNumber": 2,
+      "title": "Python 3.15 & the Free-Threaded Era for AI Systems",
+      "subtitle": "How removing the Global Interpreter Lock reshapes multi-core agent pipelines, data loaders, and local inference orchestration.",
+      "excerpt": "A deep technical analysis of Python 3.15 free-threaded execution (PEP 703/779), biased reference counting, mimalloc heaps, and what changes for AI engineers.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Python 3.15",
+        "Free-Threaded",
+        "Concurrency",
+        "AI Systems",
+        "Languages"
+      ],
+      "url": "https://kronvex.org/blog/python-315-free-threaded-ai-era"
+    },
+    {
+      "slug": "physics-of-silicon-and-ai-compute",
+      "issueNumber": 3,
+      "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
+      "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-22",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Compute Physics & Hardware",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Hardware Physics",
+        "GPU",
+        "Memory Bandwidth",
+        "Roofline Model",
+        "Science"
+      ],
+      "url": "https://kronvex.org/blog/physics-of-silicon-and-ai-compute"
     }
   ]
 }

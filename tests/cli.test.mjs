@@ -17,13 +17,13 @@ function runCli(args, extraEnv = {}) {
   });
 }
 
-test('CLI prints v2.1.0 version and 34 capability count with --version --json', () => {
+test('CLI prints v2.1.0 version and 35 capability count with --version --json', () => {
   const r = runCli(['--version', '--json']);
   assert.equal(r.status, 0);
   const parsed = JSON.parse(r.stdout);
   assert.equal(parsed.name, 'kronvex');
   assert.equal(parsed.version, '2.1.0');
-  assert.equal(parsed.capabilities, 34);
+  assert.equal(parsed.capabilities, 35);
 });
 
 test('CLI renders Cyber-Owl Hex-Core + 3D block wordmark, crest & Owl brand themes', () => {
@@ -51,7 +51,7 @@ test('CLI prints self-describing --help and canonical agent SKILL.md', () => {
 
   const sk = runCli(['skill-md', '--json']);
   assert.equal(sk.status, 0);
-  assert.match(JSON.parse(sk.stdout).markdown, /34 Total Capabilities/);
+  assert.match(JSON.parse(sk.stdout).markdown, /35 Total Capabilities/);
 });
 
 test('CLI generates MCP client configs for antigravity, vscode, and codex', () => {
@@ -138,6 +138,10 @@ test('CLI Local AI & Auditing: playbook, bench, scan (clean + secret detect), ha
   assert.equal(openRes.status, 0);
   assert.equal(JSON.parse(openRes.stdout).url, 'https://kronvex.org/mcp');
 
+  const openBlogRes = runCli(['open', 'blog', '--json']);
+  assert.equal(openBlogRes.status, 0);
+  assert.equal(JSON.parse(openBlogRes.stdout).url, 'https://kronvex.org/blog');
+
   for (const sh of ['powershell', 'bash', 'zsh']) {
     const comp = runCli(['completion', sh, '--json']);
     assert.equal(comp.status, 0);
@@ -153,12 +157,17 @@ test('CLI offline seeded catalog commands work with --json and stream-json', () 
   fs.mkdirSync(cacheDir, { recursive: true });
 
   const apiDir = path.resolve(__dirname, '../public/api');
-  for (const f of ['catalog.json', 'research.json', 'top21.json']) {
+  for (const f of ['catalog.json', 'blog.json', 'research.json', 'top21.json']) {
     fs.copyFileSync(path.join(apiDir, f), path.join(cacheDir, f));
   }
   const env = { HOME: tmpHome, USERPROFILE: tmpHome };
 
   assert.ok(JSON.parse(runCli(['apps', 'list', '--json'], env).stdout).count >= 1);
+  const blogList = JSON.parse(runCli(['blog', 'list', '--json'], env).stdout);
+  assert.ok(blogList.count >= 3);
+  const blogOne = JSON.parse(runCli(['blog', 'read', '1', '--json'], env).stdout);
+  assert.equal(blogOne.issueNumber, 1);
+  assert.ok(blogOne.sections.length >= 3);
   const projList = JSON.parse(runCli(['projects', 'list', '--json'], env).stdout);
   assert.equal(projList.count, 11);
   const tplList = JSON.parse(runCli(['projects', 'templates', '--json'], env).stdout);

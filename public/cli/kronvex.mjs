@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * KRONVEX Official CLI (kronvex / kvx) — v2.1.0
- * Flagship 34-Capability Agent-Native & Developer Terminal Suite
+ * Flagship 35-Capability Agent-Native & Developer Terminal Suite
  *
  * Zero Dependencies · Pure Node.js >= 18 · Cross-Platform (Windows / macOS / Linux)
  * - Cyber-Owl Hex-Core TrueColor Banner + 100% KRONVEX Owl Brand Palette
@@ -24,7 +24,7 @@ import { performance } from 'node:perf_hooks';
 
 export const CLI_NAME = 'kronvex';
 export const CLI_VERSION = '2.1.0';
-export const CLI_CAPABILITIES = 34;
+export const CLI_CAPABILITIES = 35;
 export const SITE_ORIGIN = 'https://kronvex.org';
 export const MCP_ENDPOINT = 'https://mcp.kronvex.org/mcp';
 
@@ -306,7 +306,7 @@ export const ReplSkin = {
     const ramGb = (os.totalmem() / 1024 ** 3).toFixed(0);
     const cores = os.cpus().length;
 
-    const noticeText = `34 Capabilities · 12 Skills · 11 Projects · Live MCP · Security · 0 Deps`;
+    const noticeText = `35 Capabilities · Blog · 12 Skills · 11 Projects · Live MCP · 0 Deps`;
     const padNotice = Math.max(0, w - 4 - noticeText.length);
 
     return [
@@ -316,9 +316,9 @@ export const ReplSkin = {
       `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KRONVEX')} ${paint(C.gray, '·')} ${paint(C.slate, 'Cross-Platform Apps · Market Intelligence · Mission-Critical AI')}`,
       '',
       `${paint(C.slate, '  Tips for getting started:')}`,
-      `  ${paint(C.gray, '1.')} Platform:    ${paint(accentRgb, 'projects')}, ${paint(accentRgb, 'skills')}, ${paint(accentRgb, 'doctor')}, ${paint(accentRgb, 'scan')}, ${paint(accentRgb, 'audit https://kronvex.org')}`,
+      `  ${paint(C.gray, '1.')} Platform:    ${paint(accentRgb, 'blog')}, ${paint(accentRgb, 'projects')}, ${paint(accentRgb, 'skills')}, ${paint(accentRgb, 'doctor')}, ${paint(accentRgb, 'audit https://kronvex.org')}`,
       `  ${paint(C.gray, '2.')} AI & Arcade: ${paint(secRgb, 'chat')}, ${paint(secRgb, 'search "webgpu"')}, ${paint(secRgb, 'chess')}, ${paint(secRgb, 'quiz --lang ar')}, ${paint(secRgb, 'defender')}`,
-      `  ${paint(C.gray, '3.')} Agents & UI: ${paint(goldRgb, '/help')} for all 34 tools · ${paint(goldRgb, '/json')} for agents · ${paint(goldRgb, '/crest')} · ${paint(goldRgb, '/theme')}`,
+      `  ${paint(C.gray, '3.')} Agents & UI: ${paint(goldRgb, '/help')} for all 35 tools · ${paint(goldRgb, '/json')} for agents · ${paint(goldRgb, '/crest')} · ${paint(goldRgb, '/theme')}`,
       '',
       `  ${paint(borderRgb, `╭${'─'.repeat(w - 2)}╮`)}`,
       `  ${paint(borderRgb, '│')} ${paint(C.ruby, '●')} ${paint(C.white, noticeText)}${' '.repeat(padNotice)}${paint(borderRgb, '│')}`,
@@ -991,15 +991,15 @@ function splitReplLine(line) {
 function buildAgentSkillMarkdown() {
   return `---
 name: kronvex-cli
-description: Official KRONVEX Terminal CLI v${CLI_VERSION} (34 capabilities) — 12 published SKILL.md packages, 11 GitHub projects & Golden Templates, live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, and terminal Arcade games.
+description: Official KRONVEX Terminal CLI v${CLI_VERSION} (35 capabilities) — KRONVEX Blog dispatches, 12 published SKILL.md packages, 11 GitHub projects & Golden Templates, live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, and terminal Arcade games.
 ---
 
 # KRONVEX Official CLI v${CLI_VERSION} (\`kronvex\` / \`kvx\`)
 
 Pass \`--json\` or \`--output-format stream-json\` on any command for deterministic AI-agent output.
 
-## Key Commands (34 Total Capabilities)
-- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`projects [list|templates|info]\`, \`apps\`, \`models [recommend]\`, \`skills [list|inspect|install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
+## Key Commands (35 Total Capabilities)
+- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`blog [list|read <slug>]\`, \`projects [list|templates|info]\`, \`apps\`, \`models [recommend]\`, \`skills [list|inspect|install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
 - **Local AI & Knowledge:** \`chat "<prompt>"\` (local Ollama), \`playbook [term]\`, \`bench\` (Local-AI Tier S/A/B/C)
 - **Security & Code Audits:** \`scan [dir]\` (secret leak CI gate), \`audit <url>\` (Security + SEO/GEO/AEO score), \`hash <file> --verify <hex>\`, \`tree [dir]\` (topology + LOC)
 - **Terminal Arcade:** \`chess [--move e2e4]\`, \`quiz [--lang en|fr|ar]\`, \`defender\`
@@ -1012,11 +1012,12 @@ function renderMainHelp() {
     '',
     renderKronvexHeroHeader(ACTIVE_THEME),
     '',
-    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 34-Capability Agent-Native & Developer Terminal`,
+    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 35-Capability Agent-Native & Developer Terminal`,
     '',
     `  ${paint(C.bold + C.gold, 'PLATFORM & MCP')}`,
     `    ${paint(C.green, 'doctor')}                          Live health, latency & host hardware diagnostics`,
     `    ${paint(C.green, 'search <query>')}                  Live fuzzy search via https://mcp.kronvex.org/mcp`,
+    `    ${paint(C.green, 'blog [list|read <slug|#>]')}       Read daily KRONVEX Blog dispatches (AI, Languages, Science)`,
     `    ${paint(C.green, 'projects [list|templates|info]')}  11 open-source GitHub repos, AI Academy & 7 Golden Templates`,
     `    ${paint(C.green, 'apps / models / skills')}          Browse apps, recommend local AI models & install 12 SKILL.md packs`,
     `    ${paint(C.green, 'research / top21')}                Top 21 frontier papers (+ BibTeX) & GitHub/HF radar`,
@@ -1092,6 +1093,7 @@ async function cmdDoctor(opts) {
         projects: catalog.projects?.length ?? 0,
         models: catalog.models?.length ?? 0,
         skills: catalog.skills?.length ?? 0,
+        blog: catalog.blog?.length ?? 0,
         caseStudies: catalog.caseStudies?.length ?? 0,
       },
     };
@@ -1123,7 +1125,7 @@ async function cmdDoctor(opts) {
 async function cmdSearch(args, opts) {
   const query = args.join(' ').trim();
   if (!query) {
-    process.stderr.write(ReplSkin.error('Usage: kronvex search <query> [--category apps|projects|models|skills|research|services|work] [--limit 10]\n'));
+    process.stderr.write(ReplSkin.error('Usage: kronvex search <query> [--category apps|projects|models|skills|blog|research|services|work] [--limit 10]\n'));
     return 2;
   }
   const category = typeof opts.flags.category === 'string' ? opts.flags.category : 'all';
@@ -1146,6 +1148,7 @@ async function cmdSearch(args, opts) {
     for (const pr of catalog.projects || []) if (`${pr.name} ${pr.repo} ${pr.category} ${pr.description} ${(pr.stack || []).join(' ')}`.toLowerCase().includes(q)) results.push({ type: 'project', id: pr.id, title: pr.name, summary: `${pr.category} · KRONVEX/${pr.repo}`, url: pr.repoUrl });
     for (const m of catalog.models || []) if (`${m.name} ${m.tagline || ''} ${m.description || ''}`.toLowerCase().includes(q)) results.push({ type: 'model', id: m.id, title: m.name, summary: m.tagline || m.description, url: `${SITE_ORIGIN}/models` });
     for (const s of catalog.skills || []) if (`${s.name} ${s.slug || ''} ${s.description}`.toLowerCase().includes(q)) results.push({ type: 'skill', id: s.id, title: s.name, summary: s.description, url: s.downloadUrl || `${SITE_ORIGIN}/skills` });
+    for (const b of catalog.blog || []) if (`${b.title} ${b.subtitle || ''} ${b.excerpt || ''} ${b.categoryLabel || ''} ${(b.tags || []).join(' ')}`.toLowerCase().includes(q)) results.push({ type: 'blog', id: b.slug, title: b.title, summary: `${b.categoryLabel} · ${b.publishDate}`, url: b.url || `${SITE_ORIGIN}/blog/${b.slug}` });
     for (const p of research.papers || []) if (`${p.title} ${p.lab} ${p.category}`.toLowerCase().includes(q)) results.push({ type: 'paper', id: p.arxivId, title: p.title, summary: `${p.lab} (${p.year})`, url: p.arxivUrl });
     payload = { query, category, totalMatches: results.length, results: results.slice(0, limit) };
   } finally {
@@ -1308,6 +1311,85 @@ async function cmdProjects(args, opts) {
       ),
       '',
     ].join('\n')
+  );
+  return 0;
+}
+
+async function cmdBlog(args, opts) {
+  const sub = (args[0] || 'list').toLowerCase();
+  const data = await fetchJsonWithCache('blog', opts);
+  const posts = data.posts || [];
+  if ((sub === 'read' || sub === 'info' || sub === 'show') && args[1]) {
+    const needle = args.slice(1).join(' ').toLowerCase();
+    const post = posts.find(
+      (p) =>
+        String(p.issueNumber) === needle ||
+        String(p.slug || '').toLowerCase() === needle ||
+        String(p.title || '').toLowerCase().includes(needle)
+    );
+    if (!post) {
+      process.stderr.write(ReplSkin.error(`Published blog dispatch not found: ${args.slice(1).join(' ')}\n`));
+      return 1;
+    }
+    outputResult(opts, post, () => {
+      const lines = [
+        '',
+        ReplSkin.toolCard(`KRONVEX Blog · Issue #${String(post.issueNumber).padStart(2, '0')}`, post.title, `${post.categoryLabel} · ${post.publishDate}`),
+        '',
+        ReplSkin.kv('URL', post.url || `${SITE_ORIGIN}/blog/${post.slug}`),
+        ReplSkin.kv('Author', `${post.author?.name || 'KRONVEX Editorial'} (${post.author?.role || 'Engineering'})`),
+        ReplSkin.kv('Reading Time', `${post.readingMinutes} min · Tags: ${(post.tags || []).join(', ')}`),
+        '',
+        `  ${paint(C.bold + C.gold, 'TL;DR')}`,
+        ...(post.tldr || []).map((t) => `    ${paint(C.green, '▸')} ${t}`),
+        '',
+      ];
+      for (const sec of post.sections || []) {
+        lines.push(`  ${paint(C.bold + C.cyan, `## ${sec.heading}`)}`);
+        for (const para of sec.paragraphs || []) {
+          lines.push(`  ${para}`);
+        }
+        lines.push('');
+      }
+      return lines.join('\n');
+    });
+    return 0;
+  }
+
+  let filtered = posts;
+  const catFilter = typeof opts.flags.category === 'string' ? opts.flags.category.toLowerCase() : '';
+  if (catFilter) {
+    filtered = filtered.filter((p) => String(p.category || '').toLowerCase() === catFilter);
+  }
+  const limit = Number(opts.flags.limit) || 24;
+  filtered = filtered.slice(0, limit);
+  outputResult(
+    opts,
+    {
+      asOfDate: data.asOfDate,
+      count: filtered.length,
+      rssUrl: data.rssUrl || `${SITE_ORIGIN}/rss.xml`,
+      schedule: data.schedule || null,
+      posts: filtered,
+    },
+    () =>
+      [
+        '',
+        ReplSkin.toolCard(
+          'KRONVEX Blog',
+          'Parent-Company Engineering, Languages, AI & Science Dispatches',
+          `${filtered.length} published${data.schedule?.totalPlanned ? ` / ${data.schedule.totalPlanned} scheduled` : ''}`
+        ),
+        '',
+        ReplSkin.table(
+          ['#', 'DATE', 'CATEGORY', 'TITLE', 'SLUG'],
+          filtered.map((p) => [p.issueNumber, p.publishDate, p.categoryLabel, p.title, p.slug]),
+          40
+        ),
+        '',
+        ReplSkin.info(`Read any issue: ${paint(C.cyan, 'kronvex blog read 1')}  ·  RSS: ${paint(C.cyan, `${SITE_ORIGIN}/rss.xml`)}`),
+        '',
+      ].join('\n')
   );
   return 0;
 }
@@ -2307,6 +2389,8 @@ async function cmdTree(args, opts) {
 // 11. `kronvex open [page]` — Instant Platform Browser Launcher
 const OPEN_ROUTES = {
   home: `${SITE_ORIGIN}/`,
+  blog: `${SITE_ORIGIN}/blog`,
+  rss: `${SITE_ORIGIN}/rss.xml`,
   apps: `${SITE_ORIGIN}/apps`,
   projects: `${SITE_ORIGIN}/apps#github-projects`,
   templates: `${SITE_ORIGIN}/apps#github-projects`,
@@ -2354,7 +2438,7 @@ async function cmdOpen(args, opts) {
 
 // 12. `kronvex completion [powershell|bash|zsh]` — Native OS Tab-Completion
 const ALL_TOP_COMMANDS = [
-  'doctor', 'search', 'projects', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
+  'doctor', 'search', 'blog', 'projects', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
   'chat', 'playbook', 'glossary', 'bench', 'scan', 'audit', 'hash', 'tree', 'chess', 'quiz',
   'defender', 'open', 'completion', 'crest', 'theme', 'skill-md', 'cache', 'update', 'help',
 ];
@@ -2458,6 +2542,7 @@ export async function dispatch(argv) {
       case 'doctor': case 'status': return await cmdDoctor(opts);
       case 'search': return await cmdSearch(rest, opts);
       case 'apps': return await cmdApps(rest, opts);
+      case 'blog': case 'dispatches': return await cmdBlog(rest, opts);
       case 'projects': case 'repos': case 'templates': return await cmdProjects(cmd === 'templates' ? ['templates', ...rest] : rest, opts);
       case 'models': return await cmdModels(rest, opts);
       case 'skills': return await cmdSkills(rest, opts);

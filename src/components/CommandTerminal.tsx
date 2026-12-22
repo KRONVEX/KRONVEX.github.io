@@ -9,6 +9,7 @@ import {
   KRONVEX_SKILLS_BUNDLE,
   ORG_META,
 } from '../data/catalog';
+import blogPreview from '../data/blog-preview.json';
 import {
   TOTAL_VAULT_TRIALS,
   VAULT_EPIGRAPH,
@@ -75,9 +76,10 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
         { type: 'output', text: '  skills          — List all 12 official KRONVEX Agent Skills (.ZIP packages)' },
         { type: 'output', text: '  projects        — List all 11 open-source GitHub Projects & Golden Templates' },
         { type: 'output', text: '  templates       — List the 7 official KRONVEX Golden Templates' },
+        { type: 'output', text: '  blog            — List published KRONVEX Blog engineering & science dispatches' },
         { type: 'output', text: '  apps            — List Windows & Android apps' },
         { type: 'output', text: '  models          — List downloadable & browser-runnable AI models' },
-        { type: 'output', text: '  open <page>     — Navigate (home|apps|projects|models|skills|mcp|cli|api|top-21|papers|arcade|enterprise|services|work|playbook|vision|contact)' },
+        { type: 'output', text: '  open <page>     — Navigate (home|blog|apps|projects|models|skills|mcp|cli|api|top-21|papers|arcade|enterprise|services|work|playbook|vision|contact)' },
         { type: 'output', text: '  whoami          — Organization founder & mission brief' },
         { type: 'output', text: '  clear           — Clear terminal screen' }
       );
@@ -148,6 +150,19 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
           text: `  • ${s.slug} (${s.category}${s.packageSize ? ` · ${s.packageSize}` : ''}) — ${s.tagline}`,
         })
       );
+    } else if (head === 'blog' || head === 'posts' || head === 'dispatches') {
+      const posts = blogPreview.posts;
+      const meta = blogPreview.schedule;
+      next.push({
+        type: 'accent',
+        text: `KRONVEX BLOG (${posts.length} PUBLISHED${meta.nextPublishDate ? ` · NEXT ISSUE ${meta.nextPublishDate}` : ''}) — https://kronvex.org/blog`,
+      });
+      posts.forEach((p) =>
+        next.push({
+          type: 'output',
+          text: `  • #${String(p.issueNumber).padStart(2, '0')} [${p.categoryLabel}] ${p.title} (${p.publishDate}) — /blog/${p.slug}`,
+        })
+      );
     } else if (head === 'whoami') {
       next.push(
         { type: 'accent', text: `${ORG_META.name} — Founded by ${ORG_META.founderName} (@khalid-naami)` },
@@ -156,6 +171,8 @@ export function CommandTerminal({ open, onClose, hardware }: CommandTerminalProp
     } else if (head === 'open' || head === 'cd' || head === 'goto') {
       const map: Record<string, string> = {
         home: '/',
+        blog: '/blog',
+        journal: '/blog',
         apps: '/apps',
         projects: '/apps#github-projects',
         github: '/apps#github-projects',
