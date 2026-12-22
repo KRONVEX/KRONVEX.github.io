@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   Check,
   Code2,
   Copy,
@@ -291,6 +292,13 @@ export function McpPage() {
               className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition"
             >
               <Download className="w-4 h-4" /> Download kronvex-mcp.mjs (0 deps)
+            </a>
+            <a
+              href="/mcp/SKILL.md"
+              download="SKILL.md"
+              className="px-5 py-3 rounded-full border border-emerald-500/50 dark:border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-sm font-bold text-emerald-900 dark:text-emerald-200 inline-flex items-center gap-2 transition"
+            >
+              <BookOpen className="w-4 h-4" /> Download Agent SKILL.md
             </a>
             <a
               href="/.well-known/mcp.json"
