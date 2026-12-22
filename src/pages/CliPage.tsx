@@ -294,19 +294,19 @@ export function CliPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-300/80 dark:border-white/15 bg-slate-950 text-slate-100 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-xs font-mono text-slate-300">
-              <span>{activeInstall.shell}</span>
+          <div className="border-y border-slate-300/70 dark:border-white/15 py-4 space-y-3">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-700 dark:text-slate-300">
+              <span className="font-bold">{activeInstall.shell}</span>
               <button
                 type="button"
                 onClick={() => copyText(activeInstall.cmd, 'cmd')}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 dark:border-white/20 hover:border-emerald-500 text-black dark:text-white transition"
               >
-                {copiedCmd ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedCmd ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 {copiedCmd ? 'Copied' : 'Copy Command'}
               </button>
             </div>
-            <pre className="p-4 text-xs sm:text-sm font-mono overflow-x-auto text-emerald-300">
+            <pre dir="ltr" className="text-xs sm:text-sm font-mono overflow-x-auto text-emerald-700 dark:text-emerald-300 font-semibold">
               <code>$ {activeInstall.cmd}</code>
             </pre>
           </div>
@@ -364,24 +364,18 @@ export function CliPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-300/80 dark:border-white/15 bg-[#070B14] text-slate-100 overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                <span className="ms-2 font-mono text-xs text-slate-400">kronvex — {activeDemo.command}</span>
+          <div dir="ltr" className="border-y border-slate-300/70 dark:border-white/15 py-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-300/60 dark:border-white/10 font-mono text-xs">
+              <div className="inline-flex items-center gap-2 text-slate-800 dark:text-slate-200 font-semibold">
+                <Terminal className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>kronvex — {activeDemo.command}</span>
               </div>
-              <span className="font-mono text-[11px] text-emerald-400">UTF-8 · ANSI · Zero Deps</span>
+              <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                UTF-8 · ANSI · Zero Deps
+              </span>
             </div>
-            <div className="p-5 overflow-x-auto">
-              <pre
-                className="text-xs sm:text-[13px] font-mono leading-relaxed bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #00D4FF 0%, #22E53A 34%, #FFE024 68%, #FF2E4C 100%)',
-                }}
-              >
+            <div className="overflow-x-auto">
+              <pre className="text-xs sm:text-[13px] font-mono leading-relaxed text-slate-950 dark:bg-gradient-to-r dark:from-[#00D4FF] dark:via-[#22E53A] dark:to-[#FF2E4C] dark:bg-clip-text dark:text-transparent">
                 <code>{`$ ${activeDemo.command}\n\n${activeDemo.output}`}</code>
               </pre>
             </div>

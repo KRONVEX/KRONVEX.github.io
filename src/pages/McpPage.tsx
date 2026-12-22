@@ -377,19 +377,19 @@ export function McpPage() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-300/80 dark:border-white/15 bg-slate-950 text-slate-100 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-xs font-mono text-slate-300">
-              <span>{activeClientMeta.configPath}</span>
+          <div dir="ltr" className="border-y border-slate-300/70 dark:border-white/15 py-4 space-y-3">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-700 dark:text-slate-300">
+              <span className="font-bold">{activeClientMeta.configPath}</span>
               <button
                 type="button"
                 onClick={() => copyText(configSnippet, 'config')}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 dark:border-white/20 hover:border-emerald-500 text-black dark:text-white transition"
               >
-                {copiedConfig ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedConfig ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 {copiedConfig ? 'Copied' : 'Copy Config'}
               </button>
             </div>
-            <pre className="p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed text-emerald-300">
+            <pre className="text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed text-emerald-800 dark:text-emerald-300">
               <code>{configSnippet}</code>
             </pre>
           </div>
@@ -470,20 +470,20 @@ export function McpPage() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-slate-300/80 dark:border-white/15 bg-slate-950 overflow-hidden">
-              <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-sky-300 flex items-center gap-2">
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
+            <div className="border-t border-slate-300/80 dark:border-white/15 pt-4 space-y-3">
+              <div className="text-xs font-mono font-bold text-sky-700 dark:text-sky-300 flex items-center gap-2">
                 <Code2 className="w-3.5 h-3.5" /> Request (Client → MCP Server)
               </div>
-              <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-80">
+              <pre className="text-xs font-mono text-slate-900 dark:text-slate-200 overflow-x-auto max-h-80 leading-relaxed">
                 <code>{JSON.stringify(playgroundOutput.request, null, 2)}</code>
               </pre>
             </div>
-            <div className="rounded-2xl border border-slate-300/80 dark:border-white/15 bg-slate-950 overflow-hidden">
-              <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-emerald-300 flex items-center gap-2">
+            <div className="border-t border-slate-300/80 dark:border-white/15 pt-4 space-y-3 lg:border-s lg:border-t-0 lg:pt-0 lg:ps-8">
+              <div className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5" /> Response (Structured JSON-RPC 2.0)
               </div>
-              <pre className="p-4 text-xs font-mono text-emerald-200 overflow-x-auto max-h-80">
+              <pre className="text-xs font-mono text-emerald-800 dark:text-emerald-200 overflow-x-auto max-h-80 leading-relaxed">
                 <code>{JSON.stringify(playgroundOutput.response, null, 2)}</code>
               </pre>
             </div>
