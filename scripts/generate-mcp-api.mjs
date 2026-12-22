@@ -372,6 +372,7 @@ const mcpManifest = {
     organization: 'KRONVEX',
     url: 'https://kronvex.org',
     documentationUrl: 'https://kronvex.org/mcp',
+    skillUrl: 'https://kronvex.org/mcp/SKILL.md',
     contact: 'research@kronvex.org',
   },
   transports: {
@@ -404,6 +405,17 @@ const mcpManifest = {
       'kronvex_get_services',
     ],
   },
+  resources: [
+    'kronvex://catalog',
+    'kronvex://blog',
+    'kronvex://research',
+    'kronvex://top21',
+  ],
+  prompts: [
+    'kronvex_architecture_brief',
+    'recommend_local_ai',
+    'cite_research_paper',
+  ],
   security: {
     readOnlyByDefault: true,
     sandbox: 'isolated node:vm (no process/require/env/fetch)',
