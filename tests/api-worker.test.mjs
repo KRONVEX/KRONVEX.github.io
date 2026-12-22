@@ -190,4 +190,26 @@ test('GET /v1/blog, /v1/blog/:slug, RSS 2.0 & daily scheduler publish only curre
   });
   assert.equal(mcpBlogRes.status, 200);
   assert.equal(mcpBlogRes.json.result.contents[0].uri, 'kronvex://blog');
+
+  // Verify Streamable HTTP MCP compliance for LobeHub / standard SDK clients:
+  // 1) notifications/initialized returns 202 Accepted
+  const notif = await callApi('/mcp', {
+    method: 'POST',
+    headers: { Origin: 'https://lobehub.com' },
+    body: { jsonrpc: '2.0', method: 'notifications/initialized' },
+  });
+  assert.equal(notif.status, 202);
+  assert.equal(notif.headers.get('access-control-allow-origin'), 'https://lobehub.com');
+
+  // 2) prompts/list & prompts/get work on remote HTTP MCP
+  const promptsList = await callApi('/mcp', {
+    method: 'POST',
+    headers: { Origin: 'https://lobehub.com' },
+    body: { jsonrpc: '2.0', id: 5, method: 'prompts/list', params: {} },
+  });
+  assert.equal(promptsList.status, 200);
+  assert.equal(promptsList.json.result.prompts.length, 3);
+
+  const del = await callApi('/mcp', { method: 'DELETE' });
+  assert.equal(del.status, 204);
 });

@@ -62,6 +62,24 @@ const RESOURCES = [
   { uri: 'kronvex://top21', name: 'Top 21 GitHub & Hugging Face Radar', mimeType: 'application/json' },
 ];
 
+const PROMPTS = [
+  {
+    name: 'kronvex_architecture_brief',
+    description: 'Generate a concise technical overview of KRONVEX apps, open-source projects, local AI models, Blog dispatches, and services.',
+    arguments: [{ name: 'focus', description: 'Optional focus area (apps, projects, blog, models, skills, services)', required: false }],
+  },
+  {
+    name: 'recommend_local_ai',
+    description: 'Select optimal local-first WebGPU/ONNX or GGUF AI models from KRONVEX given host RAM and GPU specs.',
+    arguments: [{ name: 'ramGb', description: 'Available host RAM in GB (e.g. 8, 16, 32)', required: false }],
+  },
+  {
+    name: 'cite_research_paper',
+    description: 'Retrieve verified BibTeX and concise engineering takeaways for any KRONVEX Top 21 frontier AI paper.',
+    arguments: [{ name: 'topic', description: 'Paper rank (1-21), arXiv ID, or topic keyword', required: false }],
+  },
+];
+
 const PLAYBOOK_LAWS = [
   { code: 'LAW 01', title: 'Local-First Execution', desc: 'Prefer client/edge computation (WebGPU, ONNX, WASM, static JSON) over costly lock-in cloud APIs.' },
   { code: 'LAW 02', title: 'Zero-Bloat Performance', desc: 'Ship lazy-loaded code-split bundles targeting 100/100 Lighthouse and 0.000 CLS across every route.' },
@@ -87,20 +105,19 @@ const GLOSSARY_TERMS = [
 ];
 
 function isAllowedMcpOrigin(origin) {
+  // Public, zero-auth, zero-cookie, strictly read-only MCP endpoint:
+  // allow HTTPS origins (e.g. kronvex.org, lobehub.com, glama.ai, MCP inspectors) and localhost.
   if (!origin) return true;
-  return (
-    origin === 'https://kronvex.org' ||
-    origin === 'https://www.kronvex.org' ||
-    origin === 'https://api.kronvex.org' ||
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-  );
+  return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
 function makeHeaders({ isPublicRest = false, origin = null } = {}) {
   return {
-    'Access-Control-Allow-Origin': isPublicRest ? '*' : origin && isAllowedMcpOrigin(origin) ? origin : 'https://kronvex.org',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept, X-MCP-Mode, X-MCP-Readonly, X-MCP-Lockdown',
+    'Access-Control-Allow-Origin': isPublicRest ? '*' : origin && isAllowedMcpOrigin(origin) ? origin : '*',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers':
+      'Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, X-MCP-Mode, X-MCP-Readonly, X-MCP-Lockdown',
+    'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version',
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     'X-KRONVEX-API-Version': API_VERSION,
@@ -495,6 +512,9 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
 // ── MCP JSON-RPC 2.0 Dispatcher ─────────────────────────────────────────────
 async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
   const { id, method, params = {} } = msg;
+  if (typeof method === 'string' && method.startsWith('notifications/')) {
+    return null;
+  }
   switch (method) {
     case 'initialize':
       return {
@@ -503,7 +523,7 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
         result: {
           protocolVersion: PROTOCOL_VERSION,
           serverInfo: { name: MCP_SERVER_NAME, version: API_VERSION },
-          capabilities: { tools: {}, resources: {} },
+          capabilities: { tools: {}, resources: {}, prompts: {} },
           instructions: 'KRONVEX Remote Code-Mode MCP (read-only): use kronvex_search or kronvex_query.',
         },
       };
@@ -515,7 +535,11 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
           protocolVersion: '2026-07-28',
           serverInfo: { name: MCP_SERVER_NAME, version: API_VERSION },
           readOnly: true,
-          capabilities: { tools: CODE_MODE_TOOLS.map((t) => t.name), resources: RESOURCES.map((r) => r.uri) },
+          capabilities: {
+            tools: CODE_MODE_TOOLS.map((t) => t.name),
+            resources: RESOURCES.map((r) => r.uri),
+            prompts: PROMPTS.map((p) => p.name),
+          },
           cacheHints: { ttlMs: 600000, cacheScope: 'public' },
         },
       };
@@ -552,6 +576,67 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
       if (!key) return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown resource URI: ${uri}` } };
       const data = await fetchJson(key);
       return { jsonrpc: '2.0', id, result: { contents: [{ uri, mimeType: 'application/json', text: wrapUntrusted(data) }] } };
+    }
+    case 'prompts/list':
+      return { jsonrpc: '2.0', id, result: { prompts: PROMPTS } };
+    case 'prompts/get': {
+      const name = String(params.name || 'kronvex_architecture_brief');
+      const args = params.arguments || {};
+      if (name === 'recommend_local_ai') {
+        const ram = String(args.ramGb || '16');
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            description: 'Hardware-aware local AI model recommendation',
+            messages: [
+              {
+                role: 'user',
+                content: {
+                  type: 'text',
+                  text: `Use kronvex_query(dataset="models") to recommend the best local WebGPU/ONNX or GGUF models for a machine with ${ram} GB RAM.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+      if (name === 'cite_research_paper') {
+        const topic = String(args.topic || '1');
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            description: 'Verified arXiv citation & technical summary',
+            messages: [
+              {
+                role: 'user',
+                content: {
+                  type: 'text',
+                  text: `Use kronvex_search(query="${topic}", category="research") to locate the matching KRONVEX Top 21 frontier paper and summarize its breakthrough with verified links.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+      const focus = String(args.focus || 'full platform');
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          description: 'KRONVEX architecture briefing prompt',
+          messages: [
+            {
+              role: 'user',
+              content: {
+                type: 'text',
+                text: `Use kronvex_search or kronvex_query to inspect KRONVEX (${focus}) and summarize its verified architecture, live metrics, and relevant links on https://kronvex.org.`,
+              },
+            },
+          ],
+        },
+      };
     }
     default:
       return { jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } };
@@ -665,6 +750,9 @@ export async function handleEdgeRequest(request, fetchJson = defaultFetchJson) {
       { status: 200, headers }
     );
   }
+  if (request.method === 'DELETE' && url.pathname === '/mcp') {
+    return new Response(null, { status: 204, headers });
+  }
   if (request.method === 'POST' && url.pathname === '/mcp') {
     const contentLength = Number(request.headers.get('Content-Length') || 0);
     if (contentLength > MAX_MCP_BODY_BYTES) {
@@ -678,7 +766,15 @@ export async function handleEdgeRequest(request, fetchJson = defaultFetchJson) {
     try { msg = JSON.parse(rawBody); } catch {
       return new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }), { status: 400, headers });
     }
+    if (Array.isArray(msg)) {
+      const replies = (await Promise.all(msg.map((m) => dispatchRpc(m, fetchJson)))).filter(Boolean);
+      if (!replies.length) return new Response(null, { status: 202, headers });
+      return new Response(JSON.stringify(replies), { status: 200, headers });
+    }
     const reply = await dispatchRpc(msg, fetchJson);
+    if (reply === null || msg.id === undefined) {
+      return new Response(null, { status: 202, headers });
+    }
     return new Response(JSON.stringify(reply), { status: 200, headers });
   }
 
