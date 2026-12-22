@@ -124,7 +124,7 @@ export const en: TranslationSchema = {
       intel: {
         title: 'Market Intelligence',
         subtitle: 'Quant Pipelines · Macro Signals · Risk',
-        desc: 'Real-time quantitative analytics, options flow telemetry, volatility surfaces, and geopolitical macro feeds engineered to distill noise into signal.',
+        desc: 'Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.',
       },
       ai: {
         title: 'Mission-Critical AI',

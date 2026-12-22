@@ -40,7 +40,7 @@ export const KRONVEX_PILLARS = [
     title: 'Market Intelligence',
     subtitle: 'Quant Pipelines · Macro Signals · Risk',
     description:
-      'Real-time quantitative analytics, options flow telemetry, volatility surfaces, and geopolitical macro feeds engineered to distill noise into signal.',
+      'Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'WebSockets'],
     accent: 'emerald' as const,
     route: '/constellation',

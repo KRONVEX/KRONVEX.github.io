@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T18:54:27.863Z",
+  "generatedAt": "2026-12-22T19:20:00.093Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -36,7 +36,7 @@
       "code": "02",
       "title": "Market Intelligence",
       "subtitle": "Quant Pipelines · Macro Signals · Risk",
-      "description": "Real-time quantitative analytics, options flow telemetry, volatility surfaces, and geopolitical macro feeds engineered to distill noise into signal.",
+      "description": "Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.",
       "stack": [
         "Python",
         "FastAPI",
