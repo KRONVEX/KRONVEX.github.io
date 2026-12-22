@@ -22,7 +22,7 @@ This file describes how autonomous AI agents, search crawlers, and developer too
 - `/playbook` — Open KRONVEX engineering playbook & searchable AI/systems glossary
 - `/enterprise` — Custom software engineering, private AI/RAG & interactive scope builder
 - `/vision` — Engineering manifesto, privacy guarantees & multi-phase roadmap
-- `/contact` — Official channels (`kronvex1@gmail.com`, `research@khalidnaami.com`)
+- `/contact` — Official channels (`research@kronvex.org`, `research@khalidnaami.com`)
 
 ## Machine-Readable Manifests
 - `/llms.txt` — Concise LLM context summary

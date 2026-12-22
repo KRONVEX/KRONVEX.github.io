@@ -17,7 +17,7 @@ export const ORG_META = {
   founderName: 'Khalid Naami',
   founderGithub: 'https://github.com/khalid-naami',
   founderSite: 'https://khalidnaami.com',
-  contactEmail: 'kronvex1@gmail.com',
+  contactEmail: 'research@kronvex.org',
   founderEmail: 'research@khalidnaami.com',
   twitterUrl: 'https://twitter.com/khalidnaami0',
 };

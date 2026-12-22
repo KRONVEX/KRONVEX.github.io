@@ -372,7 +372,7 @@ const mcpManifest = {
     organization: 'KRONVEX',
     url: 'https://kronvex.org',
     documentationUrl: 'https://kronvex.org/mcp',
-    contact: 'kronvex1@gmail.com',
+    contact: 'research@kronvex.org',
   },
   transports: {
     streamableHttp: {
@@ -435,7 +435,7 @@ const openapiSpec = {
     summary: 'Zero-auth, Tier-1 read-only REST API, OpenAPI 3.1 contract & Streamable HTTP MCP gateway for kronvex.org.',
     description:
       'Unified edge API inspired by api-anything and NexusMCP. Serves deterministic JSON envelopes ({ ok, class, tier: 1, version, ms, data }) with field projection, batch execution, local AI hardware-fit recommendations, and BibTeX exports at $0 recurring server cost.',
-    contact: { name: 'KRONVEX Organization', url: 'https://kronvex.org/api-docs', email: 'kronvex1@gmail.com' },
+    contact: { name: 'KRONVEX Organization', url: 'https://kronvex.org/api-docs', email: 'research@kronvex.org' },
     license: { name: 'Apache-2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0.html' },
   },
   servers: [

@@ -21,7 +21,7 @@
 - [KRONVEX Public REST API v1 & OpenAPI 3.1](https://kronvex.org/api-docs): Zero-auth Tier-1 REST API (`https://api.kronvex.org/v1/*`) with `fields=` projection, `POST /v1/batch` multi-call runner, OpenAPI 3.1.0 contract (`/openapi.json`), Postman v2.1 collection (`/api/kronvex.postman_collection.json`), and `api-anything` site spec (`/api/kronvex.api-anything.json`).
 - [KRONVEX Blog & Daily Dispatches](https://kronvex.org/blog): Parent-company engineering publication covering KRONVEX's 25 open-source repositories, programming languages (Python 3.15, Rust, Mojo, Go, TypeScript, Zig, WASM), local-first AI, MCP, cybersecurity, and compute physics. RSS feed: `https://kronvex.org/rss.xml`. JSON feed: `https://kronvex.org/api/blog.json`.
 - [Vision & Roadmap](https://kronvex.org/vision): Organization manifesto, engineering principles, and multi-phase strategic roadmap.
-- [Contact & Governance](https://kronvex.org/contact): Official organization email (`kronvex1@gmail.com`), Founder & Research email (`research@khalidnaami.com`), direct GitHub channels, zero-tracking inquiry composer, and security disclosure policy.
+- [Contact & Governance](https://kronvex.org/contact): Official organization email (`research@kronvex.org`), Founder & Research email (`research@khalidnaami.com`), direct GitHub channels, zero-tracking inquiry composer, and security disclosure policy.
 
 ## GitHub Organization & Governance
 
