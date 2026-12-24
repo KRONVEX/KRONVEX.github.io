@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /404.html
+Disallow: /CNAME
+Disallow: /CNAME.example
+Disallow: /blog/tags/
 
 Sitemap: https://kronvex.org/sitemap.xml
