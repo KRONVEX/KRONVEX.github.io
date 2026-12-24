@@ -36,13 +36,13 @@ const ROUTES = [
   {
     slug: 'research',
     title: 'Top 21 AI & Tech Research Papers | KRONVEX',
-    description: 'Verified landmark arXiv breakthroughs from DeepMind, OpenAI, Anthropic, NVIDIA, DeepSeek, Microsoft, Samsung AI & MIT with BibTeX.',
+    description: 'Verified landmark arXiv papers from DeepMind, OpenAI, Anthropic, NVIDIA, DeepSeek, Microsoft & MIT with BibTeX.',
     h1: 'Top 21 AI, Computing & Frontier Research Papers',
   },
   {
     slug: 'papers',
     title: 'Top 21 AI & Tech Research Papers | KRONVEX',
-    description: 'Verified landmark arXiv breakthroughs from DeepMind, OpenAI, Anthropic, NVIDIA, DeepSeek, Microsoft, Samsung AI & MIT with BibTeX.',
+    description: 'Verified landmark arXiv papers from DeepMind, OpenAI, Anthropic, NVIDIA, DeepSeek, Microsoft & MIT with BibTeX.',
     h1: 'Top 21 AI, Computing & Frontier Research Papers',
     canonicalSlug: 'research',
   },
@@ -87,26 +87,26 @@ const ROUTES = [
   {
     slug: 'work',
     title: 'Engineering Case Studies & Verified Work | KRONVEX',
-    description: 'Inspect live KRONVEX software and AI case studies: zero-server 100/100 web architecture, local WebGPU AI studio, and Top 21 research radar.',
+    description: 'Inspect live KRONVEX software and AI case studies: zero-server 100/100 web architecture, WebGPU AI studio, and Top 21 radar.',
     h1: 'Engineering Case Studies & Verified Proof of Work',
   },
   {
     slug: 'case-studies',
     title: 'Engineering Case Studies & Verified Work | KRONVEX',
-    description: 'Inspect live KRONVEX software and AI case studies: zero-server 100/100 web architecture, local WebGPU AI studio, and Top 21 research radar.',
+    description: 'Inspect live KRONVEX software and AI case studies: zero-server 100/100 web architecture, WebGPU AI studio, and Top 21 radar.',
     h1: 'Engineering Case Studies & Verified Proof of Work',
     canonicalSlug: 'work',
   },
   {
     slug: 'playbook',
     title: 'Engineering Playbook & AI Systems Glossary | KRONVEX',
-    description: 'Open KRONVEX engineering playbook and searchable technical glossary covering AI-native development, RAG, MCP, WebGPU, AEO & GEO.',
+    description: 'Open KRONVEX engineering playbook and searchable technical glossary covering AI-native dev, RAG, MCP, WebGPU, AEO & GEO.',
     h1: 'KRONVEX Engineering Playbook & Technical Glossary',
   },
   {
     slug: 'glossary',
     title: 'Engineering Playbook & AI Systems Glossary | KRONVEX',
-    description: 'Open KRONVEX engineering playbook and searchable technical glossary covering AI-native development, RAG, MCP, WebGPU, AEO & GEO.',
+    description: 'Open KRONVEX engineering playbook and searchable technical glossary covering AI-native dev, RAG, MCP, WebGPU, AEO & GEO.',
     h1: 'KRONVEX Engineering Playbook & Technical Glossary',
     canonicalSlug: 'playbook',
   },
@@ -174,7 +174,7 @@ function escapeHtml(str) {
 }
 
 for (const r of ROUTES) {
-  const canonicalUrl = `https://kronvex.org/${r.canonicalSlug ?? r.slug}`;
+  const canonicalUrl = `https://kronvex.org/${r.canonicalSlug ?? r.slug}/`;
   const safeTitle = escapeHtml(r.title);
   const safeDesc = escapeHtml(r.description);
   const safeH1 = escapeHtml(r.h1);
@@ -252,7 +252,7 @@ if (fs.existsSync(blogApiPath)) {
               ${posts
                 .map(
                   (p) =>
-                    `<li><strong><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></strong> (${escapeHtml(p.publishDate)} · ${escapeHtml(p.categoryLabel)}) — ${escapeHtml(p.excerpt)}</li>`
+                    `<li><strong><a href="/blog/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></strong> (${escapeHtml(p.publishDate)} · ${escapeHtml(p.categoryLabel)}) — ${escapeHtml(p.excerpt)}</li>`
                 )
                 .join('\n              ')}
             </ul>
@@ -268,19 +268,32 @@ if (fs.existsSync(blogApiPath)) {
     );
   }
 
+  const normalizeInternalHref = (href) => {
+    if (!href || !href.startsWith('/') || href === '/' || href.includes('#') || href.includes('?') || /\.[a-z0-9]+$/i.test(href)) {
+      return href;
+    }
+    return href.endsWith('/') ? href : `${href}/`;
+  };
+
   for (const post of posts) {
-    const canonicalUrl = `https://kronvex.org/blog/${post.slug}`;
-    const rawSeoTitle = post.title.length <= 50 ? `${post.title} | KRONVEX` : clampMeta(post.title, 60);
+    const canonicalUrl = `https://kronvex.org/blog/${post.slug}/`;
+    const rawSeoTitle =
+      post.title.length <= 58
+        ? `${post.title} | KRONVEX`
+        : `${clampMeta(post.title, 58)} | KRONVEX`;
     const safeTitle = escapeHtml(rawSeoTitle);
-    const safeDesc = escapeHtml(clampMeta(post.excerpt, 155));
+    const clampedDesc = clampMeta(post.excerpt, 134);
+    const safeDesc = escapeHtml(clampedDesc);
     const safeH1 = escapeHtml(post.title);
+    const siblingPosts = posts.filter((other) => other.slug !== post.slug).slice(0, 4);
 
     const blogPostingLd = {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
       headline: post.title,
       alternativeHeadline: post.subtitle,
-      description: clampMeta(post.excerpt, 155),
+      description: clampedDesc,
       image: `https://kronvex.org${post.coverImage || '/kronvex-og.png'}`,
       datePublished: `${post.publishDate}T10:00:00Z`,
       dateModified: `${post.publishDate}T10:00:00Z`,
@@ -289,16 +302,20 @@ if (fs.existsSync(blogApiPath)) {
       keywords: (post.tags || []).join(', '),
       author: {
         '@type': 'Person',
+        '@id': 'https://kronvex.org/#founder',
         name: post.author?.name || 'Khalid Naami',
-        url: post.author?.url || 'https://khalidnaami.com',
+        url: post.author?.url || 'https://github.com/khalid-naami',
       },
       publisher: {
         '@type': 'Organization',
+        '@id': 'https://kronvex.org/#organization',
         name: 'KRONVEX',
         url: 'https://kronvex.org/',
         logo: {
           '@type': 'ImageObject',
           url: 'https://kronvex.org/kronvex-logo.png',
+          width: 512,
+          height: 512,
         },
       },
       mainEntityOfPage: {
@@ -311,7 +328,7 @@ if (fs.existsSync(blogApiPath)) {
           <article>
             <h1>${safeH1}</h1>
             <p>${escapeHtml(post.subtitle)}</p>
-            <p>By <a href="${escapeHtml(post.author?.url || 'https://khalidnaami.com')}" rel="author">${escapeHtml(post.author?.name || 'Khalid Naami')}</a> · <time datetime="${escapeHtml(post.publishDate)}">${escapeHtml(post.publishDate)}</time> · ${escapeHtml(post.categoryLabel)} · ${post.readingMinutes} min read</p>
+            <p>By <a href="${escapeHtml(post.author?.url || 'https://github.com/khalid-naami')}" rel="author">${escapeHtml(post.author?.name || 'Khalid Naami')}</a> · <time datetime="${escapeHtml(post.publishDate)}">${escapeHtml(post.publishDate)}</time> · ${escapeHtml(post.categoryLabel)} · ${post.readingMinutes} min read</p>
             <section aria-label="TL;DR Summary">
               <h2>Key Takeaways (TL;DR)</h2>
               <ul>${(post.tldr || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
@@ -326,12 +343,20 @@ if (fs.existsSync(blogApiPath)) {
               )
               .join('\n            ')}
             <section>
+              <h2>More KRONVEX Engineering Dispatches</h2>
+              <ul>
+                ${siblingPosts
+                  .map((s) => `<li><a href="/blog/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a></li>`)
+                  .join('\n                ')}
+              </ul>
+            </section>
+            <section>
               <h2>Where can I explore related KRONVEX resources?</h2>
               <ul>
                 ${(post.relatedLinks || [])
-                  .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`)
+                  .map((l) => `<li><a href="${escapeHtml(normalizeInternalHref(l.href))}">${escapeHtml(l.label)}</a></li>`)
                   .join('\n                ')}
-                <li><a href="/blog">Return to KRONVEX Blog</a></li>
+                <li><a href="/blog/">Return to KRONVEX Blog</a></li>
               </ul>
             </section>
           </article>

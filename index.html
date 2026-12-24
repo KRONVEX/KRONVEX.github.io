@@ -219,19 +219,19 @@
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Services",
-                "item": "https://kronvex.org/services"
+                "item": "https://kronvex.org/services/"
               },
               {
                 "@type": "ListItem",
                 "position": 3,
                 "name": "Case Studies",
-                "item": "https://kronvex.org/work"
+                "item": "https://kronvex.org/work/"
               },
               {
                 "@type": "ListItem",
                 "position": 4,
                 "name": "Engineering Playbook",
-                "item": "https://kronvex.org/playbook"
+                "item": "https://kronvex.org/playbook/"
               }
             ]
           }
@@ -239,33 +239,7 @@
       }
     </script>
 
-    <script>
-      // Sync saved theme before first paint (zero flash on refresh)
-      (function () {
-        try {
-          var saved = localStorage.getItem('kronvex-theme');
-          if (saved === 'light') document.documentElement.classList.remove('dark');
-          else document.documentElement.classList.add('dark');
-        } catch (e) {}
-      })();
-
-      // Hide static crawler shell permanently in JS browsers (React replaces #root on mount -> zero refresh flash)
-      document.documentElement.classList.add('kvx-js');
-
-      // Restore SPA route redirected by GitHub Pages 404.html
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search
-            .slice(1)
-            .split('&')
-            .map(function (s) {
-              return s.replace(/~and~/g, '&');
-            })
-            .join('?');
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
-    </script>
+    <script>(function(){try{if(localStorage.getItem('kronvex-theme')==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark');}catch(e){}document.documentElement.classList.add('kvx-js');var l=window.location;if(l.search[1]==='/'){var d=l.search.slice(1).split('&').map(function(s){return s.replace(/~and~/g,'&');}).join('?');window.history.replaceState(null,null,l.pathname.slice(0,-1)+d+l.hash);}})();</script>
     <style>html.kvx-js #kronvex-ssr-shell{display:none!important}</style>
   </head>
   <body class="bg-white text-black dark:bg-[#050811] dark:text-white antialiased selection:bg-sky-600 selection:text-white dark:selection:bg-sky-500/40 dark:selection:text-white">
@@ -276,18 +250,23 @@
         <header>
           <nav aria-label="Primary Navigation">
             <a href="/">KRONVEX</a> |
-            <a href="/blog">Blog</a> |
-            <a href="/services">Services</a> |
-            <a href="/work">Case Studies</a> |
-            <a href="/playbook">Playbook</a> |
-            <a href="/apps">Apps</a> |
-            <a href="/models">AI Models</a> |
-            <a href="/skills">AI Skills</a> |
-            <a href="/top-21">Top 21</a> |
-            <a href="/research">Research</a> |
-            <a href="/enterprise">Enterprise</a> |
-            <a href="/vision">About</a> |
-            <a href="/contact">Contact</a>
+            <a href="/blog/">Blog</a> |
+            <a href="/services/">Services</a> |
+            <a href="/work/">Case Studies</a> |
+            <a href="/playbook/">Playbook</a> |
+            <a href="/apps/">Apps</a> |
+            <a href="/models/">AI Models</a> |
+            <a href="/skills/">AI Skills</a> |
+            <a href="/mcp/">MCP Server</a> |
+            <a href="/cli/">CLI</a> |
+            <a href="/api-docs/">REST API</a> |
+            <a href="/top-21/">Top 21</a> |
+            <a href="/research/">Research</a> |
+            <a href="/arcade/">Arcade</a> |
+            <a href="/constellation/">Constellation</a> |
+            <a href="/enterprise/">Enterprise</a> |
+            <a href="/vision/">About</a> |
+            <a href="/contact/">Contact</a>
           </nav>
         </header>
 
@@ -300,32 +279,32 @@
             </p>
             <p>
               By <a href="https://github.com/khalid-naami" rel="author">Khalid Naami</a>, Founder &amp; Lead Engineer ·
-              <time datetime="2026-11-26">Updated November 26, 2026</time>
+              <time datetime="2026-12-24">Updated December 24, 2026</time>
             </p>
 
             <section aria-label="TL;DR Summary">
               <h2>Key Takeaways (TL;DR)</h2>
               <ul>
-                <li><strong>Custom Software Services:</strong> Fast web, Android, and Windows apps built on clean code (<a href="/services">Services</a>).</li>
-                <li><strong>Private &amp; Local AI:</strong> Run AI models locally in the browser or deploy private RAG and AI agents (<a href="/models">Models</a> &amp; <a href="/skills">Skills</a>).</li>
-                <li><strong>Verified Proof:</strong> Open live builds, 100/100 Lighthouse speed, and clear engineering rules (<a href="/work">Case Studies</a> &amp; <a href="/playbook">Playbook</a>).</li>
+                <li><strong>Custom Software Services:</strong> Fast web, Android, and Windows apps built on clean code (<a href="/services/">Services</a>).</li>
+                <li><strong>Private &amp; Local AI:</strong> Run AI models locally in the browser or deploy private RAG and AI agents (<a href="/models/">Models</a> &amp; <a href="/skills/">Skills</a>).</li>
+                <li><strong>Verified Proof:</strong> Open live builds, 100/100 Lighthouse speed, and clear engineering rules (<a href="/work/">Case Studies</a> &amp; <a href="/playbook/">Playbook</a>).</li>
               </ul>
             </section>
 
             <h2>What does KRONVEX build?</h2>
             <p>
-              We ship signed Windows and Android apps with SHA-256 checks on <a href="/apps">KRONVEX Apps</a>, live
+              We ship signed Windows and Android apps with SHA-256 checks on <a href="/apps/">KRONVEX Apps</a>, live
               <a href="https://arxiv.org/" rel="noopener noreferrer">arXiv</a> and GitHub feeds on
-              <a href="/top-21">Top 21</a> and <a href="/research">Research</a>, and local WebGPU AI plus
-              <code>SKILL.md</code> bundles on <a href="/models">Models</a> and <a href="/skills">Skills</a>.
+              <a href="/top-21/">Top 21</a> and <a href="/research/">Research</a>, and local WebGPU AI plus
+              <code>SKILL.md</code> bundles on <a href="/models/">Models</a> and <a href="/skills/">Skills</a>.
             </p>
 
             <h2>How does KRONVEX deliver custom software and AI?</h2>
             <p>
               Teams choose a 2-to-4-week Architecture Sprint, Full Product Delivery, or a Dedicated AI-Native Partner
-              on <a href="/services">Services</a> and <a href="/enterprise">Enterprise</a>. You can inspect live builds
-              on <a href="/work">Case Studies</a> and read our open engineering laws and glossary in the
-              <a href="/playbook">Engineering Playbook</a>.
+              on <a href="/services/">Services</a> and <a href="/enterprise/">Enterprise</a>. You can inspect live builds
+              on <a href="/work/">Case Studies</a> and read our open engineering laws and glossary in the
+              <a href="/playbook/">Engineering Playbook</a>.
             </p>
             <p>
               Every system we ship passes strict TypeScript checks, Lighthouse 100 performance gates, SHA-256 release
@@ -339,7 +318,7 @@
               <dt><strong>Does KRONVEX collect cookies or user data?</strong></dt>
               <dd>No. Our platform uses zero trackers and runs browser AI locally on your device.</dd>
               <dt><strong>How do I start a custom project?</strong></dt>
-              <dd>Pick a service model on <a href="/services">Services</a> or send a brief on <a href="/contact">Contact</a>.</dd>
+              <dd>Pick a service model on <a href="/services/">Services</a> or send a brief on <a href="/contact/">Contact</a>.</dd>
             </dl>
           </article>
         </main>
@@ -347,13 +326,17 @@
         <footer>
           <p>&copy; 2026 KRONVEX Organization — Founded by Khalid Naami.</p>
           <nav aria-label="Footer Links">
-            <a href="/blog">Blog</a> |
-            <a href="/services">Services</a> |
-            <a href="/work">Case Studies</a> |
-            <a href="/playbook">Playbook &amp; Glossary</a> |
-            <a href="/vision">About Us</a> |
-            <a href="/contact">Contact</a> |
-            <a href="/vision#privacy">Privacy Policy</a> |
+            <a href="/blog/">Blog</a> |
+            <a href="/services/">Services</a> |
+            <a href="/work/">Case Studies</a> |
+            <a href="/playbook/">Playbook &amp; Glossary</a> |
+            <a href="/mcp/">MCP</a> |
+            <a href="/cli/">CLI</a> |
+            <a href="/api-docs/">API Docs</a> |
+            <a href="/arcade/">Arcade</a> |
+            <a href="/constellation/">Constellation</a> |
+            <a href="/vision/">About &amp; Privacy</a> |
+            <a href="/contact/">Contact</a> |
             <a href="https://github.com/KRONVEX/.github/blob/main/SECURITY.md" rel="noopener noreferrer">Security Policy</a> |
             <a href="https://github.com/KRONVEX" rel="me noopener noreferrer">GitHub</a> |
             <a href="https://github.com/khalid-naami" rel="me noopener noreferrer">Khalid Naami</a>

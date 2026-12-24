@@ -173,8 +173,8 @@ test('GET /v1/blog, /v1/blog/:slug, RSS 2.0 & daily scheduler publish only curre
   assert.match(rss, new RegExp(`https://kronvex\\.org/blog/${first.slug}`));
 
   const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf-8');
-  assert.match(sitemap, /https:\/\/kronvex\.org\/blog<\/loc>/);
-  assert.match(sitemap, new RegExp(`https://kronvex\\.org/blog/${first.slug}<\\/loc>`));
+  assert.match(sitemap, /https:\/\/kronvex\.org\/blog\/<\/loc>/);
+  assert.match(sitemap, new RegExp(`https://kronvex\\.org/blog/${first.slug}/<\\/loc>`));
 
   // Verify MCP search supports category=blog and resources/read supports kronvex://blog
   const mcpBlog = await callApi('/mcp', {

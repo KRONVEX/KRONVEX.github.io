@@ -250,7 +250,7 @@ const escapeXml = (str) =>
 const rssItems = publishedBlogPosts
   .map((p) => {
     const pubRfc = new Date(`${p.publishDate}T10:00:00Z`).toUTCString();
-    const link = `https://kronvex.org/blog/${p.slug}`;
+    const link = `https://kronvex.org/blog/${p.slug}/`;
     return [
       '    <item>',
       `      <title>${escapeXml(p.title)}</title>`,
@@ -268,7 +268,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>KRONVEX Blog</title>
-    <link>https://kronvex.org/blog</link>
+    <link>https://kronvex.org/blog/</link>
     <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -279,29 +279,29 @@ ${rssItems}
 `;
 fs.writeFileSync(path.join(publicDir, 'rss.xml'), rssXml, 'utf-8');
 
-// 1d. /sitemap.xml (regenerated dynamically so each day's newly published blog post enters sitemap automatically)
+// 1d. /sitemap.xml (regenerated dynamically with GitHub Pages trailing slashes to eliminate 301 canonical hops)
 const STATIC_SITEMAP_URLS = [
   { loc: 'https://kronvex.org/', lastmod: todayUtc, changefreq: 'daily', priority: '1.0' },
-  { loc: 'https://kronvex.org/blog', lastmod: todayUtc, changefreq: 'daily', priority: '0.95' },
-  { loc: 'https://kronvex.org/services', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.95' },
-  { loc: 'https://kronvex.org/mcp', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
-  { loc: 'https://kronvex.org/cli', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
-  { loc: 'https://kronvex.org/api-docs', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
-  { loc: 'https://kronvex.org/apps', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
-  { loc: 'https://kronvex.org/models', lastmod: '2026-11-21', changefreq: 'weekly', priority: '0.9' },
-  { loc: 'https://kronvex.org/skills', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
-  { loc: 'https://kronvex.org/work', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
-  { loc: 'https://kronvex.org/enterprise', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.9' },
-  { loc: 'https://kronvex.org/playbook', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.85' },
-  { loc: 'https://kronvex.org/top-21', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
-  { loc: 'https://kronvex.org/research', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
-  { loc: 'https://kronvex.org/arcade', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
-  { loc: 'https://kronvex.org/constellation', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.7' },
-  { loc: 'https://kronvex.org/vision', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.7' },
-  { loc: 'https://kronvex.org/contact', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.6' },
+  { loc: 'https://kronvex.org/blog/', lastmod: todayUtc, changefreq: 'daily', priority: '0.95' },
+  { loc: 'https://kronvex.org/services/', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/mcp/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/cli/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/api-docs/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },
+  { loc: 'https://kronvex.org/apps/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/models/', lastmod: '2026-11-21', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/skills/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/work/', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://kronvex.org/enterprise/', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.9' },
+  { loc: 'https://kronvex.org/playbook/', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.85' },
+  { loc: 'https://kronvex.org/top-21/', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
+  { loc: 'https://kronvex.org/research/', lastmod: todayUtc, changefreq: 'daily', priority: '0.8' },
+  { loc: 'https://kronvex.org/arcade/', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
+  { loc: 'https://kronvex.org/constellation/', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.7' },
+  { loc: 'https://kronvex.org/vision/', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.7' },
+  { loc: 'https://kronvex.org/contact/', lastmod: '2026-11-22', changefreq: 'monthly', priority: '0.6' },
 ];
 const blogSitemapUrls = publishedBlogPosts.map((p) => ({
-  loc: `https://kronvex.org/blog/${p.slug}`,
+  loc: `https://kronvex.org/blog/${p.slug}/`,
   lastmod: p.publishDate,
   changefreq: 'monthly',
   priority: '0.85',

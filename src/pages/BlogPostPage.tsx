@@ -43,8 +43,11 @@ export function BlogPostPage() {
       document.title = 'Dispatch Not Found | KRONVEX Blog';
       return;
     }
-    const seoTitle = post.title.length <= 50 ? `${post.title} | KRONVEX` : clampSeoText(post.title, 60);
-    const seoDesc = clampSeoText(post.excerpt, 155);
+    const seoTitle =
+      post.title.length <= 58
+        ? `${post.title} | KRONVEX`
+        : `${clampSeoText(post.title, 58)} | KRONVEX`;
+    const seoDesc = clampSeoText(post.excerpt, 134);
     document.title = seoTitle;
     const setMeta = (selector: string, content: string) => {
       const el = document.querySelector(selector);
@@ -55,6 +58,8 @@ export function BlogPostPage() {
     setMeta('meta[property="og:description"]', seoDesc);
     setMeta('meta[name="twitter:title"]', seoTitle);
     setMeta('meta[name="twitter:description"]', seoDesc);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', `https://kronvex.org/blog/${post.slug}/`);
   }, [post]);
 
   useEffect(() => {
