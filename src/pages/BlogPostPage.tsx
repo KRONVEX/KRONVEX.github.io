@@ -21,6 +21,14 @@ function formatReadableDate(iso: string): string {
   return dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
+function clampSeoText(str: string, maxLen: number): string {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—\s]+$/, '') + '…';
+}
+
 export function BlogPostPage() {
   const { slug = '' } = useParams();
   const [progress, setProgress] = useState(0);
@@ -35,9 +43,18 @@ export function BlogPostPage() {
       document.title = 'Dispatch Not Found | KRONVEX Blog';
       return;
     }
-    document.title = `${post.title} | KRONVEX Blog`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', post.excerpt);
+    const seoTitle = post.title.length <= 50 ? `${post.title} | KRONVEX` : clampSeoText(post.title, 60);
+    const seoDesc = clampSeoText(post.excerpt, 155);
+    document.title = seoTitle;
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', seoDesc);
+    setMeta('meta[property="og:title"]', seoTitle);
+    setMeta('meta[property="og:description"]', seoDesc);
+    setMeta('meta[name="twitter:title"]', seoTitle);
+    setMeta('meta[name="twitter:description"]', seoDesc);
   }, [post]);
 
   useEffect(() => {

@@ -1,22 +1,205 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T19:20:00.093Z",
-  "asOfDate": "2026-12-22",
-  "count": 3,
+  "generatedAt": "2026-12-24T23:10:20.454Z",
+  "asOfDate": "2026-12-24",
+  "count": 5,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 3,
-    "upcomingCount": 21,
-    "nextPublishDate": "2026-12-23"
+    "publishedCount": 5,
+    "upcomingCount": 19,
+    "nextPublishDate": "2026-12-25"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "rust-beyond-hype-memory-safety-systems",
+      "issueNumber": 5,
+      "title": "Rust Beyond the Hype: Ownership & Systems Engineering",
+      "subtitle": "How compile-time borrow checking eliminates entire vulnerability classes while delivering predictable low-latency native binaries.",
+      "excerpt": "An engineering breakdown of Rust ownership, borrowing, zero-cost abstractions, and why KRONVEX uses Rust + Tauri v2 for native cross-platform desktop cores.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-24",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Sculptural translucent sapphire and smoked-glass geometric polyhedra in precise alignment",
+      "diagramType": "rust-memory",
+      "diagramCaption": "Rust shifts memory safety and data-race verification from runtime garbage collection to compile-time ownership proofs.",
+      "tags": [
+        "Rust",
+        "Systems Programming",
+        "Memory Safety",
+        "Tauri",
+        "Languages"
+      ],
+      "tldr": [
+        "Roughly 70% of high-severity vulnerabilities in legacy C/C++ codebases trace back to memory safety errors—use-after-free, buffer overflows, and data races.",
+        "Rust enforces single ownership and aliasing-XOR-mutability at compile time, eliminating both manual free() bugs and stop-the-world garbage collector pauses.",
+        "We build our kronvex-template-desktop core on Rust + Tauri v2 to ship ~15 MB encrypted desktop binaries with native OS performance."
+      ],
+      "metrics": [
+        {
+          "label": "GC Pause Time",
+          "value": "0 ms"
+        },
+        {
+          "label": "Memory Bug Class",
+          "value": "Blocked at Compile"
+        },
+        {
+          "label": "Tauri Core Size",
+          "value": "< 15 MB"
+        },
+        {
+          "label": "Concurrency Safety",
+          "value": "Send / Sync"
+        }
+      ],
+      "sections": [
+        {
+          "id": "aliasing-xor-mutability",
+          "heading": "The One Rule That Changes Everything",
+          "paragraphs": [
+            "Developers new to Rust often fixate on syntax, yet the real breakthrough is one invariant: at any instant, a value may have either many immutable readers (&T) or exactly one mutable writer (&mut T)—never both.",
+            "That rule prevents iterator invalidation in single-threaded code and automatically prevents data races across threads, because shared mutable state must pass through explicit synchronization primitives like Mutex or RwLock."
+          ],
+          "code": {
+            "lang": "rust",
+            "filename": "vault_key.rs",
+            "snippet": "pub struct VaultBuffer {\n    bytes: Vec<u8>,\n}\n\nimpl Drop for VaultBuffer {\n    fn drop(&mut self) {\n        // Deterministically scrub sensitive key material when scope exits\n        for b in &mut self.bytes {\n            unsafe { std::ptr::write_volatile(b, 0) };\n        }\n    }\n}"
+          }
+        },
+        {
+          "id": "when-to-pick-rust",
+          "heading": "Where Rust Shines—and Where Simpler Tools Win",
+          "paragraphs": [
+            "Good engineering avoids language dogmatism. Rust excels in long-lived native desktop shells, cryptographic vaults, high-throughput parsers, WebAssembly modules, and network proxies where predictable p99 latency and binary footprint matter.",
+            "For rapid UI iteration or glue scripts, TypeScript and Python remain far quicker to iterate. Pairing a typed Rust core with a clean web UI via Tauri v2 captures the strengths of both ecosystems without bundling an entire Chromium instance inside every desktop app."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect kronvex-template-desktop (Rust + Tauri v2)",
+          "href": "https://github.com/KRONVEX/kronvex-template-desktop",
+          "external": true
+        },
+        {
+          "label": "Browse All GitHub Projects",
+          "href": "/apps#github-projects"
+        }
+      ],
+      "url": "https://kronvex.org/blog/rust-beyond-hype-memory-safety-systems"
+    },
+    {
+      "slug": "inside-kronvex-12-skill-agent-suite",
+      "issueNumber": 4,
+      "title": "Inside KRONVEX’s 12-Skill Agent Suite: Zero-Dep Engines",
+      "subtitle": "How we engineered 12 portable SKILL.md bundles covering AppSec, Graph Memory, Token FinOps, DevOps, and Zero-GPU UI with zero external dependencies.",
+      "excerpt": "Explore KRONVEX’s 12 open-source Agent Skills: zero-dep local CLIs ($0 LLM) packaged as SHA-256 .ZIP bundles for Antigravity, Claude Code & Cursor.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-23",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Interlocking dark brushed-metal modular architectural cubes glowing with cyan rim light",
+      "diagramType": "skills-suite",
+      "diagramCaption": "Twelve zero-dependency SKILL.md engines pair progressive documentation with deterministic local CLIs.",
+      "tags": [
+        "Agent Skills",
+        "SKILL.md",
+        "Zero-Dependency",
+        "IronWall",
+        "SynapseGraph",
+        "ZeroBurn"
+      ],
+      "tldr": [
+        "Prompts alone are non-deterministic. Every KRONVEX Agent Skill pairs a compact SKILL.md router with a zero-dependency local CLI that computes exact facts before the LLM reasons.",
+        "All 12 engines are published publicly on github.com/KRONVEX and packaged as individual or bundled .ZIP downloads (954.1 KB total) with SHA-256 verification.",
+        "Progressive disclosure keeps idle context tiny: agents load only the exact reference playbook matching the active engineering task."
+      ],
+      "metrics": [
+        {
+          "label": "Published Engines",
+          "value": "12 Skills"
+        },
+        {
+          "label": "External npm/pip Deps",
+          "value": "0 Deps"
+        },
+        {
+          "label": "Master .ZIP Bundle",
+          "value": "954.1 KB"
+        },
+        {
+          "label": "Compatible Runtimes",
+          "value": "4+ Agents"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why-prompts-alone-fail",
+          "heading": "Why Pure Markdown Prompts Break in Production",
+          "paragraphs": [
+            "Most public AI skill repositories consist of long prose checklists. When an agent audits security, checks WCAG contrast, or inspects a 200-file codebase purely by reading instructions, it burns tens of thousands of tokens and still misses concrete edge cases.",
+            "Our rule across all 12 KRONVEX skills is simple: offload deterministic measurement to local code ($0 LLM cost) and reserve the language model for judgment, architecture, and synthesis."
+          ]
+        },
+        {
+          "id": "the-twelve-engines",
+          "heading": "The Complete 12-Engine Suite",
+          "paragraphs": [
+            "Each skill solves one high-leverage engineering domain and installs cleanly into Antigravity, Claude Code, Cursor, or Gemini CLI without running `npm install` or downloading binary bloat."
+          ],
+          "bullets": [
+            "NexusMCP & ZeroBurn: collapse bloated MCP tool schemas by 98% and compress CLI/JSON outputs with exact hash recall.",
+            "IronWall v4.5 & InfraPulse: 10-engine security scanner (OSV.dev, CISA KEV, EPSS, taint flow, SkillSpector) plus zero-downtime SQL/Docker/K8s/CI auditing.",
+            "SynapseGraph & ForgeCore: SQLite WAL + FTS5 codebase memory graph with PageRank blast-radius analysis, paired with TDD and contract-diff gates.",
+            "OptixZero, CleanCraft & RankPulse: zero-GPU 60fps optical UI tokens, WCAG 2.2 edge-map diffing, and unified SEO + GEO auditing.",
+            "TrueVoice, DocForge & CareerPilot: multilingual EN/AR authentic prose auditing, local zero-dep .docx/.xlsx/.pptx/PDF creation, and offline job-search pipelines."
+          ]
+        },
+        {
+          "id": "download-and-verify",
+          "heading": "Installing Any Skill in Seconds",
+          "paragraphs": [
+            "Every engine is mirrored as an independent GitHub repository and distributed directly from kronvex.org/skills with reproducible SHA-256 hashes. You can also fetch any single skill via the official KRONVEX CLI."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "install-kronvex-skill.sh",
+            "snippet": "# Inspect all 12 published skills and their .ZIP package checksums\nnode kronvex.mjs skills list\n\n# Download and verify a specific skill manifest\nnode kronvex.mjs skills info ironwall-advanced-security"
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Download All 12 Skills (.ZIP Bundle)",
+          "href": "/skills"
+        },
+        {
+          "label": "Explore KRONVEX CLI v2.1",
+          "href": "/cli"
+        }
+      ],
+      "url": "https://kronvex.org/blog/inside-kronvex-12-skill-agent-suite"
+    },
     {
       "slug": "welcome-to-kronvex-open-ecosystem",
       "issueNumber": 1,
       "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
       "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
-      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 agent skills, and zero-cost edge infrastructure.",
       "category": "company",
       "categoryLabel": "Company",
       "publishDate": "2026-12-22",
@@ -225,7 +408,7 @@
       "issueNumber": 3,
       "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
       "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
-      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second and why quantization accelerates edge GPUs.",
       "category": "science",
       "categoryLabel": "Science & Math",
       "publishDate": "2026-12-22",

@@ -126,13 +126,13 @@ const ROUTES = [
   {
     slug: 'cli',
     title: 'KRONVEX Official CLI (kronvex / kvx) — Agent-Native Terminal',
-    description: 'Install the zero-dependency KRONVEX Terminal CLI with interactive ReplSkin, --json & stream-json agent output, live MCP client, BibTeX export & SKILL.md installer.',
+    description: 'Install the zero-dependency KRONVEX CLI with ReplSkin UI, --json & stream-json output, live MCP client, BibTeX export & SKILL.md installer.',
     h1: 'KRONVEX Official Terminal CLI (kronvex / kvx)',
   },
   {
     slug: 'terminal',
     title: 'KRONVEX Official CLI (kronvex / kvx) — Agent-Native Terminal',
-    description: 'Install the zero-dependency KRONVEX Terminal CLI with interactive ReplSkin, --json & stream-json agent output, live MCP client, BibTeX export & SKILL.md installer.',
+    description: 'Install the zero-dependency KRONVEX CLI with ReplSkin UI, --json & stream-json output, live MCP client, BibTeX export & SKILL.md installer.',
     h1: 'KRONVEX Official Terminal CLI (kronvex / kvx)',
     canonicalSlug: 'cli',
   },
@@ -272,7 +272,7 @@ if (fs.existsSync(blogApiPath)) {
     const canonicalUrl = `https://kronvex.org/blog/${post.slug}`;
     const rawSeoTitle = post.title.length <= 50 ? `${post.title} | KRONVEX` : clampMeta(post.title, 60);
     const safeTitle = escapeHtml(rawSeoTitle);
-    const safeDesc = escapeHtml(clampMeta(post.excerpt, 136));
+    const safeDesc = escapeHtml(clampMeta(post.excerpt, 155));
     const safeH1 = escapeHtml(post.title);
 
     const blogPostingLd = {
@@ -280,7 +280,7 @@ if (fs.existsSync(blogApiPath)) {
       '@type': 'BlogPosting',
       headline: post.title,
       alternativeHeadline: post.subtitle,
-      description: clampMeta(post.excerpt, 136),
+      description: clampMeta(post.excerpt, 155),
       image: `https://kronvex.org${post.coverImage || '/kronvex-og.png'}`,
       datePublished: `${post.publishDate}T10:00:00Z`,
       dateModified: `${post.publishDate}T10:00:00Z`,
@@ -360,3 +360,46 @@ if (fs.existsSync(blogApiPath)) {
 
   console.log(`[POSTBUILD] Generated ${posts.length} static HTTP-200 blog post routes with BlogPosting JSON-LD.`);
 }
+
+// SEO Gate: verify EVERY generated HTML entrypoint has <title> < 70 chars and <meta description> in [25, 160]
+const decodeHtml = (s) =>
+  s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+function collectHtmlFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) collectHtmlFiles(full, out);
+    else if (
+      entry.isFile() &&
+      entry.name.endsWith('.html') &&
+      entry.name !== '404.html' &&
+      !entry.name.startsWith('google')
+    ) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const seoFailures = [];
+const allHtmlFiles = collectHtmlFiles(distDir);
+for (const file of allHtmlFiles) {
+  const html = fs.readFileSync(file, 'utf-8');
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/>/);
+  const title = decodeHtml((titleMatch?.[1] || '').replace(/\s+/g, ' ').trim());
+  const desc = decodeHtml((descMatch?.[1] || '').replace(/\s+/g, ' ').trim());
+  const rel = path.relative(distDir, file);
+  if (title.length === 0 || title.length >= 70) {
+    seoFailures.push(`${rel}: title length ${title.length} (must be 1-69) -> "${title}"`);
+  }
+  if (desc.length < 25 || desc.length > 160) {
+    seoFailures.push(`${rel}: meta description length ${desc.length} (must be 25-160) -> "${desc}"`);
+  }
+}
+
+if (seoFailures.length > 0) {
+  console.error('[POSTBUILD] SEO length check failed:\n - ' + seoFailures.join('\n - '));
+  process.exit(1);
+}
+console.log(`[POSTBUILD] SEO Gate passed: ${allHtmlFiles.length} HTML files verified (title < 70, description 25-160).`);

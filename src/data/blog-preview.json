@@ -1,17 +1,41 @@
 {
-  "asOfDate": "2026-12-22",
+  "asOfDate": "2026-12-24",
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 3,
-    "upcomingCount": 21,
-    "nextPublishDate": "2026-12-23"
+    "publishedCount": 5,
+    "upcomingCount": 19,
+    "nextPublishDate": "2026-12-25"
   },
   "posts": [
+    {
+      "slug": "rust-beyond-hype-memory-safety-systems",
+      "issueNumber": 5,
+      "title": "Rust Beyond the Hype: Ownership & Systems Engineering",
+      "excerpt": "An engineering breakdown of Rust ownership, borrowing, zero-cost abstractions, and why KRONVEX uses Rust + Tauri v2 for native cross-platform desktop cores.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-24",
+      "readingMinutes": 7,
+      "diagramType": "rust-memory",
+      "coverAlt": "Sculptural translucent sapphire and smoked-glass geometric polyhedra in precise alignment"
+    },
+    {
+      "slug": "inside-kronvex-12-skill-agent-suite",
+      "issueNumber": 4,
+      "title": "Inside KRONVEX’s 12-Skill Agent Suite: Zero-Dep Engines",
+      "excerpt": "Explore KRONVEX’s 12 open-source Agent Skills: zero-dep local CLIs ($0 LLM) packaged as SHA-256 .ZIP bundles for Antigravity, Claude Code & Cursor.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-23",
+      "readingMinutes": 8,
+      "diagramType": "skills-suite",
+      "coverAlt": "Interlocking dark brushed-metal modular architectural cubes glowing with cyan rim light"
+    },
     {
       "slug": "welcome-to-kronvex-open-ecosystem",
       "issueNumber": 1,
       "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
-      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 agent skills, and zero-cost edge infrastructure.",
       "category": "company",
       "categoryLabel": "Company",
       "publishDate": "2026-12-22",
@@ -35,7 +59,7 @@
       "slug": "physics-of-silicon-and-ai-compute",
       "issueNumber": 3,
       "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
-      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second and why quantization accelerates edge GPUs.",
       "category": "science",
       "categoryLabel": "Science & Math",
       "publishDate": "2026-12-22",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T19:20:00.093Z",
+  "generatedAt": "2026-12-24T23:10:20.454Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -1441,11 +1441,60 @@
   ],
   "blog": [
     {
+      "slug": "rust-beyond-hype-memory-safety-systems",
+      "issueNumber": 5,
+      "title": "Rust Beyond the Hype: Ownership & Systems Engineering",
+      "subtitle": "How compile-time borrow checking eliminates entire vulnerability classes while delivering predictable low-latency native binaries.",
+      "excerpt": "An engineering breakdown of Rust ownership, borrowing, zero-cost abstractions, and why KRONVEX uses Rust + Tauri v2 for native cross-platform desktop cores.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-24",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Rust",
+        "Systems Programming",
+        "Memory Safety",
+        "Tauri",
+        "Languages"
+      ],
+      "url": "https://kronvex.org/blog/rust-beyond-hype-memory-safety-systems"
+    },
+    {
+      "slug": "inside-kronvex-12-skill-agent-suite",
+      "issueNumber": 4,
+      "title": "Inside KRONVEX’s 12-Skill Agent Suite: Zero-Dep Engines",
+      "subtitle": "How we engineered 12 portable SKILL.md bundles covering AppSec, Graph Memory, Token FinOps, DevOps, and Zero-GPU UI with zero external dependencies.",
+      "excerpt": "Explore KRONVEX’s 12 open-source Agent Skills: zero-dep local CLIs ($0 LLM) packaged as SHA-256 .ZIP bundles for Antigravity, Claude Code & Cursor.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-23",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "Agent Skills",
+        "SKILL.md",
+        "Zero-Dependency",
+        "IronWall",
+        "SynapseGraph",
+        "ZeroBurn"
+      ],
+      "url": "https://kronvex.org/blog/inside-kronvex-12-skill-agent-suite"
+    },
+    {
       "slug": "welcome-to-kronvex-open-ecosystem",
       "issueNumber": 1,
       "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
       "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
-      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 agent skills, and zero-cost edge infrastructure.",
       "category": "company",
       "categoryLabel": "Company",
       "publishDate": "2026-12-22",
@@ -1493,7 +1542,7 @@
       "issueNumber": 3,
       "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
       "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
-      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second and why quantization accelerates edge GPUs.",
       "category": "science",
       "categoryLabel": "Science & Math",
       "publishDate": "2026-12-22",
