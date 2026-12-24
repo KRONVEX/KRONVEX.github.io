@@ -1,19 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Terminal } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { ORG_META } from '../data/catalog';
 import liveGithub from '../data/live-github.json';
 import { ScrollReveal } from './KineticScrollText';
 import { useI18n } from '../i18n/I18nContext';
 
-interface FooterProps {
-  onOpenTerminal?: () => void;
-}
-
 interface FooterLinkItem {
   label: string;
   to?: string;
   href?: string;
-  action?: 'terminal';
 }
 
 interface FooterGroup {
@@ -21,7 +16,7 @@ interface FooterGroup {
   items: FooterLinkItem[];
 }
 
-export function Footer({ onOpenTerminal }: FooterProps) {
+export function Footer() {
   const { t } = useI18n();
   const year = new Date().getFullYear();
 
@@ -101,7 +96,6 @@ export function Footer({ onOpenTerminal }: FooterProps) {
           { label: t.footer.links.techAiQuiz, to: '/arcade' },
           { label: t.footer.links.neuralChess, to: '/arcade?game=chess' },
           { label: t.footer.links.orbitalDefender, to: '/arcade?game=orbital' },
-          { label: t.footer.links.kronvexCli, action: 'terminal' },
         ],
       },
     ],
@@ -183,16 +177,7 @@ export function Footer({ onOpenTerminal }: FooterProps) {
                   <ul className="space-y-2.5 text-[13.5px]">
                     {group.items.map((item) => (
                       <li key={item.label}>
-                        {item.action === 'terminal' ? (
-                          <button
-                            type="button"
-                            onClick={onOpenTerminal}
-                            className="inline-flex items-center gap-1.5 text-slate-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-300 transition text-start"
-                          >
-                            <Terminal className="w-3.5 h-3.5 opacity-80 shrink-0" />
-                            <span>{item.label}</span>
-                          </button>
-                        ) : item.to ? (
+                        {item.to ? (
                           <Link
                             to={item.to}
                             className="text-slate-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-300 transition"
@@ -257,12 +242,11 @@ export function Footer({ onOpenTerminal }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Shortcut Bar */}
-        <div className="mt-8 pt-6 border-t border-slate-300/70 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-900 dark:text-white font-mono">
+        {/* Bottom Copyright Bar */}
+        <div className="mt-8 pt-6 border-t border-slate-300/70 dark:border-white/15 flex items-center justify-center text-center text-xs text-slate-900 dark:text-white font-mono">
           <span>
             © {year} {t.footer.copyright} {ORG_META.founderName}.
           </span>
-          <span>{t.footer.shortcutHint}</span>
         </div>
       </div>
     </footer>

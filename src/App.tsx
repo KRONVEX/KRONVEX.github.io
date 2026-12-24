@@ -203,7 +203,7 @@ export function App() {
             </Suspense>
           </main>
 
-          <Footer onOpenTerminal={openTerminal} />
+          <Footer />
 
           {cmdOpen && (
             <Suspense fallback={null}>
