@@ -31,6 +31,9 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ de
 const CommandTerminal = lazy(() =>
   import('./components/CommandTerminal').then((m) => ({ default: m.CommandTerminal }))
 );
+const SiteSearchModal = lazy(() =>
+  import('./components/SiteSearchModal').then((m) => ({ default: m.SiteSearchModal }))
+);
 const ArchitectVaultModal = lazy(() =>
   import('./components/ArchitectVaultModal').then((m) => ({ default: m.ArchitectVaultModal }))
 );
@@ -85,6 +88,7 @@ export function App() {
   });
 
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [vaultState, setVaultState] = useState<{
     payload: DecryptedArchitectVault;
     proofCode: string;
@@ -113,11 +117,21 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSearchOpen(false);
         setCmdOpen((v) => !v);
+      } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
+        e.preventDefault();
+        setCmdOpen(false);
+        setSearchOpen(true);
       } else if (e.key === 'Escape') {
         setCmdOpen(false);
+        setSearchOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -158,6 +172,7 @@ export function App() {
           <Navbar
             darkMode={darkMode}
             onToggleTheme={() => setDarkMode((d) => !d)}
+            onOpenSearch={() => setSearchOpen(true)}
             onOpenTerminal={openTerminal}
             hardware={hardware}
           />
@@ -204,6 +219,12 @@ export function App() {
           </main>
 
           <Footer />
+
+          {searchOpen && (
+            <Suspense fallback={null}>
+              <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+            </Suspense>
+          )}
 
           {cmdOpen && (
             <Suspense fallback={null}>

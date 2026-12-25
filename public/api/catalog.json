@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-24T23:24:31.836Z",
+  "generatedAt": "2026-12-25T00:08:26.552Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -1440,6 +1440,31 @@
     }
   ],
   "blog": [
+    {
+      "slug": "local-first-ai-vs-cloud-apis-webgpu",
+      "issueNumber": 6,
+      "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
+      "subtitle": "Why executing quantized ONNX and GGUF models directly on visitor hardware rewrites privacy guarantees and unit economics.",
+      "excerpt": "Compare cloud LLM APIs against local WebGPU/ONNX browser inference: marginal cost curves, zero-byte data privacy, and hybrid routing strategies.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-25",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "Local-First AI",
+        "WebGPU",
+        "ONNX",
+        "GGUF",
+        "Privacy",
+        "Technology"
+      ],
+      "url": "https://kronvex.org/blog/local-first-ai-vs-cloud-apis-webgpu"
+    },
     {
       "slug": "rust-beyond-hype-memory-safety-systems",
       "issueNumber": 5,

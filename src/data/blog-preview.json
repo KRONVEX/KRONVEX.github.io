@@ -1,12 +1,24 @@
 {
-  "asOfDate": "2026-12-24",
+  "asOfDate": "2026-12-25",
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 5,
-    "upcomingCount": 19,
-    "nextPublishDate": "2026-12-25"
+    "publishedCount": 6,
+    "upcomingCount": 18,
+    "nextPublishDate": "2026-12-26"
   },
   "posts": [
+    {
+      "slug": "local-first-ai-vs-cloud-apis-webgpu",
+      "issueNumber": 6,
+      "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
+      "excerpt": "Compare cloud LLM APIs against local WebGPU/ONNX browser inference: marginal cost curves, zero-byte data privacy, and hybrid routing strategies.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-25",
+      "readingMinutes": 7,
+      "diagramType": "local-ai",
+      "coverAlt": "Minimalist optical glass neural lens refracting cyan and emerald light beams across a matte black plane"
+    },
     {
       "slug": "rust-beyond-hype-memory-safety-systems",
       "issueNumber": 5,

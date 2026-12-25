@@ -1,16 +1,108 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-24T23:24:31.836Z",
-  "asOfDate": "2026-12-24",
-  "count": 5,
+  "generatedAt": "2026-12-25T00:08:26.552Z",
+  "asOfDate": "2026-12-25",
+  "count": 6,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 5,
-    "upcomingCount": 19,
-    "nextPublishDate": "2026-12-25"
+    "publishedCount": 6,
+    "upcomingCount": 18,
+    "nextPublishDate": "2026-12-26"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "local-first-ai-vs-cloud-apis-webgpu",
+      "issueNumber": 6,
+      "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
+      "subtitle": "Why executing quantized ONNX and GGUF models directly on visitor hardware rewrites privacy guarantees and unit economics.",
+      "excerpt": "Compare cloud LLM APIs against local WebGPU/ONNX browser inference: marginal cost curves, zero-byte data privacy, and hybrid routing strategies.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-25",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & Principal Architect, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Minimalist optical glass neural lens refracting cyan and emerald light beams across a matte black plane",
+      "diagramType": "local-ai",
+      "diagramCaption": "WebGPU and ONNX shift recurring per-token server costs directly onto cached local compute.",
+      "tags": [
+        "Local-First AI",
+        "WebGPU",
+        "ONNX",
+        "GGUF",
+        "Privacy",
+        "Technology"
+      ],
+      "tldr": [
+        "Cloud AI products face inverse unit economics: every active user increases recurring GPU inference bills.",
+        "Modern WebGPU + quantized ONNX weights let browsers run 135M–1.5B instruct models offline with 0 bytes sent to external servers.",
+        "The optimal architecture for 2026 is tiered: run classification, extraction, drafting, and private chat locally, reserving frontier cloud reasoning only for genuinely hard multi-step synthesis."
+      ],
+      "metrics": [
+        {
+          "label": "External Data Sent",
+          "value": "0 Bytes"
+        },
+        {
+          "label": "Smallest Browser Model",
+          "value": "~140 MB"
+        },
+        {
+          "label": "Marginal Inference Cost",
+          "value": "$0.00"
+        },
+        {
+          "label": "Fallback Runtime",
+          "value": "WASM CPU"
+        }
+      ],
+      "sections": [
+        {
+          "id": "the-marginal-cost-trap",
+          "heading": "The Marginal Cost Trap of Cloud-Only AI",
+          "paragraphs": [
+            "Traditional static web apps enjoy near-zero marginal cost: serving the 100,000th visitor costs practically nothing over a CDN. Cloud-only AI breaks that economics overnight because every keystroke triggers metered GPU tokens.",
+            "When you move inference to WebGPU or local Ollama/llama.cpp runtimes, weights download once into browser Cache Storage or local disk and execute on hardware the user already owns."
+          ]
+        },
+        {
+          "id": "adaptive-hardware-routing",
+          "heading": "Hardware-Adaptive Model Selection in the Browser",
+          "paragraphs": [
+            "Not every visitor arrives with a discrete GPU. A resilient local-first platform detects WebGPU adapter support, CPU core count, and available device memory before recommending a checkpoint."
+          ],
+          "code": {
+            "lang": "typescript",
+            "filename": "hardware-tier.ts",
+            "snippet": "export async function selectLocalRuntime(): Promise<'webgpu' | 'wasm'> {\n  if (typeof navigator !== 'undefined' && 'gpu' in navigator) {\n    const adapter = await (navigator as Navigator & { gpu: { requestAdapter(): Promise<unknown> } }).gpu.requestAdapter();\n    if (adapter) return 'webgpu';\n  }\n  return 'wasm';\n}"
+          }
+        },
+        {
+          "id": "hybrid-routing-discipline",
+          "heading": "When Local Wins vs. When Frontier Cloud Makes Sense",
+          "paragraphs": [
+            "Local 135M–3B models already excel at instant summarization, structured JSON extraction, translation drafts, private note search, and interactive education. Frontier cloud models remain essential for complex cross-repository architecture and novel mathematical proofs.",
+            "Routing routine tasks locally cuts latency, protects confidential data, and keeps open-source platforms financially sustainable without paywalls."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Launch KRONVEX Browser AI Studio",
+          "href": "/models?tab=chat"
+        },
+        {
+          "label": "Check Recommended Models by RAM via API",
+          "href": "/api-docs"
+        }
+      ],
+      "url": "https://kronvex.org/blog/local-first-ai-vs-cloud-apis-webgpu"
+    },
     {
       "slug": "rust-beyond-hype-memory-safety-systems",
       "issueNumber": 5,

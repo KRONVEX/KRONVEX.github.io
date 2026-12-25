@@ -10,6 +10,7 @@ import {
   Menu,
   Moon,
   Network,
+  Search,
   Sparkles,
   Sun,
   Terminal,
@@ -24,11 +25,12 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 interface NavbarProps {
   darkMode: boolean;
   onToggleTheme: () => void;
+  onOpenSearch: () => void;
   onOpenTerminal: () => void;
   hardware: DetectedHardware;
 }
 
-export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps) {
+export function Navbar({ darkMode, onToggleTheme, onOpenSearch, onOpenTerminal }: NavbarProps) {
   const { pathname } = useLocation();
   const { t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -97,6 +99,16 @@ export function Navbar({ darkMode, onToggleTheme, onOpenTerminal }: NavbarProps)
 
         {/* Actions */}
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-300 transition"
+            title="Search KRONVEX (/)"
+            aria-label="Search KRONVEX"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+
           <button
             type="button"
             onClick={onOpenTerminal}
