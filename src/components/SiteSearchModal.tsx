@@ -498,7 +498,7 @@ export function SiteSearchModal({ open, onClose }: SiteSearchModalProps) {
           <span>
             {query.trim() ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'Quick Picks · Instant Local Search'}
           </span>
-          <span className="hidden sm:inline">↑↓ navigate · Enter open · Esc close</span>
+          <span className="hidden sm:inline">Ctrl+K / · ↑↓ navigate · Enter open · Esc close</span>
         </div>
       </div>
     </div>

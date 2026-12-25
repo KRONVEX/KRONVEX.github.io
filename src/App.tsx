@@ -121,7 +121,14 @@ export function App() {
       const isTyping =
         target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen(false);
+        setSearchOpen((v) => !v);
+      } else if (
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') ||
+        ((e.ctrlKey || e.metaKey) && e.key === '`')
+      ) {
         e.preventDefault();
         setSearchOpen(false);
         setCmdOpen((v) => !v);

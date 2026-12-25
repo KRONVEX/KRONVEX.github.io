@@ -103,7 +103,7 @@ export function Navbar({ darkMode, onToggleTheme, onOpenSearch, onOpenTerminal }
             type="button"
             onClick={onOpenSearch}
             className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-300 transition"
-            title="Search KRONVEX (/)"
+            title="Search KRONVEX (Ctrl+K)"
             aria-label="Search KRONVEX"
           >
             <Search className="w-4 h-4" />

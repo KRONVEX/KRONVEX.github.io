@@ -505,7 +505,7 @@ export function MatrixChamberModal({
                 OPTION B · BUILT-IN WEB TERMINAL (ZERO DOWNLOAD)
               </div>
               <p className="text-xs sm:text-sm text-slate-300">
-                Run the 21 trials directly inside the site&apos;s integrated <code className="font-mono text-emerald-200">kronvex&gt; CLI</code> (<code className="font-mono text-slate-200">Ctrl+K</code>):
+                Run the 21 trials directly inside the site&apos;s integrated <code className="font-mono text-emerald-200">kronvex&gt; CLI</code> (<code className="font-mono text-slate-200">Ctrl+`</code>):
               </p>
               <div className="rounded-xl bg-[#040812] border border-white/15 p-3.5 font-mono text-xs text-slate-200 space-y-1">
                 <div><span className="text-emerald-400">kronvex&gt;</span> vault                 <span className="text-slate-400"># View active trial</span></div>
