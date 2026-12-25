@@ -4,5 +4,6 @@ Disallow: /404.html
 Disallow: /CNAME
 Disallow: /CNAME.example
 Disallow: /blog/tags/
+Disallow: /api/
 
 Sitemap: https://kronvex.org/sitemap.xml
