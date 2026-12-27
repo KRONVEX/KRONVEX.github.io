@@ -308,6 +308,14 @@ function parseRssItems(xml, sourceName, max = 8) {
     const link = decodeXml((block.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1]);
     const pubDate = decodeXml((block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1]);
     const desc = decodeXml((block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || [])[1]);
+    const author = decodeXml((block.match(/<author[^>]*>([\s\S]*?)<\/author>/i) || [])[1]);
+    const imgMatch =
+      block.match(/<enclosure[^>]+url=["']([^"']+)["']/i) ||
+      block.match(/<media:content[^>]+url=["']([^"']+)["']/i) ||
+      block.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i);
+    const rawImg = imgMatch ? decodeXml(imgMatch[1]) : null;
+    const image = rawImg && rawImg.startsWith('https://') ? rawImg : null;
+
     if (!title || !link || !link.startsWith('http')) continue;
     // Detect mentioned tickers in headline/desc
     const hay = `${title} ${desc}`.toUpperCase();
@@ -315,12 +323,14 @@ function parseRssItems(xml, sourceName, max = 8) {
     for (const sym of ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'AMD', 'TSM', 'AVGO', 'ASML', 'INTC', 'PLTR', 'BTC', 'ETH', 'SOL', 'GOLD', 'OIL', 'S&P 500', 'NASDAQ', 'FED']) {
       if (hay.includes(sym)) tickers.push(sym);
     }
+    const parsedTime = pubDate ? Date.parse(pubDate) : NaN;
     items.push({
       title,
       link,
-      source: sourceName,
-      publishedAt: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
+      source: author && author.length < 32 && author.toLowerCase() !== sourceName.toLowerCase() ? `${author} · ${sourceName}` : sourceName,
+      publishedAt: Number.isFinite(parsedTime) ? new Date(parsedTime).toISOString() : new Date().toISOString(),
       summary: desc.slice(0, 220),
+      image,
       tickers: tickers.slice(0, 4),
     });
     if (items.length >= max) break;
@@ -328,17 +338,35 @@ function parseRssItems(xml, sourceName, max = 8) {
   return items;
 }
 
+async function resolveOgImage(url) {
+  try {
+    const html = await fetchText(url, 6000);
+    const m =
+      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+      html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+    const img = m ? decodeXml(m[1]) : null;
+    if (img && img.startsWith('https://') && !img.includes('cnbc_logo') && !img.includes('default')) {
+      return img;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
 async function fetchFinancialNews() {
   const feeds = [
-    { name: 'CNBC Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
-    { name: 'CNBC Tech', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910' },
-    { name: 'CNBC Finance', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
+    { name: 'Investing.com', url: 'https://www.investing.com/rss/news.rss', max: 8 },
+    { name: 'Investing Stocks', url: 'https://www.investing.com/rss/news_25.rss', max: 8 },
+    { name: 'CNBC Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', max: 6 },
+    { name: 'CNBC Tech', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910', max: 6 },
   ];
   const all = [];
   for (const feed of feeds) {
     try {
       const xml = await fetchText(feed.url, 9000);
-      all.push(...parseRssItems(xml, feed.name, 7));
+      all.push(...parseRssItems(xml, feed.name, feed.max));
     } catch (err) {
       console.warn(`[MARKETS] News RSS failed (${feed.name}):`, err.message);
     }
@@ -351,8 +379,17 @@ async function fetchFinancialNews() {
     if (seen.has(key)) continue;
     seen.add(key);
     deduped.push(item);
-    if (deduped.length >= 18) break;
+    if (deduped.length >= 20) break;
   }
+
+  // Enrich articles lacking RSS <enclosure> thumbnails via og:image in parallel
+  const needOg = deduped.filter((item) => !item.image);
+  await Promise.all(
+    needOg.map(async (item) => {
+      item.image = await resolveOgImage(item.link);
+    })
+  );
+
   return deduped;
 }
 

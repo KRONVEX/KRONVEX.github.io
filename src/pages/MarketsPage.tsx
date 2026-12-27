@@ -33,7 +33,7 @@ import {
 } from '../utils/marketIndicators';
 import { ASSET_PROFILES, UPCOMING_EARNINGS } from '../data/marketsProfiles';
 import { ProMarketChart } from '../components/markets/ProMarketChart';
-import { RangeSliderBar, SparklineSvg } from '../components/markets/SparklineSvg';
+import { NewsThumbnail, RangeSliderBar, SparklineSvg } from '../components/markets/SparklineSvg';
 import {
   CryptoHubView,
   FxConverterView,
@@ -479,28 +479,37 @@ export function MarketsPage() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block py-4 first:pt-0 last:pb-0 group space-y-1.5"
+                  className="py-4 first:pt-0 last:pb-0 group flex flex-col sm:flex-row items-start gap-4"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
-                    <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
-                    <span>·</span>
-                    <span>{item.publishedAt.slice(0, 16).replace('T', ' ')} UTC</span>
-                    {item.tickers.map((tk) => (
-                      <span
-                        key={tk}
-                        className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-black dark:text-white"
-                      >
-                        {tk}
-                      </span>
-                    ))}
+                  <NewsThumbnail
+                    src={item.image}
+                    alt={item.title}
+                    source={item.source}
+                    ticker={item.tickers[0]}
+                    className="w-full sm:w-44 h-40 sm:h-28"
+                  />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
+                      <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
+                      <span>·</span>
+                      <span>{item.publishedAt.slice(0, 16).replace('T', ' ')} UTC</span>
+                      {item.tickers.map((tk) => (
+                        <span
+                          key={tk}
+                          className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-black dark:text-white"
+                        >
+                          {tk}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="font-semibold text-base text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
+                      <span>{item.title}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 mt-1" />
+                    </div>
+                    {item.summary && (
+                      <p className="text-xs text-slate-900 dark:text-slate-100 leading-relaxed line-clamp-2">{item.summary}</p>
+                    )}
                   </div>
-                  <div className="font-semibold text-base text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
-                    <span>{item.title}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 mt-1" />
-                  </div>
-                  {item.summary && (
-                    <p className="text-xs text-slate-900 dark:text-slate-100 leading-relaxed">{item.summary}</p>
-                  )}
                 </a>
               ))}
             </div>
@@ -1151,7 +1160,7 @@ export function MarketsPage() {
                     <h3 className="font-display font-bold text-lg text-black dark:text-white inline-flex items-center gap-2">
                       <Newspaper className="w-4 h-4 text-sky-500" /> Financial Wire (Ad-Free)
                     </h3>
-                    <span className="text-[11px] font-mono font-semibold text-black dark:text-white">CNBC Markets &amp; Tech</span>
+                    <span className="text-[11px] font-mono font-semibold text-black dark:text-white">Reuters · CNBC Wire</span>
                   </div>
                   <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
                     {relevantNews.slice(0, 10).map((item, idx) => (
@@ -1160,28 +1169,37 @@ export function MarketsPage() {
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block py-3.5 first:pt-0 last:pb-0 group space-y-1.5"
+                        className="py-3.5 first:pt-0 last:pb-0 group flex flex-col sm:flex-row items-start gap-3.5"
                       >
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
-                          <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
-                          <span>·</span>
-                          <span>{item.publishedAt.slice(0, 10)}</span>
-                          {item.tickers.map((tk) => (
-                            <span
-                              key={tk}
-                              className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-black dark:text-white"
-                            >
-                              {tk}
-                            </span>
-                          ))}
+                        <NewsThumbnail
+                          src={item.image}
+                          alt={item.title}
+                          source={item.source}
+                          ticker={item.tickers[0]}
+                          className="w-full sm:w-36 h-36 sm:h-24"
+                        />
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
+                            <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
+                            <span>·</span>
+                            <span>{item.publishedAt.slice(0, 10)}</span>
+                            {item.tickers.map((tk) => (
+                              <span
+                                key={tk}
+                                className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-black dark:text-white"
+                              >
+                                {tk}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
+                            <span>{item.title}</span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5" />
+                          </div>
+                          {item.summary && (
+                            <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2">{item.summary}</p>
+                          )}
                         </div>
-                        <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
-                          <span>{item.title}</span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5" />
-                        </div>
-                        {item.summary && (
-                          <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2">{item.summary}</p>
-                        )}
                       </a>
                     ))}
                   </div>
@@ -1236,26 +1254,37 @@ export function MarketsPage() {
                 View All {news.length} Stories →
               </button>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {news.slice(0, 6).map((item, idx) => (
                 <a
                   key={idx}
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 hover:border-sky-500/60 bg-slate-50/70 dark:bg-slate-900/50 space-y-1.5 group transition"
+                  className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 hover:border-sky-500/60 bg-slate-50/70 dark:bg-slate-900/50 overflow-hidden flex flex-col group transition"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
-                    <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
-                    <span>·</span>
-                    <span>{item.publishedAt.slice(0, 10)}</span>
+                  <NewsThumbnail
+                    src={item.image}
+                    alt={item.title}
+                    source={item.source}
+                    ticker={item.tickers[0]}
+                    className="w-full h-36 rounded-none"
+                  />
+                  <div className="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-black dark:text-white">
+                        <span className="font-bold text-sky-700 dark:text-sky-300 truncate max-w-[160px]">{item.source}</span>
+                        <span>·</span>
+                        <span>{item.publishedAt.slice(0, 10)}</span>
+                      </div>
+                      <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition line-clamp-2">
+                        {item.title}
+                      </div>
+                    </div>
+                    {item.summary && (
+                      <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2 pt-1">{item.summary}</p>
+                    )}
                   </div>
-                  <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition line-clamp-2">
-                    {item.title}
-                  </div>
-                  {item.summary && (
-                    <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2">{item.summary}</p>
-                  )}
                 </a>
               ))}
             </div>

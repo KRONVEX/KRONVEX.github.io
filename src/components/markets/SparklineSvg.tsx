@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 interface SparklineSvgProps {
   values: number[];
@@ -94,6 +94,61 @@ export function RangeSliderBar({ low, high, current, lowLabel, highLabel, title 
         <span>{lowLabel}</span>
         <span>{highLabel}</span>
       </div>
+    </div>
+  );
+}
+
+interface NewsThumbnailProps {
+  src?: string | null;
+  alt: string;
+  source: string;
+  ticker?: string;
+  className?: string;
+}
+
+export function NewsThumbnail({ src, alt, source, ticker, className = 'w-full h-36' }: NewsThumbnailProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (src && !failed) {
+    return (
+      <div className={`relative overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-900 shrink-0 ${className}`}>
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900 via-[#0B172A] to-sky-950 border border-slate-300/60 dark:border-slate-700/80 shrink-0 flex flex-col justify-between p-3 ${className}`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 220 90" className="absolute inset-0 w-full h-full opacity-30" preserveAspectRatio="none">
+        <path
+          d="M0,70 L32,62 L64,66 L96,42 L130,48 L164,22 L195,30 L220,12"
+          fill="none"
+          stroke="#38BDF8"
+          strokeWidth="2.2"
+        />
+        <path
+          d="M0,70 L32,62 L64,66 L96,42 L130,48 L164,22 L195,30 L220,12 L220,90 L0,90 Z"
+          fill="#0EA5E9"
+          opacity="0.18"
+        />
+      </svg>
+      <span className="relative z-10 inline-flex self-start px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 font-mono text-[10px] font-bold text-sky-200">
+        {ticker || 'MARKETS'}
+      </span>
+      <span className="relative z-10 font-mono text-[10px] font-semibold text-white truncate">
+        {source}
+      </span>
     </div>
   );
 }

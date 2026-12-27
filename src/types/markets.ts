@@ -54,6 +54,7 @@ export interface MarketNewsItem {
   source: string;
   publishedAt: string;
   summary: string;
+  image?: string | null;
   tickers: string[];
 }
 
