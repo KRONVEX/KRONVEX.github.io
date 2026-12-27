@@ -1160,7 +1160,7 @@ export function MarketsPage() {
                     <h3 className="font-display font-bold text-lg text-black dark:text-white inline-flex items-center gap-2">
                       <Newspaper className="w-4 h-4 text-sky-500" /> Financial Wire (Ad-Free)
                     </h3>
-                    <span className="text-[11px] font-mono font-semibold text-black dark:text-white">Reuters · CNBC Wire</span>
+                    <span className="text-[11px] font-mono font-semibold text-black dark:text-white">MarketWatch · CNBC · BBC · Cointelegraph</span>
                   </div>
                   <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
                     {relevantNews.slice(0, 10).map((item, idx) => (

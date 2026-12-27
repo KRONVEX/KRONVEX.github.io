@@ -300,6 +300,20 @@ function decodeXml(str) {
     .trim();
 }
 
+function normalizeImageUrl(rawImg) {
+  if (!rawImg || !rawImg.startsWith('https://')) return null;
+  let url = rawImg.trim();
+  // Upgrade BBC low-res 240px thumbnails to crisp 800px editorial photos
+  if (url.includes('ichef.bbci.co.uk/ace/standard/240/')) {
+    url = url.replace('/ace/standard/240/', '/ace/standard/800/');
+  }
+  // Optimize oversized 1920px CNBC og:images to fast 800x450 thumbnails
+  if (url.includes('image.cnbcfm.com/') && url.includes('w=1920')) {
+    url = url.replace('w=1920&h=1080', 'w=800&h=450').replace('w=1920', 'w=800');
+  }
+  return url;
+}
+
 function parseRssItems(xml, sourceName, max = 8) {
   const items = [];
   const blocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
@@ -308,13 +322,12 @@ function parseRssItems(xml, sourceName, max = 8) {
     const link = decodeXml((block.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1]);
     const pubDate = decodeXml((block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1]);
     const desc = decodeXml((block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || [])[1]);
-    const author = decodeXml((block.match(/<author[^>]*>([\s\S]*?)<\/author>/i) || [])[1]);
     const imgMatch =
-      block.match(/<enclosure[^>]+url=["']([^"']+)["']/i) ||
       block.match(/<media:content[^>]+url=["']([^"']+)["']/i) ||
-      block.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i);
+      block.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i) ||
+      block.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
     const rawImg = imgMatch ? decodeXml(imgMatch[1]) : null;
-    const image = rawImg && rawImg.startsWith('https://') ? rawImg : null;
+    const image = normalizeImageUrl(rawImg);
 
     if (!title || !link || !link.startsWith('http')) continue;
     // Detect mentioned tickers in headline/desc
@@ -327,7 +340,7 @@ function parseRssItems(xml, sourceName, max = 8) {
     items.push({
       title,
       link,
-      source: author && author.length < 32 && author.toLowerCase() !== sourceName.toLowerCase() ? `${author} · ${sourceName}` : sourceName,
+      source: sourceName,
       publishedAt: Number.isFinite(parsedTime) ? new Date(parsedTime).toISOString() : new Date().toISOString(),
       summary: desc.slice(0, 220),
       image,
@@ -345,8 +358,8 @@ async function resolveOgImage(url) {
       html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
       html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-    const img = m ? decodeXml(m[1]) : null;
-    if (img && img.startsWith('https://') && !img.includes('cnbc_logo') && !img.includes('default')) {
+    const img = m ? normalizeImageUrl(decodeXml(m[1])) : null;
+    if (img && !img.includes('cnbc_logo') && !img.includes('default')) {
       return img;
     }
   } catch {
@@ -355,12 +368,37 @@ async function resolveOgImage(url) {
   return null;
 }
 
+async function verifyBrowserImage(url) {
+  if (!url) return false;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: {
+        'User-Agent': UA,
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+      },
+    });
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    const corp = (res.headers.get('cross-origin-resource-policy') || '').toLowerCase();
+    // Cancel body download once headers are verified
+    res.body?.cancel?.().catch(() => {});
+    return res.ok && ct.startsWith('image/') && corp !== 'same-origin';
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchFinancialNews() {
   const feeds = [
-    { name: 'Investing.com', url: 'https://www.investing.com/rss/news.rss', max: 8 },
-    { name: 'Investing Stocks', url: 'https://www.investing.com/rss/news_25.rss', max: 8 },
+    { name: 'MarketWatch', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', max: 8 },
     { name: 'CNBC Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', max: 6 },
     { name: 'CNBC Tech', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910', max: 6 },
+    { name: 'BBC Business', url: 'https://feeds.bbci.co.uk/news/business/rss.xml', max: 6 },
+    { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss', max: 5 },
   ];
   const all = [];
   for (const feed of feeds) {
@@ -373,24 +411,37 @@ async function fetchFinancialNews() {
   }
   // Deduplicate by title
   const seen = new Set();
-  const deduped = [];
+  const candidates = [];
   for (const item of all.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))) {
     const key = item.title.toLowerCase().slice(0, 60);
     if (seen.has(key)) continue;
     seen.add(key);
-    deduped.push(item);
-    if (deduped.length >= 20) break;
+    candidates.push(item);
+    if (candidates.length >= 26) break;
   }
 
-  // Enrich articles lacking RSS <enclosure> thumbnails via og:image in parallel
-  const needOg = deduped.filter((item) => !item.image);
+  // Enrich articles lacking inline RSS thumbnails via og:image in parallel
+  const needOg = candidates.filter((item) => !item.image);
   await Promise.all(
     needOg.map(async (item) => {
       item.image = await resolveOgImage(item.link);
     })
   );
 
-  return deduped;
+  // Verify every image URL actually returns HTTP 200 image/* for browsers (blocks 403/hotlink-protected CDNs)
+  await Promise.all(
+    candidates.map(async (item) => {
+      if (item.image) {
+        const ok = await verifyBrowserImage(item.image);
+        if (!ok) item.image = null;
+      }
+    })
+  );
+
+  // Prioritize articles with verified real photos so news cards always display real article photography
+  const withPhoto = candidates.filter((item) => Boolean(item.image));
+  const withoutPhoto = candidates.filter((item) => !item.image);
+  return [...withPhoto, ...withoutPhoto].slice(0, 20);
 }
 
 async function runPool(items, concurrency, fn) {

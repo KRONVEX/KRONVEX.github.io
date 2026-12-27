@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 interface SparklineSvgProps {
   values: number[];
@@ -108,6 +108,10 @@ interface NewsThumbnailProps {
 
 export function NewsThumbnail({ src, alt, source, ticker, className = 'w-full h-36' }: NewsThumbnailProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (src && !failed) {
     return (

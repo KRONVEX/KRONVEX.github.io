@@ -30,7 +30,7 @@ export function useLiveMarkets(): UseLiveMarketsState {
   useEffect(() => {
     let active = true;
     const base = import.meta.env.BASE_URL || '/';
-    fetch(`${base}api/markets.json`)
+    fetch(`${base}api/markets.json`, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<MarketsPayload>;
