@@ -2,9 +2,9 @@
   "schemaVersion": "2026-07-28",
   "name": "kronvex-mcp",
   "displayName": "KRONVEX Official MCP Server",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "architecture": "NexusMCP Code Mode (2-tool ~650-token surface + Classic escape hatch)",
-  "description": "Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.",
+  "description": "Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, 82 live Markets assets (equities, indices, crypto, FX/MAD, commodities & financial wire), Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.",
   "provider": {
     "organization": "KRONVEX",
     "url": "https://kronvex.org",
@@ -25,8 +25,8 @@
     "stdio": {
       "downloadUrl": "https://kronvex.org/mcp/kronvex-mcp.mjs",
       "runtime": "node >= 18 (0 dependencies)",
-      "sha256": "7890eb3a797f35c81c521fba8d12c4d54beec558070101977d7cb42b3b4e356d",
-      "bytes": 22734,
+      "sha256": "b34f689d364c05c9ca52bfc5de43d422ab935d0a6810aa731d68541df7517c17",
+      "bytes": 26371,
       "command": "node",
       "args": [
         "kronvex-mcp.mjs"
@@ -49,6 +49,7 @@
       "kronvex_list_models",
       "kronvex_list_skills",
       "kronvex_list_blog",
+      "kronvex_get_markets",
       "kronvex_search_research",
       "kronvex_get_top21",
       "kronvex_get_services"
@@ -57,13 +58,15 @@
   "resources": [
     "kronvex://catalog",
     "kronvex://blog",
+    "kronvex://markets",
     "kronvex://research",
     "kronvex://top21"
   ],
   "prompts": [
     "kronvex_architecture_brief",
     "recommend_local_ai",
-    "cite_research_paper"
+    "cite_research_paper",
+    "market_brief"
   ],
   "security": {
     "readOnlyByDefault": true,
@@ -75,6 +78,7 @@
   "staticEndpoints": {
     "catalog": "https://kronvex.org/api/catalog.json",
     "blog": "https://kronvex.org/api/blog.json",
+    "markets": "https://kronvex.org/api/markets.json",
     "rss": "https://kronvex.org/rss.xml",
     "research": "https://kronvex.org/api/research.json",
     "top21": "https://kronvex.org/api/top21.json",

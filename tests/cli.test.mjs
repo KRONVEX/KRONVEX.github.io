@@ -17,13 +17,13 @@ function runCli(args, extraEnv = {}) {
   });
 }
 
-test('CLI prints v2.1.0 version and 35 capability count with --version --json', () => {
+test('CLI prints v2.2.0 version and 36 capability count with --version --json', () => {
   const r = runCli(['--version', '--json']);
   assert.equal(r.status, 0);
   const parsed = JSON.parse(r.stdout);
   assert.equal(parsed.name, 'kronvex');
-  assert.equal(parsed.version, '2.1.0');
-  assert.equal(parsed.capabilities, 35);
+  assert.equal(parsed.version, '2.2.0');
+  assert.equal(parsed.capabilities, 36);
 });
 
 test('CLI renders Cyber-Owl Hex-Core + 3D block wordmark, crest & Owl brand themes', () => {
@@ -51,7 +51,7 @@ test('CLI prints self-describing --help and canonical agent SKILL.md', () => {
 
   const sk = runCli(['skill-md', '--json']);
   assert.equal(sk.status, 0);
-  assert.match(JSON.parse(sk.stdout).markdown, /35 Total Capabilities/);
+  assert.match(JSON.parse(sk.stdout).markdown, /36 Total Capabilities/);
 });
 
 test('CLI generates MCP client configs for antigravity, vscode, and codex', () => {
@@ -142,6 +142,10 @@ test('CLI Local AI & Auditing: playbook, bench, scan (clean + secret detect), ha
   assert.equal(openBlogRes.status, 0);
   assert.equal(JSON.parse(openBlogRes.stdout).url, 'https://kronvex.org/blog');
 
+  const openMarketsRes = runCli(['open', 'markets', '--json']);
+  assert.equal(openMarketsRes.status, 0);
+  assert.equal(JSON.parse(openMarketsRes.stdout).url, 'https://kronvex.org/markets');
+
   const openLinkedinRes = runCli(['open', 'linkedin', '--json']);
   assert.equal(openLinkedinRes.status, 0);
   assert.equal(JSON.parse(openLinkedinRes.stdout).url, 'https://www.linkedin.com/company/kronvex-org/');
@@ -161,12 +165,23 @@ test('CLI offline seeded catalog commands work with --json and stream-json', () 
   fs.mkdirSync(cacheDir, { recursive: true });
 
   const apiDir = path.resolve(__dirname, '../public/api');
-  for (const f of ['catalog.json', 'blog.json', 'research.json', 'top21.json']) {
+  for (const f of ['catalog.json', 'blog.json', 'markets.json', 'research.json', 'top21.json']) {
     fs.copyFileSync(path.join(apiDir, f), path.join(cacheDir, f));
   }
   const env = { HOME: tmpHome, USERPROFILE: tmpHome };
 
   assert.ok(JSON.parse(runCli(['apps', 'list', '--json'], env).stdout).count >= 1);
+  const mktOverview = JSON.parse(runCli(['markets', '--json'], env).stdout);
+  assert.equal(mktOverview.totalUniverse, 82);
+  const nvdaQuote = JSON.parse(runCli(['markets', 'quote', 'NVDA', '--json'], env).stdout);
+  assert.equal(nvdaQuote.symbol, 'NVDA');
+  assert.ok(nvdaQuote.price > 0);
+  const fxConv = JSON.parse(runCli(['markets', 'fx', '100', 'USD', 'MAD', '--json'], env).stdout);
+  assert.equal(fxConv.from, 'USD');
+  assert.equal(fxConv.to, 'MAD');
+  assert.ok(fxConv.converted > 0);
+  const mktNews = JSON.parse(runCli(['markets', 'news', '--json'], env).stdout);
+  assert.ok(mktNews.count >= 1);
   const blogList = JSON.parse(runCli(['blog', 'list', '--json'], env).stdout);
   assert.ok(blogList.count >= 3);
   const blogOne = JSON.parse(runCli(['blog', 'read', '1', '--json'], env).stdout);

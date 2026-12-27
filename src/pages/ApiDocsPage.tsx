@@ -36,6 +36,9 @@ const ENDPOINT_PRESETS: EndpointPreset[] = [
   { id: 'apps', method: 'GET', path: '/v1/apps', tag: 'Catalog', summary: 'Signed cross-platform Windows & Android apps' },
   { id: 'projects', method: 'GET', path: '/v1/projects', tag: 'Catalog', summary: '11 open-source GitHub repos, AI Academy & 7 Golden Templates (.ZIP)' },
   { id: 'blog', method: 'GET', path: '/v1/blog?fields=issueNumber,slug,title,categoryLabel,publishDate', tag: 'Blog', summary: 'Daily KRONVEX Blog dispatches (AI, Languages, Science & Projects)' },
+  { id: 'markets', method: 'GET', path: '/v1/markets?group=ai&limit=10', tag: 'Markets', summary: '82 global quotes (US/EU/Asia indices, AI chips, crypto, FX) + Fear & Greed' },
+  { id: 'markets-fx', method: 'GET', path: '/v1/markets/fx?amount=100&from=USD&to=MAD', tag: 'Markets', summary: 'Live 17-currency FX rates & instant MAD/EUR/USD converter' },
+  { id: 'markets-news', method: 'GET', path: '/v1/markets/news?limit=6', tag: 'Markets', summary: 'Ad-free global financial wire (MarketWatch, BBC, CNBC, Cointelegraph)' },
   { id: 'recommend', method: 'GET', path: '/v1/models/recommend?ramGb=16', tag: 'Catalog', summary: 'Local AI model fit recommendations by RAM' },
   { id: 'skills', method: 'GET', path: '/v1/skills?fields=id,slug,name,category,downloadUrl,packageSize', tag: 'Catalog', summary: '12 official published KRONVEX SKILL.md .ZIP packages' },
   { id: 'bibtex', method: 'GET', path: '/v1/research/1/bibtex', tag: 'Intel', summary: 'Verified arXiv BibTeX citation for Paper #1' },
@@ -83,6 +86,9 @@ function buildCodeSnippet(lang: SnippetLang, preset: EndpointPreset): string {
   }
   if (preset.id === 'search') return 'kronvex search "webgpu" --limit 4 --json';
   if (preset.id === 'blog') return 'kronvex blog --json';
+  if (preset.id === 'markets') return 'kronvex markets ai --json';
+  if (preset.id === 'markets-fx') return 'kronvex markets fx 100 USD MAD --json';
+  if (preset.id === 'markets-news') return 'kronvex markets news --json';
   if (preset.id === 'projects') return 'kronvex projects --json';
   if (preset.id === 'skills') return 'kronvex skills --json';
   if (preset.id === 'recommend') return 'kronvex models recommend --json';

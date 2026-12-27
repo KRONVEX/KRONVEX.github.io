@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * KRONVEX Official CLI (kronvex / kvx) — v2.1.0
- * Flagship 35-Capability Agent-Native & Developer Terminal Suite
+ * KRONVEX Official CLI (kronvex / kvx) — v2.2.0
+ * Flagship 36-Capability Agent-Native & Developer Terminal Suite
  *
  * Zero Dependencies · Pure Node.js >= 18 · Cross-Platform (Windows / macOS / Linux)
  * - Cyber-Owl Hex-Core TrueColor Banner + 100% KRONVEX Owl Brand Palette
@@ -23,8 +23,8 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
 export const CLI_NAME = 'kronvex';
-export const CLI_VERSION = '2.1.0';
-export const CLI_CAPABILITIES = 35;
+export const CLI_VERSION = '2.2.0';
+export const CLI_CAPABILITIES = 36;
 export const SITE_ORIGIN = 'https://kronvex.org';
 export const MCP_ENDPOINT = 'https://mcp.kronvex.org/mcp';
 
@@ -306,7 +306,7 @@ export const ReplSkin = {
     const ramGb = (os.totalmem() / 1024 ** 3).toFixed(0);
     const cores = os.cpus().length;
 
-    const noticeText = `35 Capabilities · Blog · 12 Skills · 11 Projects · Live MCP · 0 Deps`;
+    const noticeText = `36 Capabilities · Markets · Blog · 12 Skills · 11 Projects · 0 Deps`;
     const padNotice = Math.max(0, w - 4 - noticeText.length);
 
     return [
@@ -991,15 +991,15 @@ function splitReplLine(line) {
 function buildAgentSkillMarkdown() {
   return `---
 name: kronvex-cli
-description: Official KRONVEX Terminal CLI v${CLI_VERSION} (35 capabilities) — KRONVEX Blog dispatches, 12 published SKILL.md packages, 11 GitHub projects & Golden Templates, live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, and terminal Arcade games.
+description: Official KRONVEX Terminal CLI v${CLI_VERSION} (36 capabilities) — KRONVEX Markets (82 global assets, FX/MAD converter & ad-free news), Blog dispatches, 12 published SKILL.md packages, 11 GitHub projects & Golden Templates, live Code-Mode MCP, local AI chat/bench, secret scanner, live SEO/Security URL auditor, SHA-256 verifier, repo topology, BibTeX papers, and terminal Arcade games.
 ---
 
 # KRONVEX Official CLI v${CLI_VERSION} (\`kronvex\` / \`kvx\`)
 
 Pass \`--json\` or \`--output-format stream-json\` on any command for deterministic AI-agent output.
 
-## Key Commands (35 Total Capabilities)
-- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`blog [list|read <slug>]\`, \`projects [list|templates|info]\`, \`apps\`, \`models [recommend]\`, \`skills [list|inspect|install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
+## Key Commands (36 Total Capabilities)
+- **Platform & MCP:** \`doctor\`, \`search "<q>"\`, \`markets [overview|quote <sym>|fx [amt] [from] [to]|news|sectors|crypto|ai]\`, \`blog [list|read <slug>]\`, \`projects [list|templates|info]\`, \`apps\`, \`models [recommend]\`, \`skills [list|inspect|install]\`, \`research [bibtex]\`, \`top21\`, \`services\`, \`work\`, \`mcp [discover|tools|call|config]\`, \`open <page>\`
 - **Local AI & Knowledge:** \`chat "<prompt>"\` (local Ollama), \`playbook [term]\`, \`bench\` (Local-AI Tier S/A/B/C)
 - **Security & Code Audits:** \`scan [dir]\` (secret leak CI gate), \`audit <url>\` (Security + SEO/GEO/AEO score), \`hash <file> --verify <hex>\`, \`tree [dir]\` (topology + LOC)
 - **Terminal Arcade:** \`chess [--move e2e4]\`, \`quiz [--lang en|fr|ar]\`, \`defender\`
@@ -1012,11 +1012,12 @@ function renderMainHelp() {
     '',
     renderKronvexHeroHeader(ACTIVE_THEME),
     '',
-    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 35-Capability Agent-Native & Developer Terminal`,
+    `  ${paint(C.bold + C.white, 'KRONVEX Official CLI')} ${paint(C.cyan, `v${CLI_VERSION}`)} — 36-Capability Agent-Native & Developer Terminal`,
     '',
     `  ${paint(C.bold + C.gold, 'PLATFORM & MCP')}`,
     `    ${paint(C.green, 'doctor')}                          Live health, latency & host hardware diagnostics`,
     `    ${paint(C.green, 'search <query>')}                  Live fuzzy search via https://mcp.kronvex.org/mcp`,
+    `    ${paint(C.green, 'markets [quote|fx|news|ai]')}      82 global quotes, 17-currency FX/MAD converter & financial wire`,
     `    ${paint(C.green, 'blog [list|read <slug|#>]')}       Read daily KRONVEX Blog dispatches (AI, Languages, Science)`,
     `    ${paint(C.green, 'projects [list|templates|info]')}  11 open-source GitHub repos, AI Academy & 7 Golden Templates`,
     `    ${paint(C.green, 'apps / models / skills')}          Browse apps, recommend local AI models & install 12 SKILL.md packs`,
@@ -1311,6 +1312,140 @@ async function cmdProjects(args, opts) {
       ),
       '',
     ].join('\n')
+  );
+  return 0;
+}
+
+async function cmdMarkets(args, opts) {
+  const data = await fetchJsonWithCache('markets', opts);
+  const assets = data.assets || [];
+  const rawSub = (args[0] || 'overview').trim();
+  const sub = rawSub.toLowerCase();
+  const groupKeys = new Set(['us', 'europe', 'asia', 'commodities', 'ai', 'stocks', 'sectors', 'crypto', 'fx']);
+
+  // `kronvex markets fx [amount] [from] [to]`
+  if (sub === 'fx' && args.length >= 2) {
+    const rates = data.fx?.rates || {};
+    const maybeAmount = Number(args[1]);
+    const hasAmount = Number.isFinite(maybeAmount);
+    const amount = hasAmount ? maybeAmount : 1;
+    const from = (hasAmount ? args[2] || 'USD' : args[1] || 'USD').toUpperCase();
+    const to = (hasAmount ? args[3] || 'MAD' : args[2] || 'MAD').toUpperCase();
+    if (!rates[from] || !rates[to]) {
+      process.stderr.write(ReplSkin.error(`Unsupported currency pair: ${from}/${to}. Supported: ${Object.keys(rates).join(', ')}\n`));
+      return 1;
+    }
+    const rate = Math.round((rates[to] / rates[from]) * 1e6) / 1e6;
+    const converted = Math.round(amount * rate * 1e4) / 1e4;
+    const out = { syncedAt: data.syncedAt, amount, from, to, rate, converted, rates };
+    outputResult(opts, out, () =>
+      [
+        '',
+        ReplSkin.toolCard('KRONVEX FX Converter', `${amount} ${from} = ${converted} ${to}`, `1 ${from} = ${rate} ${to}`),
+        '',
+        ReplSkin.kv('Updated', data.fx?.updatedAt || data.syncedAt || 'live'),
+        ReplSkin.kv('Terminal', `${SITE_ORIGIN}/markets`),
+        '',
+      ].join('\n')
+    );
+    return 0;
+  }
+
+  // `kronvex markets news [ticker]`
+  if (sub === 'news' || sub === 'wire') {
+    let news = data.news || [];
+    const filter = args.slice(1).join(' ').trim().toUpperCase();
+    if (filter) {
+      news = news.filter((n) => (n.tickers || []).includes(filter) || `${n.title} ${n.summary} ${n.source}`.toUpperCase().includes(filter));
+    }
+    const limit = Number(opts.flags.limit) || 12;
+    const sliced = news.slice(0, limit);
+    outputResult(opts, { syncedAt: data.syncedAt, count: sliced.length, news: sliced }, () =>
+      [
+        '',
+        ReplSkin.toolCard('KRONVEX Financial Wire (Ad-Free)', 'MarketWatch · BBC Business · CNBC · Cointelegraph', `${sliced.length} stories`),
+        '',
+        ReplSkin.table(
+          ['DATE', 'SOURCE', 'HEADLINE'],
+          sliced.map((n) => [String(n.publishedAt || '').slice(0, 10), n.source, n.title]),
+          54
+        ),
+        '',
+      ].join('\n')
+    );
+    return 0;
+  }
+
+  // `kronvex markets quote <symbol>` or direct symbol lookup `kronvex markets NVDA`
+  const findAsset = (needle) => {
+    const q = String(needle || '').trim().toUpperCase();
+    const compact = q.replace(/[^A-Z0-9]/g, '');
+    return assets.find(
+      (a) =>
+        a.symbol.toUpperCase() === q ||
+        a.display.toUpperCase() === q ||
+        a.display.toUpperCase().replace(/[^A-Z0-9]/g, '') === compact
+    );
+  };
+
+  if (sub === 'quote' || sub === 'info' || (sub !== 'overview' && sub !== 'list' && !groupKeys.has(sub))) {
+    const querySym = sub === 'quote' || sub === 'info' ? args.slice(1).join(' ') : args.join(' ');
+    const found = findAsset(querySym);
+    if (!found) {
+      process.stderr.write(ReplSkin.error(`Market symbol not found: ${querySym}. Try NVDA, BTC, ^GSPC, GOLD, or USD/MAD.\n`));
+      return 1;
+    }
+    const recentBars = (found.bars || []).slice(-10).reverse();
+    outputResult(opts, { ...found, bars: recentBars }, () =>
+      [
+        '',
+        ReplSkin.toolCard(
+          `${found.display} — ${found.name}`,
+          `${found.exchange} · ${found.sector} · ${found.currency}`,
+          `${found.price} (${found.changePct >= 0 ? '+' : ''}${found.changePct}%)`
+        ),
+        '',
+        ReplSkin.kv('Price', `${found.price} ${found.currency} (${found.change >= 0 ? '+' : ''}${found.change} / ${found.changePct >= 0 ? '+' : ''}${found.changePct}%)`),
+        ReplSkin.kv('Day Range', `${found.dayLow} — ${found.dayHigh}   |   52W Range: ${found.low52w} — ${found.high52w}`),
+        ReplSkin.kv('Volume', `${found.volume ?? '—'} (Avg 30D: ${found.avgVolume ?? '—'})`),
+        ReplSkin.kv('Terminal URL', `${SITE_ORIGIN}/markets?symbol=${encodeURIComponent(found.symbol)}`),
+        '',
+        ReplSkin.table(
+          ['DATE', 'OPEN', 'HIGH', 'LOW', 'CLOSE', 'VOLUME'],
+          recentBars.slice(0, 6).map(([ts, o, h, l, c, v]) => [new Date(ts * 1000).toISOString().slice(0, 10), o, h, l, c, v])
+        ),
+        '',
+      ].join('\n')
+    );
+    return 0;
+  }
+
+  // `kronvex markets [overview|us|europe|asia|ai|stocks|sectors|crypto|fx|commodities]`
+  const groupFilter = groupKeys.has(sub) ? sub : typeof opts.flags.group === 'string' ? opts.flags.group.toLowerCase() : '';
+  let list = groupFilter ? assets.filter((a) => String(a.group || '').toLowerCase() === groupFilter) : assets;
+  const limit = Number(opts.flags.limit) || (groupFilter ? 30 : 20);
+  const sliced = list.slice(0, limit).map(({ bars, spark, ...summary }) => summary);
+  outputResult(
+    opts,
+    { syncedAt: data.syncedAt, group: groupFilter || 'all', count: sliced.length, totalUniverse: assets.length, fearGreed: data.fearGreed || null, fx: data.fx || null, assets: sliced },
+    () =>
+      [
+        '',
+        ReplSkin.toolCard(
+          `KRONVEX Markets${groupFilter ? ` · ${groupFilter.toUpperCase()}` : ''}`,
+          'Zero-Tracking Global Market Intelligence Terminal',
+          `${assets.length} assets${data.fearGreed ? ` · Fear & Greed ${data.fearGreed.value} (${data.fearGreed.classification})` : ''}`
+        ),
+        '',
+        ReplSkin.table(
+          ['TICKER', 'NAME', 'CLASS', 'PRICE', 'CHG %'],
+          sliced.map((a) => [a.display, a.name, a.assetClass, `${a.price} ${a.currency}`, `${a.changePct >= 0 ? '+' : ''}${a.changePct}%`]),
+          32
+        ),
+        '',
+        ReplSkin.info(`Quote: ${paint(C.cyan, 'kronvex markets NVDA')}  ·  FX: ${paint(C.cyan, 'kronvex markets fx 100 USD MAD')}  ·  News: ${paint(C.cyan, 'kronvex markets news')}`),
+        '',
+      ].join('\n')
   );
   return 0;
 }
@@ -2389,6 +2524,8 @@ async function cmdTree(args, opts) {
 // 11. `kronvex open [page]` — Instant Platform Browser Launcher
 const OPEN_ROUTES = {
   home: `${SITE_ORIGIN}/`,
+  markets: `${SITE_ORIGIN}/markets`,
+  finance: `${SITE_ORIGIN}/markets`,
   blog: `${SITE_ORIGIN}/blog`,
   rss: `${SITE_ORIGIN}/rss.xml`,
   apps: `${SITE_ORIGIN}/apps`,
@@ -2439,7 +2576,7 @@ async function cmdOpen(args, opts) {
 
 // 12. `kronvex completion [powershell|bash|zsh]` — Native OS Tab-Completion
 const ALL_TOP_COMMANDS = [
-  'doctor', 'search', 'blog', 'projects', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
+  'doctor', 'search', 'markets', 'blog', 'projects', 'apps', 'models', 'skills', 'research', 'top21', 'mcp', 'services', 'work',
   'chat', 'playbook', 'glossary', 'bench', 'scan', 'audit', 'hash', 'tree', 'chess', 'quiz',
   'defender', 'open', 'completion', 'crest', 'theme', 'skill-md', 'cache', 'update', 'help',
 ];
@@ -2543,6 +2680,7 @@ export async function dispatch(argv) {
       case 'doctor': case 'status': return await cmdDoctor(opts);
       case 'search': return await cmdSearch(rest, opts);
       case 'apps': return await cmdApps(rest, opts);
+      case 'markets': case 'finance': case 'quote': case 'fx': return await cmdMarkets(cmd === 'fx' ? ['fx', ...rest] : cmd === 'quote' ? ['quote', ...rest] : rest, opts);
       case 'blog': case 'dispatches': return await cmdBlog(rest, opts);
       case 'projects': case 'repos': case 'templates': return await cmdProjects(cmd === 'templates' ? ['templates', ...rest] : rest, opts);
       case 'models': return await cmdModels(rest, opts);

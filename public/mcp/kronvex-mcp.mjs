@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * KRONVEX Official MCP Server (kronvex-mcp.mjs) — v2.1.0
+ * KRONVEX Official MCP Server (kronvex-mcp.mjs) — v2.2.0
  * Architecture: NexusMCP Code Mode (2-tool ~650-token surface) + Classic Mode Escape Hatch
  * Zero dependencies · Pure Node.js >= 18 · Read-Only by Default · 4-Layer Security
  *
  * Usage:
  *   node kronvex-mcp.mjs                 # Code Mode (default: kronvex_search + kronvex_execute)
- *   node kronvex-mcp.mjs --mode classic  # Classic Mode (8 individual read-only tools)
+ *   node kronvex-mcp.mjs --mode classic  # Classic Mode (9 individual read-only tools)
  *   node kronvex-mcp.mjs --help
  */
 
@@ -15,12 +15,13 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 
 const SERVER_NAME = 'kronvex-mcp';
-const SERVER_VERSION = '2.1.0';
+const SERVER_VERSION = '2.2.0';
 const PROTOCOL_VERSION = '2025-03-26';
 const ALLOWED_ORIGIN = 'https://kronvex.org';
 const API_ENDPOINTS = {
   catalog: `${ALLOWED_ORIGIN}/api/catalog.json`,
   blog: `${ALLOWED_ORIGIN}/api/blog.json`,
+  markets: `${ALLOWED_ORIGIN}/api/markets.json`,
   research: `${ALLOWED_ORIGIN}/api/research.json`,
   top21: `${ALLOWED_ORIGIN}/api/top21.json`,
 };
@@ -32,7 +33,7 @@ if (args.includes('--help') || args.includes('-h')) {
     [
       `KRONVEX Official MCP Server v${SERVER_VERSION} (NexusMCP Code Mode)`,
       'Usage: node kronvex-mcp.mjs [--mode codemode|classic]',
-      'Endpoints: https://kronvex.org/api/{catalog,blog,research,top21}.json',
+      'Endpoints: https://kronvex.org/api/{catalog,blog,markets,research,top21}.json',
       'Docs: https://kronvex.org/mcp',
     ].join('\n') + '\n'
   );
@@ -109,6 +110,7 @@ async function fetchKronvexJson(key) {
 
 // ── Fuzzy Discovery Engine (Levenshtein + Token Coverage) ───────────────────
 function clamp(n, min, max, fallback) {
+  if (n === null || n === undefined || n === '') return fallback;
   const v = Number(n);
   if (!Number.isFinite(v)) return fallback;
   return Math.max(min, Math.min(max, Math.trunc(v)));
@@ -132,10 +134,11 @@ async function runKronvexSearch(rawArgs = {}) {
   const category = String(rawArgs.category ?? 'all').toLowerCase();
   const limit = clamp(rawArgs.limit, 1, 25, 10);
 
-  const [catalog, blog, research] = await Promise.all([
+  const [catalog, blog, research, marketsData] = await Promise.all([
     fetchKronvexJson('catalog'),
     fetchKronvexJson('blog').catch(() => ({ posts: [] })),
     fetchKronvexJson('research'),
+    category === 'all' || category === 'markets' ? fetchKronvexJson('markets').catch(() => ({ assets: [] })) : Promise.resolve({ assets: [] }),
   ]);
 
   const pool = [];
@@ -223,6 +226,24 @@ async function runKronvexSearch(rawArgs = {}) {
       });
     }
   }
+  if (category === 'all' || category === 'markets') {
+    for (const a of marketsData.assets || []) {
+      pool.push({
+        type: 'market',
+        id: a.symbol,
+        display: a.display,
+        title: `${a.display} — ${a.name}`,
+        group: a.group,
+        assetClass: a.assetClass,
+        price: a.price,
+        changePct: a.changePct,
+        currency: a.currency,
+        summary: `${a.exchange} · ${a.sector} · ${a.price} ${a.currency} (${a.changePct >= 0 ? '+' : ''}${a.changePct}%)`,
+        url: `https://kronvex.org/markets?symbol=${encodeURIComponent(a.symbol)}`,
+        _text: `${a.symbol} ${a.display} ${a.name} ${a.sector} ${a.group} ${a.assetClass} ${a.exchange}`,
+      });
+    }
+  }
   if (category === 'all' || category === 'research') {
     for (const p of research.papers || []) {
       pool.push({
@@ -287,9 +308,10 @@ async function runKronvexExecute(rawArgs = {}) {
   if (code.length > 12_000) throw new Error('Code exceeds 12 KB sandbox limit');
   const timeoutMs = clamp(rawArgs.timeoutMs, 100, 10_000, 4000);
 
-  const [catalog, blog, research, top21] = await Promise.all([
+  const [catalog, blog, marketsData, research, top21] = await Promise.all([
     fetchKronvexJson('catalog'),
     fetchKronvexJson('blog').catch(() => ({ posts: [], schedule: null })),
+    fetchKronvexJson('markets').catch(() => ({ assets: [], fx: null, fearGreed: null, news: [] })),
     fetchKronvexJson('research'),
     fetchKronvexJson('top21'),
   ]);
@@ -304,6 +326,10 @@ async function runKronvexExecute(rawArgs = {}) {
     skillsBundle: Object.freeze(structuredClone(catalog.skillsBundle || null)),
     blog: Object.freeze(structuredClone(blog.posts || catalog.blog || [])),
     blogSchedule: Object.freeze(structuredClone(blog.schedule || null)),
+    markets: Object.freeze(structuredClone((marketsData.assets || []).map(({ bars, ...rest }) => rest))),
+    fx: Object.freeze(structuredClone(marketsData.fx || null)),
+    fearGreed: Object.freeze(structuredClone(marketsData.fearGreed || null)),
+    marketNews: Object.freeze(structuredClone(marketsData.news || [])),
     services: Object.freeze(structuredClone(catalog.services)),
     work: Object.freeze(structuredClone(catalog.caseStudies)),
     research: Object.freeze(structuredClone(research.papers)),
@@ -342,14 +368,14 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_search',
     description:
-      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 research papers, services, and case studies.',
+      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, 82 live Markets assets, Top 21 research papers, services, and case studies.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Search keywords (e.g. "webgpu", "python", "template", "nexus-mcp", "deepseek")' },
+        query: { type: 'string', description: 'Search keywords (e.g. "webgpu", "NVDA", "MAD", "python", "template", "nexus-mcp")' },
         category: {
           type: 'string',
-          enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'services', 'work'],
+          enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'markets', 'research', 'services', 'work'],
           description: 'Optional dataset filter (default: all)',
         },
         limit: { type: 'number', description: 'Max results 1-25 (default: 10)' },
@@ -361,13 +387,13 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_execute',
     description:
-      'Execute a read-only multi-step JS query in an isolated sandbox using preloaded `kv` bindings (kv.org, kv.apps, kv.projects, kv.models, kv.skills, kv.skillsBundle, kv.blog, kv.blogSchedule, kv.research, kv.top21, kv.services, kv.work) and return the final value in 1 round-trip.',
+      'Execute a read-only multi-step JS query in an isolated sandbox using preloaded `kv` bindings (kv.org, kv.apps, kv.projects, kv.models, kv.skills, kv.skillsBundle, kv.blog, kv.markets, kv.fx, kv.fearGreed, kv.marketNews, kv.research, kv.top21, kv.services, kv.work) and return the final value in 1 round-trip.',
     inputSchema: {
       type: 'object',
       properties: {
         code: {
           type: 'string',
-          description: 'Async JS body returning a JSON-serializable result, e.g. `return kv.models.map(m => m.name);`',
+          description: 'Async JS body returning a JSON-serializable result, e.g. `return kv.markets.filter(m => m.group === "ai");`',
         },
         timeoutMs: { type: 'number', description: 'Execution timeout 100-10000ms (default: 4000)' },
       },
@@ -409,6 +435,18 @@ const CLASSIC_TOOLS = [
     annotations: RO_ANNOTATIONS,
   },
   {
+    name: 'kronvex_get_markets',
+    description: 'Retrieve live KRONVEX Markets quotes (82 global equities, indices, sectors, crypto, FX/MAD, commodities), Fear & Greed sentiment, and financial news.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        group: { type: 'string', description: 'Optional group filter: us, europe, asia, commodities, ai, stocks, sectors, crypto, fx' },
+        symbol: { type: 'string', description: 'Optional specific ticker/symbol (e.g. NVDA, BTC, USD/MAD)' },
+      },
+    },
+    annotations: RO_ANNOTATIONS,
+  },
+  {
     name: 'kronvex_search_research',
     description: 'Search the Top 21 verified AI & computing landmark arXiv research papers.',
     inputSchema: {
@@ -436,6 +474,7 @@ const ACTIVE_TOOLS = MODE === 'classic' ? CLASSIC_TOOLS : CODE_MODE_TOOLS;
 const RESOURCES = [
   { uri: 'kronvex://catalog', name: 'KRONVEX Full Catalog', mimeType: 'application/json' },
   { uri: 'kronvex://blog', name: 'KRONVEX Blog Dispatches', mimeType: 'application/json' },
+  { uri: 'kronvex://markets', name: 'KRONVEX Global Markets, FX & Financial Wire', mimeType: 'application/json' },
   { uri: 'kronvex://research', name: 'Top 21 Research Papers', mimeType: 'application/json' },
   { uri: 'kronvex://top21', name: 'Top 21 GitHub & Hugging Face Radar', mimeType: 'application/json' },
 ];
@@ -443,8 +482,13 @@ const RESOURCES = [
 const PROMPTS = [
   {
     name: 'kronvex_architecture_brief',
-    description: 'Generate a concise technical overview of KRONVEX apps, local AI models, and services.',
-    arguments: [{ name: 'focus', description: 'Optional focus area (apps, models, skills, services)', required: false }],
+    description: 'Generate a concise technical overview of KRONVEX apps, local AI models, Markets terminal, and services.',
+    arguments: [{ name: 'focus', description: 'Optional focus area (apps, markets, models, skills, services)', required: false }],
+  },
+  {
+    name: 'market_brief',
+    description: 'Summarize live KRONVEX Markets quotes, FX/MAD rates, Fear & Greed sentiment, and financial headlines for a ticker or sector.',
+    arguments: [{ name: 'symbol', description: 'Ticker, index, crypto, or currency pair (e.g. NVDA, BTC, USD/MAD)', required: false }],
   },
 ];
 
@@ -523,6 +567,21 @@ async function handleRequest(msg) {
           else if (name === 'kronvex_list_models') out = (await fetchKronvexJson('catalog')).models;
           else if (name === 'kronvex_list_skills') out = (await fetchKronvexJson('catalog')).skills;
           else if (name === 'kronvex_list_blog') out = await fetchKronvexJson('blog');
+          else if (name === 'kronvex_get_markets') {
+            const m = await fetchKronvexJson('markets');
+            const sym = String(toolArgs.symbol || '').trim().toUpperCase();
+            const grp = String(toolArgs.group || '').trim().toLowerCase();
+            if (sym) {
+              const found = (m.assets || []).find(
+                (a) => a.symbol.toUpperCase() === sym || a.display.toUpperCase() === sym || a.display.toUpperCase().replace(/[^A-Z0-9]/g, '') === sym.replace(/[^A-Z0-9]/g, '')
+              );
+              out = found ? { ...found, bars: (found.bars || []).slice(-30) } : { error: `Symbol not found: ${sym}` };
+            } else {
+              let assets = (m.assets || []).map(({ bars, ...rest }) => rest);
+              if (grp) assets = assets.filter((a) => String(a.group || '').toLowerCase() === grp);
+              out = { syncedAt: m.syncedAt, count: assets.length, fearGreed: m.fearGreed, fx: m.fx, assets, news: (m.news || []).slice(0, 6) };
+            }
+          }
           else if (name === 'kronvex_search_research')
             out = await runKronvexSearch({ query: toolArgs.query || '', category: 'research', limit: 21 });
           else if (name === 'kronvex_get_top21') out = await fetchKronvexJson('top21');
@@ -546,11 +605,13 @@ async function handleRequest(msg) {
             ? 'catalog'
             : uri === 'kronvex://blog'
               ? 'blog'
-              : uri === 'kronvex://research'
-                ? 'research'
-                : uri === 'kronvex://top21'
-                  ? 'top21'
-                  : null;
+              : uri === 'kronvex://markets'
+                ? 'markets'
+                : uri === 'kronvex://research'
+                  ? 'research'
+                  : uri === 'kronvex://top21'
+                    ? 'top21'
+                    : null;
         if (!key) return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown resource URI: ${uri}` } };
         const data = await fetchKronvexJson(key);
         return {

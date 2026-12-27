@@ -62,14 +62,14 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   ◈ KRONVEX · Cross-Platform Apps · Market Intelligence · Mission-Critical AI
 
   Tips for getting started:
-  1. Run blog, projects, skills, doctor, or search "webgpu" to inspect KRONVEX live.
+  1. Run markets, blog, projects, skills, doctor, or search "webgpu" to inspect KRONVEX live.
   2. Pass --json or toggle /json for deterministic AI-agent output.
-  3. Type /help for all 35 tools · /crest for Cyber-Owl Hex emblem · /theme for palettes.
+  3. Type /help for all 36 tools · /crest for Cyber-Owl Hex emblem · /theme for palettes.
 
   ╭──────────────────────────────────────────────────────────────────────────╮
-  │ ● 35 Capabilities · Blog · 12 Skills · 11 Projects · Live MCP · 0 Deps   │
+  │ ● 36 Capabilities · Markets · Blog · 12 Skills · 11 Projects · 0 Deps    │
   ╰──────────────────────────────────────────────────────────────────────────╯
-  ~/projects (kronvex v2.1.0)  ·  mcp.kronvex.org/mcp (read-only)  ·  theme:kronvex
+  ~/projects (kronvex v2.2.0)  ·  mcp.kronvex.org/mcp (read-only)  ·  theme:kronvex
   ❯ `,
   },
   blog: {

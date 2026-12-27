@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-27T22:23:53.427Z",
+  "generatedAt": "2026-12-27T23:12:53.773Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -1368,11 +1368,24 @@
       "url": "https://kronvex.org/mcp"
     },
     {
+      "id": "kronvex-markets-terminal",
+      "title": "KRONVEX Markets — Zero-Tracking Global Financial Terminal (kronvex.org/markets)",
+      "category": "Market Intel",
+      "metrics": {
+        "assets": 82,
+        "charts": "Pure-SVG 60fps + RSI/MACD/BB",
+        "cryptoStream": "Live Binance WS",
+        "fxCurrencies": 17,
+        "serverCost": "$0/mo"
+      },
+      "url": "https://kronvex.org/markets"
+    },
+    {
       "id": "kronvex-official-cli",
-      "title": "KRONVEX Official Terminal CLI (kronvex / kvx v2.1.0)",
+      "title": "KRONVEX Official Terminal CLI (kronvex / kvx v2.2.0)",
       "category": "Systems",
       "metrics": {
-        "capabilities": 35,
+        "capabilities": 36,
         "dependencies": "0 Deps (Node >=18)",
         "protocols": "REPL + --json + stream-json",
         "mcpClient": "Live mcp.kronvex.org/mcp"

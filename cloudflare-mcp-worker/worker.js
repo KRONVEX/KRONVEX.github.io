@@ -8,7 +8,7 @@
 
 const SERVER_NAME = 'kronvex-edge-gateway';
 const MCP_SERVER_NAME = 'kronvex-mcp-remote';
-const API_VERSION = '2.1.0';
+const API_VERSION = '2.2.0';
 const PROTOCOL_VERSION = '2025-03-26';
 const MAX_MCP_BODY_BYTES = 4 * 1024 * 1024;
 const MAX_BATCH_BODY_BYTES = 1 * 1024 * 1024;
@@ -25,12 +25,12 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_search',
     description:
-      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 research papers, services, and case studies.',
+      'Fuzzy search across KRONVEX apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, 82 live Markets assets (stocks, indices, crypto, FX, commodities), Top 21 research papers, services, and case studies.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Search keywords' },
-        category: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'services', 'work'] },
+        category: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'markets', 'research', 'services', 'work'] },
         limit: { type: 'number', description: 'Max results 1-25 (default 10)' },
       },
       required: ['query'],
@@ -40,11 +40,11 @@ const CODE_MODE_TOOLS = [
   {
     name: 'kronvex_query',
     description:
-      'Structured single-round-trip dataset query across KRONVEX datasets (org, pillars, apps, projects, models, skills, blog, research, top21, services, work) with optional field projection and filtering.',
+      'Structured single-round-trip dataset query across KRONVEX datasets (org, pillars, apps, projects, models, skills, blog, markets, fx, market_news, research, top21, services, work) with optional field projection and filtering.',
     inputSchema: {
       type: 'object',
       properties: {
-        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'top21', 'services', 'work'] },
+        dataset: { type: 'string', enum: ['org', 'pillars', 'apps', 'projects', 'models', 'skills', 'blog', 'markets', 'fx', 'market_news', 'research', 'top21', 'services', 'work'] },
         filter: { type: 'string', description: 'Optional case-insensitive substring filter' },
         fields: { type: 'array', items: { type: 'string' }, description: 'Optional list of fields to project' },
         limit: { type: 'number', description: 'Max rows 1-25 (default 10)' },
@@ -58,6 +58,7 @@ const CODE_MODE_TOOLS = [
 const RESOURCES = [
   { uri: 'kronvex://catalog', name: 'KRONVEX Full Catalog', mimeType: 'application/json' },
   { uri: 'kronvex://blog', name: 'KRONVEX Blog Dispatches', mimeType: 'application/json' },
+  { uri: 'kronvex://markets', name: 'KRONVEX Global Markets, FX & Financial Wire', mimeType: 'application/json' },
   { uri: 'kronvex://research', name: 'Top 21 Research Papers', mimeType: 'application/json' },
   { uri: 'kronvex://top21', name: 'Top 21 GitHub & Hugging Face Radar', mimeType: 'application/json' },
 ];
@@ -65,8 +66,8 @@ const RESOURCES = [
 const PROMPTS = [
   {
     name: 'kronvex_architecture_brief',
-    description: 'Generate a concise technical overview of KRONVEX apps, open-source projects, local AI models, Blog dispatches, and services.',
-    arguments: [{ name: 'focus', description: 'Optional focus area (apps, projects, blog, models, skills, services)', required: false }],
+    description: 'Generate a concise technical overview of KRONVEX apps, open-source projects, local AI models, Blog dispatches, Markets terminal, and services.',
+    arguments: [{ name: 'focus', description: 'Optional focus area (apps, projects, blog, markets, models, skills, services)', required: false }],
   },
   {
     name: 'recommend_local_ai',
@@ -77,6 +78,11 @@ const PROMPTS = [
     name: 'cite_research_paper',
     description: 'Retrieve verified BibTeX and concise engineering takeaways for any KRONVEX Top 21 frontier AI paper.',
     arguments: [{ name: 'topic', description: 'Paper rank (1-21), arXiv ID, or topic keyword', required: false }],
+  },
+  {
+    name: 'market_brief',
+    description: 'Summarize live KRONVEX Markets quotes, FX/MAD rates, Fear & Greed sentiment, and financial headlines for a ticker or sector.',
+    arguments: [{ name: 'symbol', description: 'Ticker, index, crypto, or sector (e.g. NVDA, BTC, CAC 40, USD/MAD)', required: false }],
   },
 ];
 
@@ -138,6 +144,7 @@ function wrapUntrusted(data) {
 }
 
 function clamp(n, min, max, fallback) {
+  if (n === null || n === undefined || n === '') return fallback;
   const v = Number(n);
   return Number.isFinite(v) ? Math.max(min, Math.min(max, Math.trunc(v))) : fallback;
 }
@@ -195,7 +202,11 @@ async function runSearch(args = {}, fetchJson = defaultFetchJson) {
   const query = String(args.query ?? args.q ?? '').trim();
   const category = String(args.category ?? 'all').toLowerCase();
   const limit = clamp(args.limit, 1, 25, 10);
-  const [catalog, research] = await Promise.all([fetchJson('/api/catalog.json'), fetchJson('/api/research.json')]);
+  const [catalog, research, marketsData] = await Promise.all([
+    fetchJson('/api/catalog.json'),
+    fetchJson('/api/research.json'),
+    category === 'all' || category === 'markets' ? fetchJson('/api/markets.json').catch(() => ({ assets: [] })) : Promise.resolve({ assets: [] }),
+  ]);
 
   const pool = [];
   if (category === 'all' || category === 'apps') {
@@ -255,6 +266,24 @@ async function runSearch(args = {}, fetchJson = defaultFetchJson) {
       });
     }
   }
+  if (category === 'all' || category === 'markets') {
+    for (const a of marketsData.assets || []) {
+      pool.push({
+        type: 'market',
+        id: a.symbol,
+        display: a.display,
+        title: `${a.display} — ${a.name}`,
+        group: a.group,
+        assetClass: a.assetClass,
+        price: a.price,
+        changePct: a.changePct,
+        currency: a.currency,
+        summary: `${a.exchange} · ${a.sector} · ${a.price} ${a.currency} (${a.changePct >= 0 ? '+' : ''}${a.changePct}%)`,
+        url: `https://kronvex.org/markets?symbol=${encodeURIComponent(a.symbol)}`,
+        _t: `${a.symbol} ${a.display} ${a.name} ${a.sector} ${a.group} ${a.assetClass} ${a.exchange}`,
+      });
+    }
+  }
   if (category === 'all' || category === 'research') {
     for (const p of research.papers || []) {
       pool.push({ type: 'paper', id: p.arxivId || String(p.rank), title: p.title, summary: `${p.lab} (${p.year})`, arxivUrl: p.arxivUrl, url: 'https://kronvex.org/research', _t: `${p.title} ${p.lab} ${p.category}` });
@@ -294,7 +323,16 @@ async function runMcpQuery(args = {}, fetchJson = defaultFetchJson) {
   let raw;
   if (dataset === 'research') raw = (await fetchJson('/api/research.json')).papers;
   else if (dataset === 'top21') raw = await fetchJson('/api/top21.json');
-  else {
+  else if (dataset === 'markets') {
+    const m = await fetchJson('/api/markets.json');
+    raw = (m.assets || []).map(({ bars, spark, ...summary }) => summary);
+  } else if (dataset === 'fx') {
+    const m = await fetchJson('/api/markets.json');
+    raw = { syncedAt: m.syncedAt, fx: m.fx, fearGreed: m.fearGreed };
+  } else if (dataset === 'market_news') {
+    const m = await fetchJson('/api/markets.json');
+    raw = m.news || [];
+  } else {
     const cat = await fetchJson('/api/catalog.json');
     if (dataset === 'org') raw = cat.organization;
     else if (dataset === 'work') raw = cat.caseStudies;
@@ -347,6 +385,7 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
             'GET /v1/health', 'GET /v1/search?q=', 'GET /v1/apps', 'GET /v1/apps/:id',
             'GET /v1/projects', 'GET /v1/projects/:id',
             'GET /v1/blog', 'GET /v1/blog/:slug',
+            'GET /v1/markets', 'GET /v1/markets/:symbol', 'GET /v1/markets/fx', 'GET /v1/markets/news',
             'GET /v1/models', 'GET /v1/models/recommend?ramGb=', 'GET /v1/models/:id',
             'GET /v1/skills', 'GET /v1/skills/:id', 'GET /v1/research',
             'GET /v1/research/:id', 'GET /v1/research/:id/bibtex', 'GET /v1/top21',
@@ -415,6 +454,78 @@ async function routeRestGet(url, fetchJson = defaultFetchJson) {
     const found = (blogData.posts || []).find((p) => String(p.slug || '').toLowerCase() === slug);
     if (!found) return { status: 404, body: errEnvelope('not_found', `Blog post not found: ${slug}`, 'Call GET /v1/blog to list published dispatches') };
     return { status: 200, body: okEnvelope(found, t0) };
+  }
+
+  if (pathname === '/v1/markets/fx') {
+    const m = await fetchJson('/api/markets.json');
+    const rates = m.fx?.rates || {};
+    const from = (sp.get('from') || 'USD').toUpperCase();
+    const to = (sp.get('to') || 'MAD').toUpperCase();
+    const amount = Number(sp.get('amount') || 1);
+    let conversion = null;
+    if (Number.isFinite(amount) && rates[from] && rates[to]) {
+      const rate = rates[to] / rates[from];
+      conversion = {
+        amount,
+        from,
+        to,
+        rate: Math.round(rate * 1e6) / 1e6,
+        converted: Math.round(amount * rate * 1e4) / 1e4,
+      };
+    }
+    return {
+      status: 200,
+      body: okEnvelope({ syncedAt: m.syncedAt, base: m.fx?.base || 'USD', updatedAt: m.fx?.updatedAt, rates, conversion }, t0),
+    };
+  }
+  if (pathname === '/v1/markets/news') {
+    const m = await fetchJson('/api/markets.json');
+    let news = m.news || [];
+    const ticker = (sp.get('ticker') || '').trim().toUpperCase();
+    const q = (sp.get('q') || '').trim().toLowerCase();
+    if (ticker) news = news.filter((n) => (n.tickers || []).includes(ticker) || `${n.title} ${n.summary}`.toUpperCase().includes(ticker));
+    if (q) news = news.filter((n) => `${n.title} ${n.summary} ${n.source}`.toLowerCase().includes(q));
+    const limit = clamp(sp.get('limit'), 1, 20, 20);
+    news = projectRows(news.slice(0, limit), fields);
+    return { status: 200, body: okEnvelope({ syncedAt: m.syncedAt, count: news.length, news }, t0) };
+  }
+  if (pathname === '/v1/markets') {
+    const m = await fetchJson('/api/markets.json');
+    let assets = m.assets || [];
+    const group = (sp.get('group') || '').trim().toLowerCase();
+    const assetClass = (sp.get('class') || '').trim().toLowerCase();
+    const q = (sp.get('q') || '').trim().toLowerCase();
+    const includeBars = sp.get('includeBars') === '1';
+    if (group) assets = assets.filter((a) => String(a.group || '').toLowerCase() === group);
+    if (assetClass) assets = assets.filter((a) => String(a.assetClass || '').toLowerCase() === assetClass);
+    if (q) assets = assets.filter((a) => `${a.symbol} ${a.display} ${a.name} ${a.sector}`.toLowerCase().includes(q));
+    const limit = clamp(sp.get('limit'), 1, 100, 82);
+    let rows = assets.slice(0, limit).map((a) => (includeBars ? a : (({ bars, ...rest }) => rest)(a)));
+    rows = projectRows(rows, fields);
+    return {
+      status: 200,
+      body: okEnvelope(
+        { syncedAt: m.syncedAt, count: rows.length, totalUniverse: (m.assets || []).length, fearGreed: m.fearGreed || null, assets: rows },
+        t0,
+        { method: 'GET', path: '/v1/markets/NVDA' }
+      ),
+    };
+  }
+  if (pathname.startsWith('/v1/markets/')) {
+    const rawSym = decodeURIComponent(pathname.slice('/v1/markets/'.length)).trim().toUpperCase();
+    const m = await fetchJson('/api/markets.json');
+    const found = (m.assets || []).find(
+      (a) =>
+        a.symbol.toUpperCase() === rawSym ||
+        a.display.toUpperCase() === rawSym ||
+        a.display.toUpperCase().replace(/[^A-Z0-9]/g, '') === rawSym.replace(/[^A-Z0-9]/g, '')
+    );
+    if (!found) {
+      return { status: 404, body: errEnvelope('not_found', `Market symbol not found: ${rawSym}`, 'Call GET /v1/markets to list all 82 tracked symbols') };
+    }
+    const barLimit = clamp(sp.get('bars'), 5, 365, 60);
+    const trimmed = { ...found, bars: (found.bars || []).slice(-barLimit), totalBars: (found.bars || []).length };
+    return { status: 200, body: okEnvelope(trimmed, t0, { method: 'GET', path: `/v1/markets/news?ticker=${encodeURIComponent(found.display)}` }) };
   }
 
   if (pathname === '/v1/models') {
@@ -568,11 +679,13 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
           ? '/api/catalog.json'
           : uri === 'kronvex://blog'
             ? '/api/blog.json'
-            : uri === 'kronvex://research'
-              ? '/api/research.json'
-              : uri === 'kronvex://top21'
-                ? '/api/top21.json'
-                : null;
+            : uri === 'kronvex://markets'
+              ? '/api/markets.json'
+              : uri === 'kronvex://research'
+                ? '/api/research.json'
+                : uri === 'kronvex://top21'
+                  ? '/api/top21.json'
+                  : null;
       if (!key) return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown resource URI: ${uri}` } };
       const data = await fetchJson(key);
       return { jsonrpc: '2.0', id, result: { contents: [{ uri, mimeType: 'application/json', text: wrapUntrusted(data) }] } };
@@ -614,6 +727,25 @@ async function dispatchRpc(msg, fetchJson = defaultFetchJson) {
                 content: {
                   type: 'text',
                   text: `Use kronvex_search(query="${topic}", category="research") to locate the matching KRONVEX Top 21 frontier paper and summarize its breakthrough with verified links.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+      if (name === 'market_brief') {
+        const sym = String(args.symbol || 'NVDA');
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            description: 'Live KRONVEX Markets quote, sentiment, FX & news briefing',
+            messages: [
+              {
+                role: 'user',
+                content: {
+                  type: 'text',
+                  text: `Use kronvex_query(dataset="markets", filter="${sym}") and kronvex_query(dataset="fx") and kronvex_query(dataset="market_news") to produce a concise quantitative briefing for ${sym} with informational disclaimer.`,
                 },
               },
             ],

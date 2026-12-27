@@ -208,8 +208,45 @@ test('GET /v1/blog, /v1/blog/:slug, RSS 2.0 & daily scheduler publish only curre
     body: { jsonrpc: '2.0', id: 5, method: 'prompts/list', params: {} },
   });
   assert.equal(promptsList.status, 200);
-  assert.equal(promptsList.json.result.prompts.length, 3);
+  assert.equal(promptsList.json.result.prompts.length, 4);
 
   const del = await callApi('/mcp', { method: 'DELETE' });
   assert.equal(del.status, 204);
+});
+
+test('GET /v1/markets, /v1/markets/:symbol, /v1/markets/fx, /v1/markets/news & MCP Markets support', async () => {
+  const mkts = await callApi('/v1/markets?group=ai');
+  assert.equal(mkts.status, 200);
+  assert.equal(mkts.json.ok, true);
+  assert.equal(mkts.json.data.totalUniverse, 82);
+  assert.ok(mkts.json.data.count >= 5);
+
+  const nvda = await callApi('/v1/markets/NVDA?bars=15');
+  assert.equal(nvda.status, 200);
+  assert.equal(nvda.json.data.symbol, 'NVDA');
+  assert.ok(nvda.json.data.bars.length <= 15);
+
+  const fx = await callApi('/v1/markets/fx?amount=100&from=USD&to=MAD');
+  assert.equal(fx.status, 200);
+  assert.equal(fx.json.data.conversion.from, 'USD');
+  assert.equal(fx.json.data.conversion.to, 'MAD');
+  assert.ok(fx.json.data.conversion.converted > 0);
+
+  const mNews = await callApi('/v1/markets/news?limit=5');
+  assert.equal(mNews.status, 200);
+  assert.ok(mNews.json.data.count >= 1);
+
+  const mcpMktSearch = await callApi('/mcp', {
+    method: 'POST',
+    body: { jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'kronvex_search', arguments: { query: 'NVDA', category: 'markets', limit: 3 } } },
+  });
+  assert.equal(mcpMktSearch.status, 200);
+  assert.ok(mcpMktSearch.json.result.structuredContent.totalMatches >= 1);
+
+  const mcpMktRes = await callApi('/mcp', {
+    method: 'POST',
+    body: { jsonrpc: '2.0', id: 13, method: 'resources/read', params: { uri: 'kronvex://markets' } },
+  });
+  assert.equal(mcpMktRes.status, 200);
+  assert.equal(mcpMktRes.json.result.contents[0].uri, 'kronvex://markets');
 });

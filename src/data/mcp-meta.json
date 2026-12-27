@@ -1,21 +1,22 @@
 {
-  "version": "2.1.0",
-  "cliVersion": "2.1.0",
-  "cliCapabilities": 35,
-  "generatedAt": "2026-12-27T15:42:11.250Z",
-  "stdioSha256": "7890eb3a797f35c81c521fba8d12c4d54beec558070101977d7cb42b3b4e356d",
-  "stdioBytes": 22734,
-  "cliSha256": "a4f5f022728298f969459dd9445e96f70eb71de54c59ee3d8331b1dc518c4b75",
-  "cliBytes": 122027,
-  "apiEndpointsCount": 21,
+  "version": "2.2.0",
+  "cliVersion": "2.2.0",
+  "cliCapabilities": 36,
+  "generatedAt": "2026-12-27T23:12:53.773Z",
+  "stdioSha256": "b34f689d364c05c9ca52bfc5de43d422ab935d0a6810aa731d68541df7517c17",
+  "stdioBytes": 26371,
+  "cliSha256": "f976d061924c8cd102017125d6d939087d05c2e5a9eff40b587caaffb3163930",
+  "cliBytes": 128639,
+  "apiEndpointsCount": 25,
   "counts": {
     "apps": 3,
     "projects": 11,
     "models": 7,
     "skills": 12,
     "blog": 8,
+    "markets": 82,
     "papers": 21,
     "services": 9,
-    "caseStudies": 7
+    "caseStudies": 8
   }
 }

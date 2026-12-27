@@ -138,6 +138,106 @@
       }
     },
     {
+      "name": "GET Global Markets Snapshot (82 Assets)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Envelope ok=true & tier=1\", () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.tier).to.eql(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/markets?group=ai"
+      }
+    },
+    {
+      "name": "GET Market Quote (NVDA)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Envelope ok=true & tier=1\", () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.tier).to.eql(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/markets/NVDA?bars=30"
+      }
+    },
+    {
+      "name": "GET FX Converter (100 USD -> MAD)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Envelope ok=true & tier=1\", () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.tier).to.eql(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/markets/fx?amount=100&from=USD&to=MAD"
+      }
+    },
+    {
+      "name": "GET Ad-Free Financial News Wire",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Envelope ok=true & tier=1\", () => { const j = pm.response.json(); pm.expect(j.ok).to.eql(true); pm.expect(j.tier).to.eql(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/markets/news?limit=5"
+      }
+    },
+    {
       "name": "GET Local AI Models",
       "event": [
         {

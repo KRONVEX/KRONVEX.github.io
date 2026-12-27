@@ -109,6 +109,60 @@
       "minTier": 1
     },
     {
+      "name": "getMarkets",
+      "description": "Fetch 82 global market assets (equities, indices, sectors, crypto, FX, commodities) + Fear & Greed sentiment.",
+      "request": {
+        "method": "GET",
+        "url": "https://api.kronvex.org/v1/markets?group={group}&limit={limit}"
+      },
+      "params": [
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "example": "ai"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "example": 10
+        }
+      ],
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
+      "name": "convertFx",
+      "description": "Convert between 17 live global currencies including USD, EUR, MAD, GBP, JPY, AED, and SAR.",
+      "request": {
+        "method": "GET",
+        "url": "https://api.kronvex.org/v1/markets/fx?amount={amount}&from={from}&to={to}"
+      },
+      "params": [
+        {
+          "name": "amount",
+          "type": "number",
+          "required": false,
+          "example": 100
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "example": "USD"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "example": "MAD"
+        }
+      ],
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
       "name": "getTop21",
       "description": "Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.",
       "request": {

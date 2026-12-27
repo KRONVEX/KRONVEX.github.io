@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "KRONVEX Official Public REST API",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "summary": "Zero-auth, Tier-1 read-only REST API, OpenAPI 3.1 contract & Streamable HTTP MCP gateway for kronvex.org.",
     "description": "Unified edge API inspired by api-anything and NexusMCP. Serves deterministic JSON envelopes ({ ok, class, tier: 1, version, ms, data }) with field projection, batch execution, local AI hardware-fit recommendations, and BibTeX exports at $0 recurring server cost.",
     "contact": {
@@ -33,6 +33,10 @@
     {
       "name": "Catalog",
       "description": "Apps, local AI models, SKILL.md library, services & verified work"
+    },
+    {
+      "name": "Markets",
+      "description": "Global equities, indices, 11 sectors, crypto, FX/MAD converter & ad-free financial wire"
     },
     {
       "name": "Intelligence",
@@ -94,6 +98,7 @@
                 "models",
                 "skills",
                 "blog",
+                "markets",
                 "research",
                 "services",
                 "work"
@@ -252,6 +257,231 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets": {
+      "get": {
+        "tags": [
+          "Markets"
+        ],
+        "operationId": "listMarkets",
+        "summary": "List 82 global market assets (US/EU/Asia indices, AI & mega-cap equities, 11 sectors, crypto, FX, commodities) + Fear & Greed",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "us",
+                "europe",
+                "asia",
+                "commodities",
+                "ai",
+                "stocks",
+                "sectors",
+                "crypto",
+                "fx"
+              ]
+            }
+          },
+          {
+            "name": "class",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "index",
+                "stock",
+                "etf",
+                "crypto",
+                "fx",
+                "commodity"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 82
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Global market assets snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/{symbol}": {
+      "get": {
+        "tags": [
+          "Markets"
+        ],
+        "operationId": "getMarketAsset",
+        "summary": "Get real quote & daily OHLCV history for any symbol or ticker (e.g. NVDA, BTC, ^GSPC, USD/MAD)",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bars",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 365,
+              "default": 60
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Market asset quote & OHLCV bars",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Symbol not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/fx": {
+      "get": {
+        "tags": [
+          "Markets"
+        ],
+        "operationId": "convertFx",
+        "summary": "Live 17-currency FX rates (incl. MAD, EUR, USD, GBP, JPY, AED, SAR) with instant currency conversion",
+        "parameters": [
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "USD"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "MAD"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "FX rates & conversion result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/news": {
+      "get": {
+        "tags": [
+          "Markets"
+        ],
+        "operationId": "listMarketNews",
+        "summary": "Ad-free financial news wire (MarketWatch, BBC Business, CNBC, Cointelegraph) with verified photos & ticker tags",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Financial wire stories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
                 }
               }
             }

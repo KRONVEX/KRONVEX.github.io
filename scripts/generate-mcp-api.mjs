@@ -163,10 +163,17 @@ const catalogPayload = {
       url: 'https://kronvex.org/mcp',
     },
     {
+      id: 'kronvex-markets-terminal',
+      title: 'KRONVEX Markets — Zero-Tracking Global Financial Terminal (kronvex.org/markets)',
+      category: 'Market Intel',
+      metrics: { assets: 82, charts: 'Pure-SVG 60fps + RSI/MACD/BB', cryptoStream: 'Live Binance WS', fxCurrencies: 17, serverCost: '$0/mo' },
+      url: 'https://kronvex.org/markets',
+    },
+    {
       id: 'kronvex-official-cli',
-      title: 'KRONVEX Official Terminal CLI (kronvex / kvx v2.1.0)',
+      title: 'KRONVEX Official Terminal CLI (kronvex / kvx v2.2.0)',
       category: 'Systems',
-      metrics: { capabilities: 35, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
+      metrics: { capabilities: 36, dependencies: '0 Deps (Node >=18)', protocols: 'REPL + --json + stream-json', mcpClient: 'Live mcp.kronvex.org/mcp' },
       url: 'https://kronvex.org/cli',
     },
     {
@@ -365,10 +372,10 @@ const mcpManifest = {
   schemaVersion: '2026-07-28',
   name: 'kronvex-mcp',
   displayName: 'KRONVEX Official MCP Server',
-  version: '2.1.0',
+  version: '2.2.0',
   architecture: 'NexusMCP Code Mode (2-tool ~650-token surface + Classic escape hatch)',
   description:
-    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
+    'Official read-only Model Context Protocol server for KRONVEX (kronvex.org) — query cross-platform apps, 11 open-source GitHub projects & Golden Templates, local WebGPU AI models, 12 published SKILL.md .zip packages, KRONVEX Blog dispatches, 82 live Markets assets (equities, indices, crypto, FX/MAD, commodities & financial wire), Top 21 GitHub/Hugging Face/arXiv research radar, engineering services, and case studies.',
   provider: {
     organization: 'KRONVEX',
     url: 'https://kronvex.org',
@@ -401,6 +408,7 @@ const mcpManifest = {
       'kronvex_list_models',
       'kronvex_list_skills',
       'kronvex_list_blog',
+      'kronvex_get_markets',
       'kronvex_search_research',
       'kronvex_get_top21',
       'kronvex_get_services',
@@ -409,6 +417,7 @@ const mcpManifest = {
   resources: [
     'kronvex://catalog',
     'kronvex://blog',
+    'kronvex://markets',
     'kronvex://research',
     'kronvex://top21',
   ],
@@ -416,6 +425,7 @@ const mcpManifest = {
     'kronvex_architecture_brief',
     'recommend_local_ai',
     'cite_research_paper',
+    'market_brief',
   ],
   security: {
     readOnlyByDefault: true,
@@ -427,6 +437,7 @@ const mcpManifest = {
   staticEndpoints: {
     catalog: 'https://kronvex.org/api/catalog.json',
     blog: 'https://kronvex.org/api/blog.json',
+    markets: 'https://kronvex.org/api/markets.json',
     rss: 'https://kronvex.org/rss.xml',
     research: 'https://kronvex.org/api/research.json',
     top21: 'https://kronvex.org/api/top21.json',
@@ -444,7 +455,7 @@ const openapiSpec = {
   openapi: '3.1.0',
   info: {
     title: 'KRONVEX Official Public REST API',
-    version: '2.1.0',
+    version: '2.2.0',
     summary: 'Zero-auth, Tier-1 read-only REST API, OpenAPI 3.1 contract & Streamable HTTP MCP gateway for kronvex.org.',
     description:
       'Unified edge API inspired by api-anything and NexusMCP. Serves deterministic JSON envelopes ({ ok, class, tier: 1, version, ms, data }) with field projection, batch execution, local AI hardware-fit recommendations, and BibTeX exports at $0 recurring server cost.',
@@ -458,6 +469,7 @@ const openapiSpec = {
   tags: [
     { name: 'System', description: 'Health, discovery & batch operations' },
     { name: 'Catalog', description: 'Apps, local AI models, SKILL.md library, services & verified work' },
+    { name: 'Markets', description: 'Global equities, indices, 11 sectors, crypto, FX/MAD converter & ad-free financial wire' },
     { name: 'Intelligence', description: 'Top 21 frontier research papers, BibTeX & GitHub/HF radar' },
     { name: 'Knowledge', description: 'Engineering playbook laws & AI/SEO technical glossary' },
   ],
@@ -477,7 +489,7 @@ const openapiSpec = {
         summary: 'Unified fuzzy search across KRONVEX datasets with optional field projection',
         parameters: [
           { name: 'q', in: 'query', required: true, schema: { type: 'string' }, description: 'Search query (e.g. webgpu, deepmind, mcp, template)' },
-          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'research', 'services', 'work'], default: 'all' } },
+          { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'apps', 'projects', 'models', 'skills', 'blog', 'markets', 'research', 'services', 'work'], default: 'all' } },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 25, default: 10 } },
           { name: 'fields', in: 'query', schema: { type: 'string' }, description: 'Comma-separated field projection list (e.g. id,title,url)' },
         ],
@@ -518,6 +530,62 @@ const openapiSpec = {
           200: { description: 'Blog post detail', content: { 'application/json': { schema: envelopeRef } } },
           404: { description: 'Post not found', content: { 'application/json': { schema: errRef } } },
         },
+      },
+    },
+    '/v1/markets': {
+      get: {
+        tags: ['Markets'],
+        operationId: 'listMarkets',
+        summary: 'List 82 global market assets (US/EU/Asia indices, AI & mega-cap equities, 11 sectors, crypto, FX, commodities) + Fear & Greed',
+        parameters: [
+          { name: 'group', in: 'query', schema: { type: 'string', enum: ['us', 'europe', 'asia', 'commodities', 'ai', 'stocks', 'sectors', 'crypto', 'fx'] } },
+          { name: 'class', in: 'query', schema: { type: 'string', enum: ['index', 'stock', 'etf', 'crypto', 'fx', 'commodity'] } },
+          { name: 'q', in: 'query', schema: { type: 'string' } },
+          { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 82 } },
+          { name: 'fields', in: 'query', schema: { type: 'string' } },
+        ],
+        responses: { 200: { description: 'Global market assets snapshot', content: { 'application/json': { schema: envelopeRef } } } },
+      },
+    },
+    '/v1/markets/{symbol}': {
+      get: {
+        tags: ['Markets'],
+        operationId: 'getMarketAsset',
+        summary: 'Get real quote & daily OHLCV history for any symbol or ticker (e.g. NVDA, BTC, ^GSPC, USD/MAD)',
+        parameters: [
+          { name: 'symbol', in: 'path', required: true, schema: { type: 'string' } },
+          { name: 'bars', in: 'query', schema: { type: 'integer', minimum: 5, maximum: 365, default: 60 } },
+        ],
+        responses: {
+          200: { description: 'Market asset quote & OHLCV bars', content: { 'application/json': { schema: envelopeRef } } },
+          404: { description: 'Symbol not found', content: { 'application/json': { schema: errRef } } },
+        },
+      },
+    },
+    '/v1/markets/fx': {
+      get: {
+        tags: ['Markets'],
+        operationId: 'convertFx',
+        summary: 'Live 17-currency FX rates (incl. MAD, EUR, USD, GBP, JPY, AED, SAR) with instant currency conversion',
+        parameters: [
+          { name: 'amount', in: 'query', schema: { type: 'number', default: 1 } },
+          { name: 'from', in: 'query', schema: { type: 'string', default: 'USD' } },
+          { name: 'to', in: 'query', schema: { type: 'string', default: 'MAD' } },
+        ],
+        responses: { 200: { description: 'FX rates & conversion result', content: { 'application/json': { schema: envelopeRef } } } },
+      },
+    },
+    '/v1/markets/news': {
+      get: {
+        tags: ['Markets'],
+        operationId: 'listMarketNews',
+        summary: 'Ad-free financial news wire (MarketWatch, BBC Business, CNBC, Cointelegraph) with verified photos & ticker tags',
+        parameters: [
+          { name: 'ticker', in: 'query', schema: { type: 'string' } },
+          { name: 'q', in: 'query', schema: { type: 'string' } },
+          { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 20, default: 20 } },
+        ],
+        responses: { 200: { description: 'Financial wire stories', content: { 'application/json': { schema: envelopeRef } } } },
       },
     },
     '/v1/apps/{id}': {
@@ -792,6 +860,10 @@ const postmanCollection = {
     mkPostmanReq('GET Apps Catalog', 'GET', '/v1/apps'),
     mkPostmanReq('GET Open-Source GitHub Projects (11)', 'GET', '/v1/projects'),
     mkPostmanReq('GET Published KRONVEX Blog Dispatches', 'GET', '/v1/blog'),
+    mkPostmanReq('GET Global Markets Snapshot (82 Assets)', 'GET', '/v1/markets?group=ai'),
+    mkPostmanReq('GET Market Quote (NVDA)', 'GET', '/v1/markets/NVDA?bars=30'),
+    mkPostmanReq('GET FX Converter (100 USD -> MAD)', 'GET', '/v1/markets/fx?amount=100&from=USD&to=MAD'),
+    mkPostmanReq('GET Ad-Free Financial News Wire', 'GET', '/v1/markets/news?limit=5'),
     mkPostmanReq('GET Local AI Models', 'GET', '/v1/models'),
     mkPostmanReq('GET Model Hardware Fit (16GB RAM)', 'GET', '/v1/models/recommend?ramGb=16'),
     mkPostmanReq('GET Official AI Agent Skills (12)', 'GET', '/v1/skills'),
@@ -865,6 +937,29 @@ const apiAnythingSpec = {
       minTier: 1,
     },
     {
+      name: 'getMarkets',
+      description: 'Fetch 82 global market assets (equities, indices, sectors, crypto, FX, commodities) + Fear & Greed sentiment.',
+      request: { method: 'GET', url: 'https://api.kronvex.org/v1/markets?group={group}&limit={limit}' },
+      params: [
+        { name: 'group', type: 'string', required: false, example: 'ai' },
+        { name: 'limit', type: 'number', required: false, example: 10 },
+      ],
+      readOnly: true,
+      minTier: 1,
+    },
+    {
+      name: 'convertFx',
+      description: 'Convert between 17 live global currencies including USD, EUR, MAD, GBP, JPY, AED, and SAR.',
+      request: { method: 'GET', url: 'https://api.kronvex.org/v1/markets/fx?amount={amount}&from={from}&to={to}' },
+      params: [
+        { name: 'amount', type: 'number', required: false, example: 100 },
+        { name: 'from', type: 'string', required: false, example: 'USD' },
+        { name: 'to', type: 'string', required: false, example: 'MAD' },
+      ],
+      readOnly: true,
+      minTier: 1,
+    },
+    {
       name: 'getTop21',
       description: 'Fetch live 6-hour synced GitHub or Hugging Face Top 21 leaderboards.',
       request: { method: 'GET', url: 'https://api.kronvex.org/v1/top21?board={board}&limit={limit}' },
@@ -880,13 +975,23 @@ const apiAnythingSpec = {
 fs.writeFileSync(path.join(apiDir, 'kronvex.api-anything.json'), JSON.stringify(apiAnythingSpec, null, 2), 'utf-8');
 
 // 9. Build-time metadata for McpPage.tsx, CliPage.tsx, ApiDocsPage.tsx
+let marketsCount = 82;
+const marketsJsonPath = path.join(apiDir, 'markets.json');
+if (fs.existsSync(marketsJsonPath)) {
+  try {
+    marketsCount = JSON.parse(fs.readFileSync(marketsJsonPath, 'utf-8')).count || 82;
+  } catch {
+    marketsCount = 82;
+  }
+}
+
 fs.writeFileSync(
   path.join(root, 'src/data/mcp-meta.json'),
   JSON.stringify(
     {
       version: mcpManifest.version,
-      cliVersion: '2.1.0',
-      cliCapabilities: 35,
+      cliVersion: '2.2.0',
+      cliCapabilities: 36,
       generatedAt,
       stdioSha256,
       stdioBytes,
@@ -899,6 +1004,7 @@ fs.writeFileSync(
         models: catalogPayload.models.length,
         skills: catalogPayload.skills.length,
         blog: blogPayload.count,
+        markets: marketsCount,
         papers: researchPayload.count,
         services: catalogPayload.services.length,
         caseStudies: catalogPayload.caseStudies.length,
