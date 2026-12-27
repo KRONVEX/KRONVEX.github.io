@@ -244,7 +244,7 @@ This repository inherits all organization-wide engineering and community health 
 - **Contributing Guide:** [CONTRIBUTING.md](https://github.com/KRONVEX/.github/blob/main/CONTRIBUTING.md) — Branching, conventional commits, and verification standards.
 - **Code of Conduct:** [CODE_OF_CONDUCT.md](https://github.com/KRONVEX/.github/blob/main/CODE_OF_CONDUCT.md) — Respectful, high-rigor engineering standards.
 - **Official Organization Email:** [research@kronvex.org](mailto:research@kronvex.org)
-- **Founder & Lead Architect:** **[@khalid-naami](https://github.com/khalid-naami)** · [khalidnaami.com](https://khalidnaami.com) · [research@khalidnaami.com](mailto:research@khalidnaami.com)
+- **Founder & CEO:** **[@khalid-naami](https://github.com/khalid-naami)** · [khalidnaami.com](https://khalidnaami.com) · [LinkedIn](https://www.linkedin.com/in/khalid-naami/) · [research@khalidnaami.com](mailto:research@khalidnaami.com)
 
 ---
 

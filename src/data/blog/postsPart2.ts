@@ -84,7 +84,7 @@ print("Quantized:", q, "| Max reconstruction error:", round(err, 4))`,
     readingMinutes: 8,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -368,7 +368,7 @@ console.log('Secret-like:', shannonEntropy('k9XvQ7mP2zR8nL4wT6bJ1cF5hY3dG0aS'));
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',

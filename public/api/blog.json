@@ -1,16 +1,193 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-25T00:08:26.552Z",
-  "asOfDate": "2026-12-25",
-  "count": 6,
+  "generatedAt": "2026-12-27T14:37:27.126Z",
+  "asOfDate": "2026-12-27",
+  "count": 8,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 6,
-    "upcomingCount": 18,
-    "nextPublishDate": "2026-12-26"
+    "publishedCount": 8,
+    "upcomingCount": 16,
+    "nextPublishDate": "2026-12-28"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
+      "issueNumber": 8,
+      "title": "Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI & API",
+      "subtitle": "How we cut MCP prompt token overhead by 98.4% and unified REST v1, OpenAPI 3.1, and Streamable HTTP on one $0/month Cloudflare Worker.",
+      "excerpt": "Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-27",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Precision modular obsidian cubes illuminated by cyan architectural lines representing KRONVEX MCP and CLI architecture",
+      "diagramType": "mcp-codemode",
+      "diagramCaption": "Code Mode replaces dozens of verbose tool schemas with two structured entrypoints (~650 tokens total).",
+      "tags": [
+        "MCP",
+        "Code Mode",
+        "Cloudflare Workers",
+        "CLI",
+        "REST API",
+        "KRONVEX Projects"
+      ],
+      "tldr": [
+        "Classic MCP servers inject 40–200 tool JSON schemas into every conversation, wasting up to 40,000+ prompt tokens before the user even asks a question.",
+        "kronvex-mcp uses NexusMCP Code Mode: just 2 read-only tools (kronvex_search and kronvex_query) consuming ~650 tokens—a 98.4% reduction.",
+        "One single 30 KB Cloudflare Worker serves api.kronvex.org/v1/* (REST + OpenAPI 3.1) and mcp.kronvex.org/mcp (JSON-RPC 2.0) on the free tier."
+      ],
+      "metrics": [
+        {
+          "label": "Token Reduction",
+          "value": "-98.4%"
+        },
+        {
+          "label": "Schema Footprint",
+          "value": "~650 Tokens"
+        },
+        {
+          "label": "CLI Capabilities",
+          "value": "34 Commands"
+        },
+        {
+          "label": "REST v1 Paths",
+          "value": "21 Endpoints"
+        }
+      ],
+      "sections": [
+        {
+          "id": "schema-bloat-problem",
+          "heading": "The Hidden Tax of Tool Schema Bloat",
+          "paragraphs": [
+            "When teams connect three or four MCP servers to a coding agent, tool definitions alone can swallow a third of the effective context window. Worse, accuracy degrades as models choose between dozens of near-duplicate tools like list_apps, get_app_by_id, search_apps, and filter_apps_by_os.",
+            "Code Mode solves both cost and selection accuracy. By exposing one fuzzy discovery tool (kronvex_search) and one structured dataset query tool with field projection (kronvex_query), agents fetch exact slices in a single round-trip."
+          ]
+        },
+        {
+          "id": "three-surfaces-one-worker",
+          "heading": "Three Developer Surfaces on One Edge Gateway",
+          "paragraphs": [
+            "Maintaining separate codebases for REST APIs, MCP gateways, and CLI clients causes schema drift. In KRONVEX v2.1, a single build script generates /api/catalog.json, /api/blog.json, and /openapi.json directly from TypeScript source data, while one Cloudflare Worker serves both api.kronvex.org and mcp.kronvex.org."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "query-kronvex-edge.sh",
+            "snippet": "# Query live REST API v1 (with field projection)\ncurl -s \"https://api.kronvex.org/v1/projects?fields=repo,category\"\n\n# Call Code-Mode MCP directly over Streamable HTTP\ncurl -s -X POST https://mcp.kronvex.org/mcp \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"kronvex_search\",\"arguments\":{\"query\":\"rust\",\"category\":\"projects\"}}}'"
+          },
+          "callout": {
+            "label": "Untrusted Data Defense",
+            "text": "Every MCP tool response wraps catalog payloads inside a per-call random UUID tag (<untrusted-data-UUID>) with an explicit data-only boundary to resist indirect prompt injection."
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Connect to KRONVEX MCP Server",
+          "href": "/mcp"
+        },
+        {
+          "label": "Explore KRONVEX CLI v2.1",
+          "href": "/cli"
+        },
+        {
+          "label": "Try Live REST API Explorer",
+          "href": "/api-docs"
+        }
+      ],
+      "url": "https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge"
+    },
+    {
+      "slug": "mathematics-of-quantization-4bit-llms",
+      "issueNumber": 7,
+      "title": "The Math of Quantization: How 4-Bit Numbers Shrink LLMs",
+      "subtitle": "Inside affine scaling, block-wise group quantization, and why compressing 32-bit neural weights to 4 bits preserves reasoning quality.",
+      "excerpt": "Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-26",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Three-dimensional geometric lattice sphere and luminous harmonic wave interference on deep midnight obsidian",
+      "diagramType": "quantization-bits",
+      "diagramCaption": "Block-wise INT4 quantization reduces a 7B model from ~28 GB (FP32) to ~4.1 GB with minimal accuracy loss.",
+      "tags": [
+        "Quantization",
+        "Mathematics",
+        "GGUF",
+        "ONNX",
+        "Science"
+      ],
+      "tldr": [
+        "Neural network weights follow concentrated bell-shaped distributions, meaning full 32-bit floating-point precision wastes most of its dynamic range.",
+        "Block-wise affine quantization groups 32 to 128 weights under a shared high-precision scale factor, preventing single outlier weights from distorting the whole layer.",
+        "Going from FP16 to Q4_K_M shrinks RAM usage by roughly 3.5x–4x while retaining over 98% of benchmark capability."
+      ],
+      "metrics": [
+        {
+          "label": "FP32 (7B Model)",
+          "value": "~28.0 GB"
+        },
+        {
+          "label": "FP16 (7B Model)",
+          "value": "~14.0 GB"
+        },
+        {
+          "label": "INT4 Q4_K_M",
+          "value": "~4.1 GB"
+        },
+        {
+          "label": "Typical Block Size",
+          "value": "32–128 Weights"
+        }
+      ],
+      "sections": [
+        {
+          "id": "affine-quantization-formula",
+          "heading": "Mapping Real Numbers Onto 16 Discrete Levels",
+          "paragraphs": [
+            "A 4-bit signed integer can represent only 16 distinct values (-8 through +7). To compress a block of floating-point weights w without destroying relative proportions, symmetric quantization computes a single scale factor s = max(|w|) / 7, stores q = round(w / s), and reconstructs w_hat = q * s on the fly during matrix multiplication.",
+            "The dequantization happens inside fast on-chip registers immediately before the multiply-accumulate unit, so the memory bus only carries compact 4-bit packets."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "block_quantize_int4.py",
+            "snippet": "def quantize_block_int4(weights: list[float]) -> tuple[list[int], float]:\n    max_abs = max(abs(w) for w in weights) or 1e-8\n    scale = max_abs / 7.0\n    q_vals = [max(-8, min(7, round(w / scale))) for w in weights]\n    return q_vals, scale\n\ndef dequantize_block(q_vals: list[int], scale: float) -> list[float]:\n    return [q * scale for q in q_vals]\n\nsample = [0.12, -0.48, 0.91, -0.05, 0.34]\nq, s = quantize_block_int4(sample)\nerr = max(abs(a - b) for a, b in zip(sample, dequantize_block(q, s)))\nprint(\"Quantized:\", q, \"| Max reconstruction error:\", round(err, 4))"
+          }
+        },
+        {
+          "id": "why-block-grouping-matters",
+          "heading": "Handling Outlier Weights Without Crushing Precision",
+          "paragraphs": [
+            "If an entire 4,096-element weight row shares one scale factor and a single weight spikes to 12.0 while the rest hover near 0.2, nearly every normal weight rounds to zero. Splitting rows into small blocks of 32 or 64 weights isolates outliers inside their own tiny block, preserving fine structure everywhere else.",
+            "Mixed-precision schemes like GGUF K-quants go one step further: they keep sensitive attention projections and token embeddings at 6-bit or 8-bit while compressing feed-forward layers to 4-bit."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Browse Quantized ONNX & GGUF Models",
+          "href": "/models"
+        },
+        {
+          "label": "Run the Python Edge Quantization Lab",
+          "href": "https://github.com/KRONVEX/kronvex-ai-for-beginners",
+          "external": true
+        }
+      ],
+      "url": "https://kronvex.org/blog/mathematics-of-quantization-4bit-llms"
+    },
     {
       "slug": "local-first-ai-vs-cloud-apis-webgpu",
       "issueNumber": 6,
@@ -23,7 +200,7 @@
       "readingMinutes": 7,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "coverImage": "/kronvex-og.png",
@@ -200,7 +377,7 @@
       "readingMinutes": 8,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "coverImage": "/kronvex-og.png",
@@ -298,7 +475,7 @@
       "readingMinutes": 6,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "coverImage": "/kronvex-og.png",

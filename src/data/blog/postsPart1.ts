@@ -13,7 +13,7 @@ export const BLOG_POSTS_PART_1: BlogPost[] = [
     readingMinutes: 6,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -257,7 +257,7 @@ print("INT4 (3.5 GB):", round(max_tokens_per_sec(100, 7.0, 0.5), 1), "tok/s")`,
     readingMinutes: 8,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -403,7 +403,7 @@ impl Drop for VaultBuffer {
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',

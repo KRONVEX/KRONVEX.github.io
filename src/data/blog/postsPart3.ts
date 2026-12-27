@@ -102,7 +102,7 @@ func fanOut(ctx context.Context, jobs []string, workers int) {
     readingMinutes: 8,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -228,7 +228,7 @@ print(reciprocal_rank_fusion([bm25_hits, vector_hits]))`,
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',

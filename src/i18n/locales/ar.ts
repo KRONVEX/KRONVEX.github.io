@@ -288,7 +288,7 @@ export const ar: TranslationSchema = {
     roadmapLabel: 'تنفيذ متعدد المراحل',
     roadmapTitle: 'خارطة الطريق الاستراتيجية',
     divisionsTitle: 'الأقسام الهندسية الأساسية',
-    founderRole: 'المؤسس والمهندس المعماري الرئيسي',
+    founderRole: 'المؤسس والرئيس التنفيذي',
   },
   contact: {
     badge: 'قنوات مباشرة · خصوصية بلا تتبع',

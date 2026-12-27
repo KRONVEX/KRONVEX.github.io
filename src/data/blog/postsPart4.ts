@@ -13,7 +13,7 @@ export const BLOG_POSTS_PART_4: BlogPost[] = [
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -82,7 +82,7 @@ def rolling_zscore(series: list[float], alpha: float = 0.2) -> list[float]:
     readingMinutes: 8,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -211,7 +211,7 @@ pub fn handleBatch(parent: std.mem.Allocator) !void {
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',
@@ -284,7 +284,7 @@ pub fn handleBatch(parent: std.mem.Allocator) !void {
     readingMinutes: 7,
     author: {
       name: 'Khalid Naami',
-      role: 'Founder & Principal Architect, KRONVEX',
+      role: 'Founder & CEO, KRONVEX',
       url: 'https://khalidnaami.com',
     },
     coverImage: '/kronvex-og.png',

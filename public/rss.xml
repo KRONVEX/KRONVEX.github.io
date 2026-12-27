@@ -5,8 +5,24 @@
     <link>https://kronvex.org/blog/</link>
     <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:08:26 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 14:37:27 GMT</lastBuildDate>
     <atom:link href="https://kronvex.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI &amp; API</title>
+      <link>https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge/</guid>
+      <pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate>
+      <category>KRONVEX Projects</category>
+      <description>Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.</description>
+    </item>
+    <item>
+      <title>The Math of Quantization: How 4-Bit Numbers Shrink LLMs</title>
+      <link>https://kronvex.org/blog/mathematics-of-quantization-4bit-llms/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/mathematics-of-quantization-4bit-llms/</guid>
+      <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Science &amp; Math</category>
+      <description>Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.</description>
+    </item>
     <item>
       <title>Local-First AI vs. Cloud APIs: WebGPU &amp; Edge Economics</title>
       <link>https://kronvex.org/blog/local-first-ai-vs-cloud-apis-webgpu/</link>

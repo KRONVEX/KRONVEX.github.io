@@ -288,7 +288,7 @@ export const zhCN: TranslationSchema = {
     roadmapLabel: '分阶段演进',
     roadmapTitle: '战略路线图',
     divisionsTitle: '核心工程部门',
-    founderRole: '创始人兼首席架构师',
+    founderRole: '创始人兼首席执行官',
   },
   contact: {
     badge: '直连渠道 · 零第三方追踪',

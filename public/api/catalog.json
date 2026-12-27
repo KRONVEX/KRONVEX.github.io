@@ -1,19 +1,22 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-25T00:08:26.552Z",
+  "generatedAt": "2026-12-27T14:37:27.126Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
     "handle": "KRONVEX",
     "tagline": "Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.",
     "githubUrl": "https://github.com/KRONVEX",
+    "linkedinUrl": "https://www.linkedin.com/company/kronvex-org/",
     "orgProfileRepoUrl": "https://github.com/KRONVEX/.github",
     "founderName": "Khalid Naami",
+    "founderRole": "Founder & CEO",
     "founderGithub": "https://github.com/khalid-naami",
+    "founderLinkedin": "https://www.linkedin.com/in/khalid-naami/",
     "founderSite": "https://khalidnaami.com",
     "contactEmail": "research@kronvex.org",
     "founderEmail": "research@khalidnaami.com",
-    "twitterUrl": "https://twitter.com/khalidnaami0"
+    "twitterUrl": "https://x.com/khalidnaami0"
   },
   "pillars": [
     {
@@ -1441,6 +1444,55 @@
   ],
   "blog": [
     {
+      "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
+      "issueNumber": 8,
+      "title": "Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI & API",
+      "subtitle": "How we cut MCP prompt token overhead by 98.4% and unified REST v1, OpenAPI 3.1, and Streamable HTTP on one $0/month Cloudflare Worker.",
+      "excerpt": "Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-27",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "MCP",
+        "Code Mode",
+        "Cloudflare Workers",
+        "CLI",
+        "REST API",
+        "KRONVEX Projects"
+      ],
+      "url": "https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge"
+    },
+    {
+      "slug": "mathematics-of-quantization-4bit-llms",
+      "issueNumber": 7,
+      "title": "The Math of Quantization: How 4-Bit Numbers Shrink LLMs",
+      "subtitle": "Inside affine scaling, block-wise group quantization, and why compressing 32-bit neural weights to 4 bits preserves reasoning quality.",
+      "excerpt": "Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-26",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Quantization",
+        "Mathematics",
+        "GGUF",
+        "ONNX",
+        "Science"
+      ],
+      "url": "https://kronvex.org/blog/mathematics-of-quantization-4bit-llms"
+    },
+    {
       "slug": "local-first-ai-vs-cloud-apis-webgpu",
       "issueNumber": 6,
       "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
@@ -1452,7 +1504,7 @@
       "readingMinutes": 7,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "tags": [
@@ -1501,7 +1553,7 @@
       "readingMinutes": 8,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "tags": [
@@ -1526,7 +1578,7 @@
       "readingMinutes": 6,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "tags": [

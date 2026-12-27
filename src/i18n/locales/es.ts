@@ -288,7 +288,7 @@ export const es: TranslationSchema = {
     roadmapLabel: 'Ejecución por Fases',
     roadmapTitle: 'Hoja de Ruta Estratégica',
     divisionsTitle: 'Divisiones de Ingeniería',
-    founderRole: 'Fundador y Arquitecto Principal',
+    founderRole: 'Fundador y CEO',
   },
   contact: {
     badge: 'CANALES DIRECTOS · CERO RASTREO',

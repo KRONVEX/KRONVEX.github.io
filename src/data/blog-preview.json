@@ -1,12 +1,36 @@
 {
-  "asOfDate": "2026-12-25",
+  "asOfDate": "2026-12-27",
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 6,
-    "upcomingCount": 18,
-    "nextPublishDate": "2026-12-26"
+    "publishedCount": 8,
+    "upcomingCount": 16,
+    "nextPublishDate": "2026-12-28"
   },
   "posts": [
+    {
+      "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
+      "issueNumber": 8,
+      "title": "Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI & API",
+      "excerpt": "Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-27",
+      "readingMinutes": 8,
+      "diagramType": "mcp-codemode",
+      "coverAlt": "Precision modular obsidian cubes illuminated by cyan architectural lines representing KRONVEX MCP and CLI architecture"
+    },
+    {
+      "slug": "mathematics-of-quantization-4bit-llms",
+      "issueNumber": 7,
+      "title": "The Math of Quantization: How 4-Bit Numbers Shrink LLMs",
+      "excerpt": "Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-26",
+      "readingMinutes": 7,
+      "diagramType": "quantization-bits",
+      "coverAlt": "Three-dimensional geometric lattice sphere and luminous harmonic wave interference on deep midnight obsidian"
+    },
     {
       "slug": "local-first-ai-vs-cloud-apis-webgpu",
       "issueNumber": 6,

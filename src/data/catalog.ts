@@ -13,13 +13,16 @@ export const ORG_META = {
   handle: 'KRONVEX',
   tagline: 'Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.',
   githubUrl: 'https://github.com/KRONVEX',
+  linkedinUrl: 'https://www.linkedin.com/company/kronvex-org/',
   orgProfileRepoUrl: 'https://github.com/KRONVEX/.github',
   founderName: 'Khalid Naami',
+  founderRole: 'Founder & CEO',
   founderGithub: 'https://github.com/khalid-naami',
+  founderLinkedin: 'https://www.linkedin.com/in/khalid-naami/',
   founderSite: 'https://khalidnaami.com',
   contactEmail: 'research@kronvex.org',
   founderEmail: 'research@khalidnaami.com',
-  twitterUrl: 'https://twitter.com/khalidnaami0',
+  twitterUrl: 'https://x.com/khalidnaami0',
 };
 
 export const KRONVEX_PILLARS = [

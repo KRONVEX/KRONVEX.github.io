@@ -4,7 +4,7 @@ This file describes how autonomous AI agents, search crawlers, and developer too
 
 ## Organization Overview
 - **Name:** KRONVEX
-- **Founder:** Khalid Naami (`@khalid-naami`)
+- **Founder & CEO:** Khalid Naami (`@khalid-naami`, https://www.linkedin.com/in/khalid-naami/)
 - **Mission:** Building cross-platform applications (Windows & Android), market intelligence systems, AI agent skills, and local-first mission-critical AI models.
 - **Hosting Model:** 100% static, zero-tracking, privacy-first web platform on GitHub Pages.
 
