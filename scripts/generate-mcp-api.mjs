@@ -282,6 +282,7 @@ fs.writeFileSync(path.join(publicDir, 'rss.xml'), rssXml, 'utf-8');
 // 1d. /sitemap.xml (regenerated dynamically with GitHub Pages trailing slashes to eliminate 301 canonical hops)
 const STATIC_SITEMAP_URLS = [
   { loc: 'https://kronvex.org/', lastmod: todayUtc, changefreq: 'daily', priority: '1.0' },
+  { loc: 'https://kronvex.org/markets/', lastmod: todayUtc, changefreq: 'hourly', priority: '0.95' },
   { loc: 'https://kronvex.org/blog/', lastmod: todayUtc, changefreq: 'daily', priority: '0.95' },
   { loc: 'https://kronvex.org/services/', lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.95' },
   { loc: 'https://kronvex.org/mcp/', lastmod: todayUtc, changefreq: 'weekly', priority: '0.95' },

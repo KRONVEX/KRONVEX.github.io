@@ -5,6 +5,7 @@ export const en: TranslationSchema = {
     home: 'Home',
     services: 'Services',
     apps: 'Apps',
+    markets: 'Markets',
     models: 'Models',
     skills: 'Skills',
     top21: 'Top 21',

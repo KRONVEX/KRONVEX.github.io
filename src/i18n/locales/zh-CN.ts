@@ -5,6 +5,7 @@ export const zhCN: TranslationSchema = {
     home: '首页',
     services: '服务',
     apps: '应用',
+    markets: '市场',
     models: 'AI 模型',
     skills: '技能',
     top21: 'Top 21',

@@ -6,7 +6,8 @@
   "description": "Official web platform for KRONVEX — Cross-Platform Apps, Market Intelligence, AI Skills & Local-First AI Models",
   "scripts": {
     "dev": "vite",
-    "sync": "node scripts/sync-catalog.mjs",
+    "sync": "node scripts/sync-catalog.mjs && node scripts/sync-markets.mjs",
+    "sync:markets": "node scripts/sync-markets.mjs",
     "indexnow": "node scripts/notify-indexnow.mjs",
     "test:cli": "node --test tests/cli.test.mjs",
     "test:api": "node --test tests/api-worker.test.mjs",

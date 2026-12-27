@@ -26,6 +26,7 @@ export function Footer() {
       {
         heading: t.footer.groups.products,
         items: [
+          { label: 'KRONVEX Markets', to: '/markets' },
           { label: t.footer.links.pulseDesktop, to: '/apps' },
           { label: t.footer.links.sentinelMobile, to: '/apps' },
           { label: t.footer.links.aiRunner, to: '/apps' },
@@ -39,7 +40,7 @@ export function Footer() {
         heading: t.footer.groups.capabilities,
         items: [
           { label: t.footer.links.crossPlatform, to: '/apps' },
-          { label: t.footer.links.marketIntel, to: '/constellation' },
+          { label: t.footer.links.marketIntel, to: '/markets' },
           { label: t.footer.links.localWebGpu, to: '/models' },
           { label: t.footer.links.agentSkills, to: '/skills' },
           { label: t.footer.links.interactiveArcade, to: '/arcade' },

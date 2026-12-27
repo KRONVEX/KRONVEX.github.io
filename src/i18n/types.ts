@@ -21,6 +21,7 @@ export interface TranslationSchema {
     home: string;
     services: string;
     apps: string;
+    markets: string;
     models: string;
     skills: string;
     top21: string;

@@ -10,6 +10,19 @@ const baseHtml = fs.readFileSync(indexPath, 'utf-8');
 
 const ROUTES = [
   {
+    slug: 'markets',
+    title: 'KRONVEX Markets — Live Stocks, Crypto, FX & AI Terminal',
+    description: 'Zero-tracking global finance terminal: stocks, indices, AI chips, live crypto WebSockets, FX/MAD converter, screener & local portfolio.',
+    h1: 'KRONVEX Markets — Global Finance & Market Intelligence Terminal',
+  },
+  {
+    slug: 'finance',
+    title: 'KRONVEX Markets — Live Stocks, Crypto, FX & AI Terminal',
+    description: 'Zero-tracking global finance terminal: stocks, indices, AI chips, live crypto WebSockets, FX/MAD converter, screener & local portfolio.',
+    h1: 'KRONVEX Markets — Global Finance & Market Intelligence Terminal',
+    canonicalSlug: 'markets',
+  },
+  {
     slug: 'apps',
     title: 'KRONVEX Apps — Signed Windows & Android Releases',
     description: 'Download signed Windows (.EXE/.MSI) and Android (.APK) apps from KRONVEX with SHA-256 verification and zero tracking.',

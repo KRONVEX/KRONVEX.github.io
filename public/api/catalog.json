@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-27T14:37:27.126Z",
+  "generatedAt": "2026-12-27T22:23:53.427Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -47,7 +47,7 @@
         "WebSockets"
       ],
       "accent": "emerald",
-      "route": "/constellation"
+      "route": "/markets"
     },
     {
       "id": "pillar-ai",

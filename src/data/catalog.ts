@@ -46,7 +46,7 @@ export const KRONVEX_PILLARS = [
       'Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'WebSockets'],
     accent: 'emerald' as const,
-    route: '/constellation',
+    route: '/markets',
   },
   {
     id: 'pillar-ai',

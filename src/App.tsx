@@ -28,6 +28,7 @@ const CliPage = lazy(() => import('./pages/CliPage').then((m) => ({ default: m.C
 const ApiDocsPage = lazy(() => import('./pages/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage })));
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
+const MarketsPage = lazy(() => import('./pages/MarketsPage').then((m) => ({ default: m.MarketsPage })));
 const CommandTerminal = lazy(() =>
   import('./components/CommandTerminal').then((m) => ({ default: m.CommandTerminal }))
 );
@@ -192,6 +193,8 @@ export function App() {
                   element={<HomePage hardware={hardware} onOpenTerminal={openTerminal} />}
                 />
                 <Route path="/apps" element={<AppsPage hardware={hardware} />} />
+                <Route path="/markets" element={<MarketsPage />} />
+                <Route path="/finance" element={<MarketsPage />} />
                 <Route path="/models" element={<ModelsPage hardware={hardware} />} />
                 <Route path="/skills" element={<SkillsPage />} />
                 <Route path="/top-21" element={<Index21Page />} />

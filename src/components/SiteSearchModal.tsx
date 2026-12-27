@@ -40,6 +40,15 @@ interface SiteSearchModalProps {
 
 const CORE_PAGES: SearchEntry[] = [
   {
+    id: 'page-markets',
+    category: 'pages',
+    badge: 'Page',
+    title: 'KRONVEX Markets — Live Finance Terminal',
+    subtitle: 'Stocks, global indices, AI chips, WebSocket crypto, FX/MAD converter, screener & portfolio',
+    to: '/markets',
+    keywords: 'markets finance stocks crypto bitcoin btc eth nvda s&p 500 cac 40 gold fx mad converter screener portfolio watchlist charts rsi macd',
+  },
+  {
     id: 'page-blog',
     category: 'pages',
     badge: 'Page',

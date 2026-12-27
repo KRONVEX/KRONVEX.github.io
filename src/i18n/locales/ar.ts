@@ -5,6 +5,7 @@ export const ar: TranslationSchema = {
     home: 'الرئيسية',
     services: 'الخدمات',
     apps: 'التطبيقات',
+    markets: 'الأسواق',
     models: 'النماذج',
     skills: 'المهارات',
     top21: 'توب 21',
