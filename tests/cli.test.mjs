@@ -142,6 +142,10 @@ test('CLI Local AI & Auditing: playbook, bench, scan (clean + secret detect), ha
   assert.equal(openBlogRes.status, 0);
   assert.equal(JSON.parse(openBlogRes.stdout).url, 'https://kronvex.org/blog');
 
+  const openLinkedinRes = runCli(['open', 'linkedin', '--json']);
+  assert.equal(openLinkedinRes.status, 0);
+  assert.equal(JSON.parse(openLinkedinRes.stdout).url, 'https://www.linkedin.com/company/kronvex-org/');
+
   for (const sh of ['powershell', 'bash', 'zsh']) {
     const comp = runCli(['completion', sh, '--json']);
     assert.equal(comp.status, 0);

@@ -2411,6 +2411,7 @@ const OPEN_ROUTES = {
   vision: `${SITE_ORIGIN}/vision`,
   contact: `${SITE_ORIGIN}/contact`,
   github: 'https://github.com/KRONVEX',
+  linkedin: 'https://www.linkedin.com/company/kronvex-org/',
 };
 
 async function cmdOpen(args, opts) {
