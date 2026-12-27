@@ -114,7 +114,7 @@ export function MarketScreenerView({
               setPerfFilter('all');
               setSignalFilter('all');
             }}
-            className="text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition"
+            className="text-xs font-mono font-semibold text-black dark:text-white hover:text-sky-600 dark:hover:text-sky-300 transition"
           >
             Reset filters
           </button>
@@ -188,7 +188,7 @@ export function MarketScreenerView({
       <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-[#080D1A]/85 overflow-x-auto">
         <table className="w-full text-start border-collapse min-w-[820px]">
           <thead>
-            <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-wider text-black dark:text-white">
               <th className="py-3 px-4 text-start">Asset</th>
               <th className="py-3 px-3 text-end">Price</th>
               <th className="py-3 px-3 text-end">
@@ -250,7 +250,7 @@ export function MarketScreenerView({
                           {asset.display}
                           {asset.isLiveStream && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
                         </div>
-                        <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate max-w-[180px]">
+                        <div className="text-[11px] text-slate-900 dark:text-slate-100 truncate max-w-[180px]">
                           {asset.name}
                         </div>
                       </div>
@@ -265,7 +265,7 @@ export function MarketScreenerView({
                   <td className={`py-3 px-3 text-end font-mono ${(tech.return1M ?? 0) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                     {formatPercent(tech.return1M)}
                   </td>
-                  <td className="py-3 px-3 text-end font-mono text-slate-800 dark:text-slate-200">
+                  <td className="py-3 px-3 text-end font-mono text-black dark:text-white">
                     {tech.rsi14 !== null ? tech.rsi14.toFixed(1) : '—'}
                   </td>
                   <td className="py-3 px-3 text-center">
@@ -282,7 +282,7 @@ export function MarketScreenerView({
                       highLabel={formatPrice(asset.high52w, asset.assetClass, asset.currency)}
                     />
                   </td>
-                  <td className="py-3 px-3 text-end font-mono text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-3 text-end font-mono text-black dark:text-white">
                     {formatCompact(asset.volume)}
                   </td>
                   <td className="py-3 px-4">
@@ -339,7 +339,7 @@ export function CryptoHubView({ assets, fearGreed, wsConnected, onInspectAsset }
               {wsConnected ? 'WebSocket Live Ticks' : 'Snapshot Active'}
             </span>
           </div>
-          <p className="text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-black dark:text-white">
             Zero-latency browser-direct Binance spot WebSocket ticks paired with 365-day OHLCV technical analytics. Click any coin to launch full Candlestick, RSI, MACD, and Compare charts.
           </p>
         </div>
@@ -347,13 +347,13 @@ export function CryptoHubView({ assets, fearGreed, wsConnected, onInspectAsset }
         {/* Fear & Greed Radial SVG Gauge */}
         <div className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-[#080D1A]/85 p-5 flex items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-black dark:text-white">
               Crypto Sentiment Index
             </div>
             <div className="font-display font-bold text-2xl text-black dark:text-white mt-1">
               {fearGreed?.classification || 'Neutral'}
             </div>
-            <div className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-1">
+            <div className="text-xs font-mono text-black dark:text-white mt-1">
               7D Range:{' '}
               {fearGreed?.history?.length
                 ? `${Math.min(...fearGreed.history.map((h) => h.value))} – ${Math.max(...fearGreed.history.map((h) => h.value))}`
@@ -395,7 +395,7 @@ export function CryptoHubView({ assets, fearGreed, wsConnected, onInspectAsset }
                     {coin.display}
                     {coin.isLiveStream && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400">{coin.name}</div>
+                  <div className="text-xs text-slate-900 dark:text-slate-100">{coin.name}</div>
                 </div>
                 <span
                   className={`inline-flex items-center gap-0.5 text-xs font-mono font-bold px-2 py-0.5 rounded-full ${
@@ -414,14 +414,14 @@ export function CryptoHubView({ assets, fearGreed, wsConnected, onInspectAsset }
                   <div className="font-mono font-bold text-lg text-black dark:text-white">
                     {formatPrice(coin.price, 'crypto', 'USD')}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] font-mono text-black dark:text-white">
                     1M: {formatPercent(tech.return1M)}
                   </div>
                 </div>
                 <SparklineSvg values={coin.spark} positive={up} width={72} height={28} />
               </div>
 
-              <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+              <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-[11px] font-mono text-black dark:text-white">
                 <span>RSI {tech.rsi14?.toFixed(0) ?? '—'}</span>
                 <span className="font-semibold text-sky-700 dark:text-sky-300 group-hover:underline">Open Chart →</span>
               </div>
@@ -494,14 +494,14 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
           <h2 className="font-display font-bold text-2xl text-black dark:text-white mt-1">
             Instant Currency Exchange
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs text-black dark:text-white mt-1">
             Zero-fee mid-market rates via Open ER-API + live BTC/ETH spot streams.
           </p>
         </div>
 
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-slate-600 dark:text-slate-400">Amount</label>
+            <label className="text-xs font-mono font-semibold text-black dark:text-white">Amount</label>
             <input
               type="number"
               min="0"
@@ -514,7 +514,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
 
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
             <div className="space-y-1">
-              <label className="text-xs font-mono text-slate-600 dark:text-slate-400">From</label>
+              <label className="text-xs font-mono font-semibold text-black dark:text-white">From</label>
               <select
                 value={fromCurr}
                 onChange={(e) => setFromCurr(e.target.value)}
@@ -539,7 +539,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
             </button>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono text-slate-600 dark:text-slate-400">To</label>
+              <label className="text-xs font-mono font-semibold text-black dark:text-white">To</label>
               <select
                 value={toCurr}
                 onChange={(e) => setToCurr(e.target.value)}
@@ -555,7 +555,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
 
         {/* Conversion Result Box */}
         <div className="rounded-xl bg-sky-500/10 border border-sky-500/30 p-4 space-y-1">
-          <div className="text-xs font-mono text-slate-700 dark:text-slate-300">
+          <div className="text-xs font-mono font-semibold text-black dark:text-white">
             {numAmount.toLocaleString('en-US')} {fromCurr} =
           </div>
           <div className="font-mono font-bold text-2xl sm:text-3xl text-black dark:text-white break-all">
@@ -565,7 +565,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
             })}{' '}
             <span className="text-sky-700 dark:text-sky-300">{toCurr}</span>
           </div>
-          <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400 pt-1">
+          <div className="text-[11px] font-mono text-black dark:text-white pt-1">
             1 {fromCurr} = {unitRate.toFixed(unitRate < 0.01 ? 6 : 4)} {toCurr}
           </div>
         </div>
@@ -587,7 +587,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
                 setFromCurr(f);
                 setToCurr(t);
               }}
-              className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition"
+              className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 text-black dark:text-white hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition"
             >
               {f}/{t}
             </button>
@@ -601,7 +601,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
           <h3 className="font-display font-bold text-lg text-black dark:text-white">
             Major Global & MENA FX Pairs
           </h3>
-          <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+          <span className="text-[11px] font-mono text-black dark:text-white">
             Click any pair for 1Y chart
           </span>
         </div>
@@ -621,7 +621,7 @@ export function FxConverterView({ fx, assets, onInspectAsset }: FxConverterProps
                     {pair.display}
                     {pair.isLiveStream && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
                   </div>
-                  <div className="text-[11px] text-slate-600 dark:text-slate-400">{pair.name}</div>
+                  <div className="text-[11px] text-slate-900 dark:text-slate-100">{pair.name}</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <SparklineSvg values={pair.spark} positive={up} width={54} height={22} />
@@ -743,19 +743,19 @@ export function PortfolioTrackerView({
 
           <div className="grid grid-cols-3 gap-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 font-mono">
             <div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400">Cost Basis</div>
+              <div className="text-[11px] text-black dark:text-white">Cost Basis</div>
               <div className="font-bold text-sm text-black dark:text-white">
                 ${totals.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400">Unrealized P&amp;L</div>
+              <div className="text-[11px] text-black dark:text-white">Unrealized P&amp;L</div>
               <div className={`font-bold text-sm ${totals.totalPnl >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                 {totals.totalPnl >= 0 ? '+' : ''}${totals.totalPnl.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400">Total Return</div>
+              <div className="text-[11px] text-black dark:text-white">Total Return</div>
               <div className={`font-bold text-sm ${totals.totalPct >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                 {formatPercent(totals.totalPct)}
               </div>
@@ -818,11 +818,11 @@ export function PortfolioTrackerView({
       {/* Allocation Donut + Positions Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 flex flex-col items-center justify-center gap-4">
-          <div className="w-full flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          <div className="w-full flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white">
             <PieChart className="w-4 h-4 text-sky-500" /> Allocation Breakdown
           </div>
           {rows.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8">Add your first holding to visualize allocation.</p>
+            <p className="text-xs text-black dark:text-white py-8">Add your first holding to visualize allocation.</p>
           ) : (
             <>
               <svg viewBox="0 0 160 160" width="160" height="160" aria-label="Portfolio allocation chart">
@@ -851,7 +851,7 @@ export function PortfolioTrackerView({
                     );
                   });
                 })()}
-                <text x="80" y="77" textAnchor="middle" fontSize="11" fontFamily="ui-monospace" fill="currentColor" className="text-slate-500">
+                <text x="80" y="77" textAnchor="middle" fontSize="11" fontFamily="ui-monospace" fill="currentColor" className="text-black dark:text-white">
                   POSITIONS
                 </text>
                 <text x="80" y="96" textAnchor="middle" fontSize="18" fontWeight="800" fontFamily="ui-monospace" fill="currentColor" className="text-black dark:text-white">
@@ -863,7 +863,7 @@ export function PortfolioTrackerView({
                   const pct = totals.totalVal > 0 ? (row.value / totals.totalVal) * 100 : 0;
                   return (
                     <div key={row.holding.id} className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                      <span className="inline-flex items-center gap-2 text-black dark:text-white">
                         <span className="w-2.5 h-2.5 rounded-full" style={{ background: DONUT_COLORS[idx % DONUT_COLORS.length] }} />
                         {row.asset?.display || row.holding.symbol}
                       </span>
@@ -879,7 +879,7 @@ export function PortfolioTrackerView({
         <div className="lg:col-span-8 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 overflow-x-auto">
           <table className="w-full text-start border-collapse min-w-[600px]">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase tracking-wider text-black dark:text-white">
                 <th className="py-3 px-4 text-start">Asset</th>
                 <th className="py-3 px-3 text-end">Qty</th>
                 <th className="py-3 px-3 text-end">Avg Cost</th>
@@ -899,11 +899,11 @@ export function PortfolioTrackerView({
                       className="text-start hover:text-sky-600 dark:hover:text-sky-300"
                     >
                       <div className="font-bold text-black dark:text-white">{r.asset?.display || r.holding.symbol}</div>
-                      <div className="text-[11px] font-sans text-slate-600 dark:text-slate-400">{r.asset?.name}</div>
+                      <div className="text-[11px] font-sans text-slate-900 dark:text-slate-100">{r.asset?.name}</div>
                     </button>
                   </td>
                   <td className="py-3 px-3 text-end text-black dark:text-white">{r.holding.quantity}</td>
-                  <td className="py-3 px-3 text-end text-slate-700 dark:text-slate-300">${r.holding.avgCost.toFixed(2)}</td>
+                  <td className="py-3 px-3 text-end text-black dark:text-white">${r.holding.avgCost.toFixed(2)}</td>
                   <td className="py-3 px-3 text-end font-bold text-black dark:text-white">${r.livePrice.toFixed(2)}</td>
                   <td className="py-3 px-3 text-end font-bold text-black dark:text-white">
                     ${r.value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

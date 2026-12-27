@@ -79,6 +79,7 @@ const WORKSPACE_TABS: { id: MarketsWorkspaceTab; label: string; icon: typeof Act
   { id: 'crypto', label: 'Crypto Hub', icon: Coins },
   { id: 'fx', label: 'FX & Converter', icon: Globe },
   { id: 'portfolio', label: 'Portfolio', icon: Briefcase },
+  { id: 'news', label: 'News', icon: Newspaper },
 ];
 
 export function MarketsPage() {
@@ -87,7 +88,7 @@ export function MarketsPage() {
 
   const [workspaceTab, setWorkspaceTab] = useState<MarketsWorkspaceTab>(() => {
     const t = searchParams.get('tab') as MarketsWorkspaceTab | null;
-    return t && ['terminal', 'screener', 'crypto', 'fx', 'portfolio'].includes(t) ? t : 'terminal';
+    return t && ['terminal', 'screener', 'crypto', 'fx', 'portfolio', 'news'].includes(t) ? t : 'terminal';
   });
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('us');
   const [railMode, setRailMode] = useState<RailMode>('watchlist');
@@ -270,7 +271,7 @@ export function MarketsPage() {
                   className="inline-flex items-center gap-2 text-xs font-mono hover:text-sky-600 dark:hover:text-sky-300 transition"
                 >
                   <span className="font-bold text-black dark:text-white">{item.display}</span>
-                  <span className="text-slate-700 dark:text-slate-300">
+                  <span className="text-black dark:text-white">
                     {formatPrice(item.price, item.assetClass, item.currency)}
                   </span>
                   <span className={`font-bold ${up ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
@@ -292,14 +293,14 @@ export function MarketsPage() {
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-black dark:text-white tracking-tight">
             KRONVEX Markets
           </h1>
-          <p className="text-sm text-slate-700 dark:text-slate-300 max-w-2xl">
+          <p className="text-sm text-black dark:text-white max-w-2xl">
             Global equities, indices, AI semiconductors, 24/7 WebSocket crypto, live FX (including MAD), commodities, and client-side technical analysis — built clean-room at 60fps.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {syncedAt && (
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+            <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-700 text-black dark:text-white">
               Snapshot: {syncedAt.slice(0, 16).replace('T', ' ')} UTC
             </span>
           )}
@@ -322,7 +323,7 @@ export function MarketsPage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold inline-flex items-center gap-1.5 transition ${
                     active
                       ? 'bg-sky-500 text-slate-950 shadow-xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                      : 'text-black dark:text-white hover:opacity-80'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -346,7 +347,7 @@ export function MarketsPage() {
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition ${
                   ribbonTab === rt.id
                     ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                    : 'text-black dark:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
                 }`}
               >
                 {rt.label}
@@ -354,7 +355,7 @@ export function MarketsPage() {
             ))}
           </div>
           {fearGreed && (
-            <span className="text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-300">
+            <span className="text-[11px] font-mono font-semibold text-black dark:text-white">
               Sentiment: <strong className="text-black dark:text-white">{fearGreed.value}/100 ({fearGreed.classification})</strong>
             </span>
           )}
@@ -381,7 +382,7 @@ export function MarketsPage() {
                       {item.display}
                       {item.isLiveStream && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />}
                     </div>
-                    <div className="text-[10px] text-slate-600 dark:text-slate-400 truncate">{item.name}</div>
+                    <div className="text-[10px] text-slate-900 dark:text-slate-100 truncate">{item.name}</div>
                   </div>
                   <SparklineSvg values={item.spark} positive={up} width={48} height={20} />
                 </div>
@@ -452,6 +453,86 @@ export function MarketsPage() {
           onRemoveHolding={(id) => setHoldings((prev) => prev.filter((x) => x.id !== id))}
           onInspectAsset={(sym) => selectAsset(sym, true)}
         />
+      )}
+
+      {/* Dedicated Market News & Earnings Hub Tab */}
+      {!loading && assets.length > 0 && workspaceTab === 'news' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display font-bold text-2xl text-black dark:text-white inline-flex items-center gap-2">
+                  <Newspaper className="w-5 h-5 text-sky-500" /> Global Financial Wire
+                </h2>
+                <p className="text-xs text-black dark:text-white mt-0.5">
+                  Pure financial &amp; tech market headlines — zero ads, zero sponsored cards, zero clickbait.
+                </p>
+              </div>
+              <span className="text-xs font-mono font-bold text-sky-700 dark:text-sky-300">
+                {news.length} Live Dispatches
+              </span>
+            </div>
+            <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+              {news.map((item, idx) => (
+                <a
+                  key={idx}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block py-4 first:pt-0 last:pb-0 group space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
+                    <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
+                    <span>·</span>
+                    <span>{item.publishedAt.slice(0, 16).replace('T', ' ')} UTC</span>
+                    {item.tickers.map((tk) => (
+                      <span
+                        key={tk}
+                        className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-black dark:text-white"
+                      >
+                        {tk}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="font-semibold text-base text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
+                    <span>{item.title}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 mt-1" />
+                  </div>
+                  {item.summary && (
+                    <p className="text-xs text-slate-900 dark:text-slate-100 leading-relaxed">{item.summary}</p>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-4">
+            <h2 className="font-display font-bold text-xl text-black dark:text-white inline-flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-emerald-500" /> Upcoming Earnings Radar
+            </h2>
+            <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+              {UPCOMING_EARNINGS.map((ev) => (
+                <button
+                  key={ev.symbol}
+                  type="button"
+                  onClick={() => selectAsset(ev.symbol, true)}
+                  className="w-full py-3 flex items-center justify-between gap-2 text-start hover:bg-slate-100/70 dark:hover:bg-slate-800/40 rounded-lg px-2 transition"
+                >
+                  <div>
+                    <div className="font-mono font-bold text-xs text-black dark:text-white">
+                      {ev.symbol} · {ev.quarter}
+                    </div>
+                    <div className="text-xs text-slate-900 dark:text-slate-100">{ev.name}</div>
+                  </div>
+                  <div className="text-end font-mono">
+                    <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Est. {ev.estEps}</div>
+                    <div className="text-[11px] text-black dark:text-white">{ev.date}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* 5. Flagship Master-Detail Terminal View */}
@@ -527,7 +608,7 @@ export function MarketsPage() {
                             {item.display}
                             {item.isLiveStream && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />}
                           </div>
-                          <div className="text-[10px] text-slate-600 dark:text-slate-400 truncate">{item.name}</div>
+                          <div className="text-[10px] text-slate-900 dark:text-slate-100 truncate">{item.name}</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -550,7 +631,7 @@ export function MarketsPage() {
             {/* 11 US Equity Sectors Pulse */}
             {sectorEtfs.length > 0 && (
               <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-3.5 space-y-2.5">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-black dark:text-white">
                   11 Equity Sectors (SPDR)
                 </div>
                 <div className="space-y-1.5">
@@ -563,7 +644,7 @@ export function MarketsPage() {
                         onClick={() => selectAsset(sec.symbol)}
                         className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 text-xs transition"
                       >
-                        <span className="text-slate-800 dark:text-slate-200 truncate text-start">
+                        <span className="text-black dark:text-white truncate text-start">
                           {sec.sector}
                         </span>
                         <div className="flex items-center gap-2 shrink-0">
@@ -586,7 +667,7 @@ export function MarketsPage() {
             <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-black dark:text-white">
                     <span className="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-bold text-black dark:text-white">
                       {activeAsset.display}
                     </span>
@@ -655,7 +736,7 @@ export function MarketsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                  <span className="text-slate-600 dark:text-slate-400">Quant Signal:</span>
+                  <span className="text-black dark:text-white font-semibold">Quant Signal:</span>
                   <span
                     className={`px-2.5 py-1 rounded-full font-bold border ${
                       activeTech.rating.includes('Buy')
@@ -697,7 +778,7 @@ export function MarketsPage() {
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
                     detailTab === tab.id
                       ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                      : 'text-black dark:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
                   }`}
                 >
                   {tab.label}
@@ -734,7 +815,7 @@ export function MarketsPage() {
 
                 {/* 12 Key Market Statistics Grid */}
                 <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5">
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-4">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white mb-4">
                     Key Statistics &amp; Performance Matrix
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 font-mono">
@@ -753,7 +834,7 @@ export function MarketsPage() {
                       { k: 'P/E Ratio', v: activeProfile?.peRatio || '—' },
                     ].map((stat) => (
                       <div key={stat.k} className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70">
-                        <div className="text-[10px] uppercase text-slate-600 dark:text-slate-400">{stat.k}</div>
+                        <div className="text-[10px] uppercase font-semibold text-black dark:text-white">{stat.k}</div>
                         <div
                           className={`font-bold text-sm mt-0.5 ${
                             stat.colored !== undefined && stat.colored !== null
@@ -774,7 +855,7 @@ export function MarketsPage() {
                 {peerAssets.length > 0 && (
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white">
                         Related &amp; Peer Assets (Click to Compare or Inspect)
                       </h3>
                     </div>
@@ -794,7 +875,7 @@ export function MarketsPage() {
                               <div className="font-mono font-bold text-xs text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300">
                                 {peer.display}
                               </div>
-                              <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate">{peer.name}</div>
+                              <div className="text-[11px] text-slate-900 dark:text-slate-100 truncate">{peer.name}</div>
                             </button>
                             <div className="flex items-center justify-between font-mono text-xs">
                               <span className="font-bold text-black dark:text-white">
@@ -807,7 +888,7 @@ export function MarketsPage() {
                             <button
                               type="button"
                               onClick={() => setCompareSymbol(peer.symbol)}
-                              className="w-full py-1 rounded-lg text-[10px] font-mono font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition"
+                              className="w-full py-1 rounded-lg text-[10px] font-mono font-semibold border border-slate-300 dark:border-slate-700 text-black dark:text-white hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition"
                             >
                               Overlay on Chart
                             </button>
@@ -836,10 +917,10 @@ export function MarketsPage() {
                         </a>
                       )}
                     </div>
-                    <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                    <p className="text-sm text-black dark:text-white leading-relaxed">
                       {activeProfile.description}
                     </p>
-                    <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-mono text-black dark:text-white">
                       {activeProfile.ceo && <span>CEO: <strong className="text-black dark:text-white">{activeProfile.ceo}</strong></span>}
                       {activeProfile.founded && <span>Founded: <strong className="text-black dark:text-white">{activeProfile.founded}</strong></span>}
                       {activeProfile.hq && <span>HQ: <strong className="text-black dark:text-white">{activeProfile.hq}</strong></span>}
@@ -868,7 +949,7 @@ export function MarketsPage() {
                       style={{ left: `${((activeTech.score + 100) / 200) * 100}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] font-mono text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between text-[10px] font-mono font-semibold text-black dark:text-white">
                     <span>Strong Sell</span>
                     <span>Neutral</span>
                     <span>Strong Buy</span>
@@ -876,19 +957,19 @@ export function MarketsPage() {
 
                   <div className="grid grid-cols-2 gap-3 pt-2 font-mono text-xs">
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
-                      <div className="text-[10px] text-slate-500">SMA (20)</div>
+                      <div className="text-[10px] font-semibold text-black dark:text-white">SMA (20)</div>
                       <div className="font-bold text-black dark:text-white">{formatPrice(activeTech.sma20, activeAsset.assetClass, activeAsset.currency)}</div>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
-                      <div className="text-[10px] text-slate-500">SMA (50)</div>
+                      <div className="text-[10px] font-semibold text-black dark:text-white">SMA (50)</div>
                       <div className="font-bold text-black dark:text-white">{formatPrice(activeTech.sma50, activeAsset.assetClass, activeAsset.currency)}</div>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
-                      <div className="text-[10px] text-slate-500">EMA (20)</div>
+                      <div className="text-[10px] font-semibold text-black dark:text-white">EMA (20)</div>
                       <div className="font-bold text-black dark:text-white">{formatPrice(activeTech.ema20, activeAsset.assetClass, activeAsset.currency)}</div>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60">
-                      <div className="text-[10px] text-slate-500">RSI (14)</div>
+                      <div className="text-[10px] font-semibold text-black dark:text-white">RSI (14)</div>
                       <div className="font-bold text-black dark:text-white">{activeTech.rsi14?.toFixed(2) ?? '—'}</div>
                     </div>
                   </div>
@@ -904,7 +985,7 @@ export function MarketsPage() {
                       <div className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 mb-1.5">
                         ▲ Bullish Signals
                       </div>
-                      <ul className="space-y-1.5 text-xs text-slate-800 dark:text-slate-200">
+                      <ul className="space-y-1.5 text-xs text-black dark:text-white">
                         {[...activeTech.bullishSignals, ...(activeProfile?.bullThesis || [])].map((sig, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-emerald-500 font-bold">+</span>
@@ -912,7 +993,7 @@ export function MarketsPage() {
                           </li>
                         ))}
                         {activeTech.bullishSignals.length === 0 && !(activeProfile?.bullThesis?.length) && (
-                          <li className="text-slate-500">No active bullish momentum triggers right now.</li>
+                          <li className="text-black dark:text-white">No active bullish momentum triggers right now.</li>
                         )}
                       </ul>
                     </div>
@@ -920,7 +1001,7 @@ export function MarketsPage() {
                       <div className="text-xs font-mono font-bold text-rose-700 dark:text-rose-400 mb-1.5">
                         ▼ Bearish / Risk Factors
                       </div>
-                      <ul className="space-y-1.5 text-xs text-slate-800 dark:text-slate-200">
+                      <ul className="space-y-1.5 text-xs text-black dark:text-white">
                         {[...activeTech.bearishSignals, ...(activeProfile?.bearThesis || [])].map((sig, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-rose-500 font-bold">−</span>
@@ -928,7 +1009,7 @@ export function MarketsPage() {
                           </li>
                         ))}
                         {activeTech.bearishSignals.length === 0 && !(activeProfile?.bearThesis?.length) && (
-                          <li className="text-slate-500">No active bearish technical alerts right now.</li>
+                          <li className="text-black dark:text-white">No active bearish technical alerts right now.</li>
                         )}
                       </ul>
                     </div>
@@ -961,7 +1042,7 @@ export function MarketsPage() {
                     { k: 'Div Yield / Beta', v: activeProfile?.dividendYield ? `${activeProfile.dividendYield} · β${activeProfile.beta || '—'}` : activeProfile?.beta ? `β ${activeProfile.beta}` : '—' },
                   ].map((f) => (
                     <div key={f.k} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70">
-                      <div className="text-[10px] uppercase text-slate-500">{f.k}</div>
+                      <div className="text-[10px] uppercase font-semibold text-black dark:text-white">{f.k}</div>
                       <div className="font-bold text-sm text-black dark:text-white mt-0.5">{f.v}</div>
                     </div>
                   ))}
@@ -969,7 +1050,7 @@ export function MarketsPage() {
 
                 {/* Multi-Horizon Return Bar Chart */}
                 <div className="space-y-2.5 pt-2">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-black dark:text-white">
                     Multi-Horizon Performance vs. Peers
                   </div>
                   {[activeAsset, ...peerAssets.slice(0, 4)].map((item) => {
@@ -1009,7 +1090,7 @@ export function MarketsPage() {
                     <h3 className="font-display font-bold text-base text-black dark:text-white">
                       Historical Daily OHLCV — {activeAsset.display} ({activeAsset.bars.length} sessions)
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs text-black dark:text-white">
                       Showing most recent 60 trading sessions; CSV export includes full 1-year history.
                     </p>
                   </div>
@@ -1023,7 +1104,7 @@ export function MarketsPage() {
                 </div>
                 <div className="overflow-x-auto max-h-[440px]">
                   <table className="w-full text-start border-collapse min-w-[580px]">
-                    <thead className="sticky top-0 bg-slate-100 dark:bg-slate-900 text-[11px] font-mono uppercase text-slate-600 dark:text-slate-400">
+                    <thead className="sticky top-0 bg-slate-100 dark:bg-slate-900 text-[11px] font-mono uppercase text-black dark:text-white">
                       <tr>
                         <th className="py-2.5 px-4 text-start">Date</th>
                         <th className="py-2.5 px-3 text-end">Open</th>
@@ -1042,17 +1123,17 @@ export function MarketsPage() {
                           const chg = o > 0 ? ((c - o) / o) * 100 : 0;
                           return (
                             <tr key={ts} className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40">
-                              <td className="py-2 px-4 text-slate-700 dark:text-slate-300">
+                              <td className="py-2 px-4 text-black dark:text-white">
                                 {new Date(ts * 1000).toISOString().slice(0, 10)}
                               </td>
-                              <td className="py-2 px-3 text-end text-slate-800 dark:text-slate-200">{formatPrice(o, activeAsset.assetClass, activeAsset.currency)}</td>
+                              <td className="py-2 px-3 text-end text-black dark:text-white">{formatPrice(o, activeAsset.assetClass, activeAsset.currency)}</td>
                               <td className="py-2 px-3 text-end text-emerald-700 dark:text-emerald-400">{formatPrice(h, activeAsset.assetClass, activeAsset.currency)}</td>
                               <td className="py-2 px-3 text-end text-rose-700 dark:text-rose-400">{formatPrice(l, activeAsset.assetClass, activeAsset.currency)}</td>
                               <td className="py-2 px-3 text-end font-bold text-black dark:text-white">{formatPrice(c, activeAsset.assetClass, activeAsset.currency)}</td>
                               <td className={`py-2 px-3 text-end font-bold ${chg >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                                 {formatPercent(chg)}
                               </td>
-                              <td className="py-2 px-4 text-end text-slate-600 dark:text-slate-400">{formatCompact(v)}</td>
+                              <td className="py-2 px-4 text-end text-black dark:text-white">{formatCompact(v)}</td>
                             </tr>
                           );
                         })}
@@ -1070,7 +1151,7 @@ export function MarketsPage() {
                     <h3 className="font-display font-bold text-lg text-black dark:text-white inline-flex items-center gap-2">
                       <Newspaper className="w-4 h-4 text-sky-500" /> Financial Wire (Ad-Free)
                     </h3>
-                    <span className="text-[11px] font-mono text-slate-500">CNBC Markets &amp; Tech</span>
+                    <span className="text-[11px] font-mono font-semibold text-black dark:text-white">CNBC Markets &amp; Tech</span>
                   </div>
                   <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
                     {relevantNews.slice(0, 10).map((item, idx) => (
@@ -1081,7 +1162,7 @@ export function MarketsPage() {
                         rel="noopener noreferrer"
                         className="block py-3.5 first:pt-0 last:pb-0 group space-y-1.5"
                       >
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
                           <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
                           <span>·</span>
                           <span>{item.publishedAt.slice(0, 10)}</span>
@@ -1096,10 +1177,10 @@ export function MarketsPage() {
                         </div>
                         <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition flex items-start justify-between gap-2">
                           <span>{item.title}</span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 opacity-60" />
+                          <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5" />
                         </div>
                         {item.summary && (
-                          <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{item.summary}</p>
+                          <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2">{item.summary}</p>
                         )}
                       </a>
                     ))}
@@ -1121,13 +1202,13 @@ export function MarketsPage() {
                       >
                         <div>
                           <div className="font-mono font-bold text-xs text-black dark:text-white">
-                            {ev.symbol} <span className="font-normal text-slate-600 dark:text-slate-400">· {ev.quarter}</span>
+                            {ev.symbol} <span className="font-normal text-black dark:text-white">· {ev.quarter}</span>
                           </div>
-                          <div className="text-[11px] text-slate-600 dark:text-slate-400">{ev.name}</div>
+                          <div className="text-[11px] text-slate-900 dark:text-slate-100">{ev.name}</div>
                         </div>
                         <div className="text-end font-mono">
                           <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Est. {ev.estEps}</div>
-                          <div className="text-[10px] text-slate-500">{ev.date}</div>
+                          <div className="text-[10px] text-black dark:text-white">{ev.date}</div>
                         </div>
                       </button>
                     ))}
@@ -1139,13 +1220,83 @@ export function MarketsPage() {
         </div>
       )}
 
+      {/* 5b. Always-Visible Financial Wire & Earnings Strip on Terminal View */}
+      {!loading && news.length > 0 && workspaceTab === 'terminal' && detailTab !== 'news' && (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <div className="lg:col-span-8 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-xl text-black dark:text-white inline-flex items-center gap-2">
+                <Newspaper className="w-5 h-5 text-sky-500" /> Latest Market News (Ad-Free)
+              </h2>
+              <button
+                type="button"
+                onClick={() => setWorkspaceTab('news')}
+                className="text-xs font-mono font-bold text-sky-700 dark:text-sky-300 hover:underline"
+              >
+                View All {news.length} Stories →
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {news.slice(0, 6).map((item, idx) => (
+                <a
+                  key={idx}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 hover:border-sky-500/60 bg-slate-50/70 dark:bg-slate-900/50 space-y-1.5 group transition"
+                >
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-black dark:text-white">
+                    <span className="font-bold text-sky-700 dark:text-sky-300">{item.source}</span>
+                    <span>·</span>
+                    <span>{item.publishedAt.slice(0, 10)}</span>
+                  </div>
+                  <div className="font-semibold text-sm text-black dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition line-clamp-2">
+                    {item.title}
+                  </div>
+                  {item.summary && (
+                    <p className="text-xs text-slate-900 dark:text-slate-100 line-clamp-2">{item.summary}</p>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#080D1A]/85 p-5 space-y-3">
+            <h2 className="font-display font-bold text-xl text-black dark:text-white inline-flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-emerald-500" /> Upcoming Earnings
+            </h2>
+            <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+              {UPCOMING_EARNINGS.slice(0, 6).map((ev) => (
+                <button
+                  key={ev.symbol}
+                  type="button"
+                  onClick={() => selectAsset(ev.symbol)}
+                  className="w-full py-2.5 flex items-center justify-between gap-2 text-start hover:bg-slate-100/70 dark:hover:bg-slate-800/40 rounded-lg px-1.5 transition"
+                >
+                  <div>
+                    <div className="font-mono font-bold text-xs text-black dark:text-white">
+                      {ev.symbol} · {ev.quarter}
+                    </div>
+                    <div className="text-xs text-slate-900 dark:text-slate-100">{ev.name}</div>
+                  </div>
+                  <div className="text-end font-mono">
+                    <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Est. {ev.estEps}</div>
+                    <div className="text-[11px] text-black dark:text-white">{ev.date}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 6. Clean Transparency & Informational Disclaimer */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#070B14]/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-        <span className="inline-flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+      <div className="rounded-2xl border border-slate-300/90 dark:border-slate-700/90 bg-white/85 dark:bg-[#070B14]/90 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-black dark:text-white">
+        <span className="inline-flex items-center gap-2 font-medium text-black dark:text-white">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           Informational &amp; quantitative research terminal only — not financial or investment advice. Zero tracking; watchlists &amp; portfolios stay strictly in your browser.
         </span>
-        <span className="inline-flex items-center gap-1 text-sky-700 dark:text-sky-300">
+        <span className="inline-flex items-center gap-1 font-bold text-sky-700 dark:text-sky-300">
           <Sparkles className="w-3.5 h-3.5" /> Pillar 02 · KRONVEX Market Intelligence
         </span>
       </div>

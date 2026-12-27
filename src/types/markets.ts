@@ -2,7 +2,7 @@ export type MarketGroup = 'us' | 'europe' | 'asia' | 'ai' | 'stocks' | 'sectors'
 export type AssetClass = 'index' | 'stock' | 'etf' | 'crypto' | 'fx' | 'commodity';
 export type ChartType = 'area' | 'line' | 'candle' | 'baseline';
 export type ChartRange = '5D' | '1M' | '3M' | '6M' | 'YTD' | '1Y';
-export type MarketsWorkspaceTab = 'terminal' | 'screener' | 'crypto' | 'fx' | 'portfolio';
+export type MarketsWorkspaceTab = 'terminal' | 'screener' | 'crypto' | 'fx' | 'portfolio' | 'news';
 
 /** Compact OHLCV tuple: [unixSeconds, open, high, low, close, volume] */
 export type OhlcvTuple = [number, number, number, number, number, number];

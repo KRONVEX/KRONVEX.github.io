@@ -244,7 +244,7 @@ export function ProMarketChart({
               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition ${
                 range === r
                   ? 'bg-sky-500 text-slate-950'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                  : 'text-black dark:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
               }`}
             >
               {r}
@@ -264,7 +264,7 @@ export function ProMarketChart({
                   className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold transition ${
                     chartType === ct.id
                       ? 'bg-white dark:bg-slate-800 text-black dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
+                      : 'text-black dark:text-white hover:opacity-80'
                   }`}
                 >
                   {ct.label}
@@ -289,7 +289,7 @@ export function ProMarketChart({
               <button
                 type="button"
                 onClick={() => setComparePickerOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-sky-500 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 text-black dark:text-white hover:border-sky-500 transition"
               >
                 <GitCompare className="w-3.5 h-3.5 text-sky-500" />
                 Compare
@@ -318,7 +318,7 @@ export function ProMarketChart({
                       className="w-full flex items-center justify-between px-2 py-1.5 text-start text-xs hover:bg-slate-100 dark:hover:bg-slate-800/80 rounded transition"
                     >
                       <span className="font-mono font-bold text-black dark:text-white">{cand.display}</span>
-                      <span className="text-[11px] text-slate-600 dark:text-slate-400 truncate ms-2">{cand.name}</span>
+                      <span className="text-[11px] text-slate-900 dark:text-slate-100 truncate ms-2">{cand.name}</span>
                     </button>
                   ))}
                 </div>
@@ -331,17 +331,17 @@ export function ProMarketChart({
       {/* Indicator Pills */}
       {!isCompare && (
         <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-          <span className="text-slate-500 dark:text-slate-400 inline-flex items-center gap-1 me-1">
-            <Activity className="w-3.5 h-3.5" /> Indicators:
+          <span className="text-black dark:text-white font-semibold inline-flex items-center gap-1 me-1">
+            <Activity className="w-3.5 h-3.5 text-sky-500" /> Indicators:
           </span>
           {[
-            { label: 'SMA 20', active: showSma20, toggle: () => setShowSma20((v) => !v), color: 'text-amber-600 dark:text-amber-400 border-amber-500/40 bg-amber-500/10' },
-            { label: 'SMA 50', active: showSma50, toggle: () => setShowSma50((v) => !v), color: 'text-violet-600 dark:text-violet-400 border-violet-500/40 bg-violet-500/10' },
-            { label: 'EMA 20', active: showEma20, toggle: () => setShowEma20((v) => !v), color: 'text-sky-700 dark:text-sky-300 border-sky-500/40 bg-sky-500/10' },
-            { label: 'Bollinger (20)', active: showBollinger, toggle: () => setShowBollinger((v) => !v), color: 'text-indigo-700 dark:text-indigo-300 border-indigo-500/40 bg-indigo-500/10' },
-            { label: 'Volume', active: showVolume, toggle: () => setShowVolume((v) => !v), color: 'text-emerald-700 dark:text-emerald-300 border-emerald-500/40 bg-emerald-500/10' },
-            { label: 'RSI (14)', active: showRsi, toggle: () => setShowRsi((v) => !v), color: 'text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/40 bg-fuchsia-500/10' },
-            { label: 'MACD', active: showMacd, toggle: () => setShowMacd((v) => !v), color: 'text-cyan-700 dark:text-cyan-300 border-cyan-500/40 bg-cyan-500/10' },
+            { label: 'SMA 20', active: showSma20, toggle: () => setShowSma20((v) => !v), color: 'text-amber-700 dark:text-amber-300 border-amber-500/50 bg-amber-500/15' },
+            { label: 'SMA 50', active: showSma50, toggle: () => setShowSma50((v) => !v), color: 'text-violet-700 dark:text-violet-300 border-violet-500/50 bg-violet-500/15' },
+            { label: 'EMA 20', active: showEma20, toggle: () => setShowEma20((v) => !v), color: 'text-sky-800 dark:text-sky-300 border-sky-500/50 bg-sky-500/15' },
+            { label: 'Bollinger (20)', active: showBollinger, toggle: () => setShowBollinger((v) => !v), color: 'text-indigo-800 dark:text-indigo-300 border-indigo-500/50 bg-indigo-500/15' },
+            { label: 'Volume', active: showVolume, toggle: () => setShowVolume((v) => !v), color: 'text-emerald-800 dark:text-emerald-300 border-emerald-500/50 bg-emerald-500/15' },
+            { label: 'RSI (14)', active: showRsi, toggle: () => setShowRsi((v) => !v), color: 'text-fuchsia-800 dark:text-fuchsia-300 border-fuchsia-500/50 bg-fuchsia-500/15' },
+            { label: 'MACD', active: showMacd, toggle: () => setShowMacd((v) => !v), color: 'text-cyan-800 dark:text-cyan-300 border-cyan-500/50 bg-cyan-500/15' },
           ].map((ind) => (
             <button
               key={ind.label}
@@ -350,7 +350,7 @@ export function ProMarketChart({
               className={`px-2 py-0.5 rounded-md border transition ${
                 ind.active
                   ? `${ind.color} font-bold`
-                  : 'border-slate-300/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
+                  : 'border-slate-300 dark:border-slate-700 text-black dark:text-white hover:border-sky-500'
               }`}
             >
               {ind.label}
@@ -375,20 +375,20 @@ export function ProMarketChart({
               </>
             ) : (
               <>
-                <span className="text-slate-600 dark:text-slate-400">
+                <span className="text-black dark:text-white">
                   O <strong className="text-black dark:text-white">{formatPrice(activeBar[1], asset.assetClass, asset.currency)}</strong>
                 </span>
-                <span className="text-slate-600 dark:text-slate-400">
+                <span className="text-black dark:text-white">
                   H <strong className="text-emerald-700 dark:text-emerald-400">{formatPrice(activeBar[2], asset.assetClass, asset.currency)}</strong>
                 </span>
-                <span className="text-slate-600 dark:text-slate-400">
+                <span className="text-black dark:text-white">
                   L <strong className="text-rose-700 dark:text-rose-400">{formatPrice(activeBar[3], asset.assetClass, asset.currency)}</strong>
                 </span>
-                <span className="text-slate-600 dark:text-slate-400">
+                <span className="text-black dark:text-white">
                   C <strong className="text-black dark:text-white">{formatPrice(activeBar[4], asset.assetClass, asset.currency)}</strong>
                 </span>
                 {activeBar[5] > 0 && (
-                  <span className="text-slate-600 dark:text-slate-400">
+                  <span className="text-black dark:text-white">
                     Vol <strong className="text-black dark:text-white">{formatCompact(activeBar[5])}</strong>
                   </span>
                 )}
@@ -443,7 +443,7 @@ export function ProMarketChart({
                   fontSize="10"
                   fontFamily="ui-monospace, monospace"
                   fill="currentColor"
-                  className="text-slate-600 dark:text-slate-400"
+                  className="text-black dark:text-white"
                 >
                   {isCompare ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}%` : formatPrice(val, asset.assetClass, asset.currency)}
                 </text>
@@ -587,7 +587,7 @@ export function ProMarketChart({
                 fontSize="10"
                 fontFamily="ui-monospace, monospace"
                 fill="currentColor"
-                className="text-slate-600 dark:text-slate-400"
+                className="text-black dark:text-white"
               >
                 {lbl}
               </text>
@@ -631,7 +631,7 @@ export function ProMarketChart({
         {/* Optional RSI(14) Sub-Pane */}
         {!isCompare && showRsi && (
           <div className="mt-2 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-slate-400 mb-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-black dark:text-white mb-1">
               <span className="inline-flex items-center gap-1">
                 <TrendingUp className="w-3 h-3 text-fuchsia-500" /> RSI (14) — Overbought 70 / Oversold 30
               </span>
@@ -663,8 +663,8 @@ export function ProMarketChart({
                 stroke="#D946EF"
                 strokeWidth="1.6"
               />
-              <text x={W - PAD_R + 6} y={24} fontSize="9" fontFamily="ui-monospace" fill="currentColor" className="text-slate-500">70</text>
-              <text x={W - PAD_R + 6} y={52} fontSize="9" fontFamily="ui-monospace" fill="currentColor" className="text-slate-500">30</text>
+              <text x={W - PAD_R + 6} y={24} fontSize="9" fontFamily="ui-monospace" fill="currentColor" className="text-black dark:text-white">70</text>
+              <text x={W - PAD_R + 6} y={52} fontSize="9" fontFamily="ui-monospace" fill="currentColor" className="text-black dark:text-white">30</text>
             </svg>
           </div>
         )}
@@ -672,7 +672,7 @@ export function ProMarketChart({
         {/* Optional MACD(12,26,9) Sub-Pane */}
         {!isCompare && showMacd && (
           <div className="mt-2 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-slate-400 mb-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-black dark:text-white mb-1">
               <span className="inline-flex items-center gap-1">
                 <BarChart2 className="w-3 h-3 text-cyan-500" /> MACD (12, 26, 9)
               </span>
@@ -730,7 +730,7 @@ export function ProMarketChart({
       </div>
 
       {/* Legend Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-black dark:text-white">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
             <LineChart className="w-3.5 h-3.5 text-sky-500" />

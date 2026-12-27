@@ -76,7 +76,7 @@ export function RangeSliderBar({ low, high, current, lowLabel, highLabel, title 
   return (
     <div className="space-y-1.5 w-full">
       {title && (
-        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+        <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-black dark:text-white">
           {title}
         </div>
       )}
@@ -90,7 +90,7 @@ export function RangeSliderBar({ low, high, current, lowLabel, highLabel, title 
           style={{ left: `${pct}%` }}
         />
       </div>
-      <div className="flex items-center justify-between text-[11px] font-mono text-slate-700 dark:text-slate-300">
+      <div className="flex items-center justify-between text-[11px] font-mono font-medium text-black dark:text-white">
         <span>{lowLabel}</span>
         <span>{highLabel}</span>
       </div>
