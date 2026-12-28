@@ -5,8 +5,16 @@
     <link>https://kronvex.org/blog/</link>
     <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 23:12:53 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:26:11 GMT</lastBuildDate>
     <atom:link href="https://kronvex.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mojo Explained: Uniting Python Syntax With GPU Speed</title>
+      <link>https://kronvex.org/blog/mojo-explained-python-ergonomics-gpu-speed/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/mojo-explained-python-ergonomics-gpu-speed/</guid>
+      <pubDate>Mon, 28 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Programming Languages</category>
+      <description>An objective look at Mojo’s compiler architecture: MLIR lowering, SIMD vector types, ownership semantics, Python interoperability, and real adoption trade-offs.</description>
+    </item>
     <item>
       <title>Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI &amp; API</title>
       <link>https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge/</link>

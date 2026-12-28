@@ -1,6 +1,10 @@
 # KRONVEX
 
-> Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems. 100% static, privacy-first, local-execution platform hosted on GitHub Pages.
+> Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems. 100% static, privacy-first, local-execution parent platform hosted on GitHub Pages.
+
+## Flagship Commercial Product
+
+- **Dashboard Options v3** (`dashboardoptions.com` — domain reserved, built complete locally, pending cloud deployment; built by KRONVEX): Flagship 32-module institutional options & quantitative intelligence SaaS terminal engineered in Rust 1.90 + Go 1.26 + React 19 — unifying real-time US & Crypto Options Dealer GEX/Greeks, interactive 3D GEX & IV surfaces, 0DTE Straddle Lab, Middle East & Strait of Hormuz geopolitical contagion mapping, zero-LLM-cost deterministic AI (**Mr. Shark**), and Code-Mode MCP (`-98.6%` tokens) in 6 languages including Arabic RTL.
 
 ## Core Pages
 

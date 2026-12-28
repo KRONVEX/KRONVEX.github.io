@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-27T23:12:53.773Z",
+  "generatedAt": "2026-12-28T19:26:11.130Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
@@ -14,6 +14,8 @@
     "founderGithub": "https://github.com/khalid-naami",
     "founderLinkedin": "https://www.linkedin.com/in/khalid-naami/",
     "founderSite": "https://khalidnaami.com",
+    "flagshipProductName": "Dashboard Options v3",
+    "flagshipProductUrl": "https://dashboardoptions.com",
     "contactEmail": "research@kronvex.org",
     "founderEmail": "research@khalidnaami.com",
     "twitterUrl": "https://x.com/khalidnaami0"
@@ -38,13 +40,13 @@
       "id": "pillar-intel",
       "code": "02",
       "title": "Market Intelligence",
-      "subtitle": "Quant Pipelines · Macro Signals · Risk",
-      "description": "Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.",
+      "subtitle": "Dashboard Options v3 · Dealer GEX · Macro & Geo Risk",
+      "description": "Flagship institutional derivatives intelligence led by Dashboard Options v3 — 32 live Rust & Go modules unifying Dealer GEX/Greeks, 3D IV/GEX surfaces, Crypto Options, Middle East geopolitics, and macro liquidity.",
       "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "WebSockets"
+        "Rust",
+        "Go",
+        "TypeScript",
+        "PostgreSQL / TimescaleDB"
       ],
       "accent": "emerald",
       "route": "/markets"
@@ -1456,6 +1458,30 @@
     }
   ],
   "blog": [
+    {
+      "slug": "mojo-explained-python-ergonomics-gpu-speed",
+      "issueNumber": 9,
+      "title": "Mojo Explained: Uniting Python Syntax With GPU Speed",
+      "subtitle": "Can an MLIR-native language close the historical divide between research Python and production C++/CUDA kernels?",
+      "excerpt": "An objective look at Mojo’s compiler architecture: MLIR lowering, SIMD vector types, ownership semantics, Python interoperability, and real adoption trade-offs.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-28",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Mojo",
+        "MLIR",
+        "GPU Kernels",
+        "SIMD",
+        "Languages"
+      ],
+      "url": "https://kronvex.org/blog/mojo-explained-python-ergonomics-gpu-speed"
+    },
     {
       "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
       "issueNumber": 8,

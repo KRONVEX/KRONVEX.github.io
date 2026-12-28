@@ -25,8 +25,28 @@ const SYNC_DATE = liveGithub.syncedAt.slice(0, 10);
 
 const CASE_STUDIES: CaseStudy[] = [
   {
+    id: 'dashboard-options-v3',
+    code: 'CASE 01 · FLAGSHIP PRODUCT',
+    category: 'Market Intel',
+    title: 'Dashboard Options v3 — Institutional Quant & Options Terminal',
+    subtitle: 'KRONVEX Flagship Commercial SaaS · 32 Live Modules · Rust + Go · Domain Reserved (dashboardoptions.com)',
+    challenge:
+      'Institutional options terminals cost $24,000+/year per seat while retail tools lack real-time dealer Gamma/Vanna/Charm modeling, 3D volatility surfaces, MENA geopolitical contagion mapping, and hallucination-free AI.',
+    architecture:
+      'Engineered from the ground up with a Rust 1.90 + Rayon quant core (<5ms CRR/BAW American pricing, 16 Greeks, 3D GEX/IV surfaces), Go 1.26 SaaS control plane (TimescaleDB, Redis, SSE/WS, CBOE/Deribit/Binance/FRED/CFTC feeds), React 19 + TypeScript 6-language RTL frontend, zero-LLM-cost deterministic Mr. Shark AI (16 native embeds, 9 desks), and Code-Mode MCP (-98.6% tokens). Built 32/32 complete locally; preparing for production cloud launch.',
+    metrics: [
+      { label: 'Quant Modules Built (Rust + Go)', value: '32 / 32 Complete' },
+      { label: 'Mr. Shark AI External LLM Cost', value: '$0 · 0 Hallucinations' },
+      { label: 'Code-Mode MCP Overhead Cut', value: '-98.6% (~580 tok)' },
+      { label: 'Languages & Launch Status', value: '6 Langs (AR RTL) · Cloud Ready' },
+    ],
+    stack: ['Rust 1.90', 'Go 1.26', 'React 19', 'TypeScript', 'TimescaleDB', 'Code-Mode MCP'],
+    liveRoute: '/contact',
+    liveLabel: 'Request Demo · Cloud Launch Pending',
+  },
+  {
     id: 'kronvex-platform',
-    code: 'CASE 01',
+    code: 'CASE 02',
     category: 'Systems',
     title: 'KRONVEX Global Edge Platform (kronvex.org)',
     subtitle: 'Zero-Server Engineering Portal · 100/100 Lighthouse & 98/100 Technical SEO/AEO',
@@ -46,7 +66,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'local-webgpu-studio',
-    code: 'CASE 02',
+    code: 'CASE 03',
     category: 'AI Core',
     title: 'In-Browser Local WebGPU & WASM AI Chat Studio',
     subtitle: 'Privacy-Preserving Neural Inference Running 100% on Visitor Hardware',
@@ -65,7 +85,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'top21-research-radar',
-    code: 'CASE 03',
+    code: 'CASE 04',
     category: 'Market Intel',
     title: 'Automated Top 21 Global Research & Open-Source Radar',
     subtitle: 'Zero-Backend Intelligence Pipeline Synced Every 6 Hours',
@@ -84,7 +104,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'agent-skills-bundler',
-    code: 'CASE 04',
+    code: 'CASE 05',
     category: 'AI Core',
     title: 'Modular AI Agent Skills Marketplace & .ZIP Composer',
     subtitle: 'Portable SKILL.md Workflows for Antigravity, Claude Code, Cursor & Gemini CLI',
@@ -103,7 +123,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'kronvex-mcp-gateway',
-    code: 'CASE 05',
+    code: 'CASE 06',
     category: 'AI Core',
     title: 'Official KRONVEX Code-Mode MCP Gateway (mcp.kronvex.org)',
     subtitle: 'Dual-Transport AI Agent Server · 98.4% Token Reduction & 100/100 Security Audit',
@@ -122,7 +142,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'kronvex-official-cli',
-    code: 'CASE 06',
+    code: 'CASE 07',
     category: 'Systems',
     title: 'KRONVEX Official Terminal CLI (kronvex / kvx)',
     subtitle: 'Zero-Dependency Agent-Native CLI · Branded REPL, --json, stream-json & Live MCP Client',
@@ -141,7 +161,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'kronvex-public-rest-api',
-    code: 'CASE 07',
+    code: 'CASE 08',
     category: 'Systems',
     title: 'KRONVEX Unified REST API v1 & OpenAPI 3.1 (api.kronvex.org)',
     subtitle: 'Three Unified Edge Surfaces (REST /v1 + OpenAPI 3.1 + MCP) · Tier-1 JSON & Batch Runner',
@@ -219,12 +239,23 @@ export function WorkPage() {
                   </h2>
                   <p className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">{cs.subtitle}</p>
                 </div>
-                <Link
-                  to={cs.liveRoute}
-                  className="px-5 py-2.5 rounded-full bg-slate-950 dark:bg-emerald-400 text-white dark:text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-2 hover:opacity-90 transition shrink-0"
-                >
-                  {cs.liveLabel} <ExternalLink className="w-3.5 h-3.5" />
-                </Link>
+                {cs.liveRoute.startsWith('http') ? (
+                  <a
+                    href={cs.liveRoute}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-slate-950 dark:bg-emerald-400 text-white dark:text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-2 hover:opacity-90 transition shrink-0"
+                  >
+                    {cs.liveLabel} <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    to={cs.liveRoute}
+                    className="px-5 py-2.5 rounded-full bg-slate-950 dark:bg-emerald-400 text-white dark:text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-2 hover:opacity-90 transition shrink-0"
+                  >
+                    {cs.liveLabel} <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

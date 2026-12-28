@@ -560,6 +560,60 @@ export function HomePage({ hardware, onOpenTerminal }: HomePageProps) {
         </div>
       </section>
 
+      {/* Flagship Commercial Product — Dashboard Options v3 (Built by KRONVEX) */}
+      <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+        <ScrollReveal>
+          <div className="pt-12 border-t border-slate-300/80 dark:border-slate-700/80 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 font-bold">
+                <Flame className="w-4 h-4 shrink-0" /> FLAGSHIP COMMERCIAL PRODUCT · BUILT BY KRONVEX
+              </div>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-black dark:text-white tracking-tight leading-tight">
+                Dashboard Options v3 — Institutional Options Intelligence &amp; Sovereign Quant AI
+              </h2>
+              <p className="text-base text-slate-900 dark:text-white leading-relaxed max-w-2xl">
+                Our flagship commercial SaaS terminal engineered on <strong>Rust 1.90 + Go 1.26 + React 19</strong> —
+                unifying 32 live quantitative modules across US &amp; Crypto Options (Dealer GEX, 3D GEX/IV surfaces,
+                0DTE Straddle Lab), Middle East &amp; Strait of Hormuz geopolitical contagion, zero-LLM-cost{' '}
+                <strong>Mr. Shark AI</strong>, and Code-Mode MCP (<code>-98.6%</code> tokens) in 6 languages including
+                Arabic RTL. Built 32/32 complete locally and preparing for global cloud launch.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  to="/work"
+                  className="px-6 py-3 rounded-full bg-slate-950 dark:bg-emerald-400 text-white dark:text-slate-950 font-bold text-sm inline-flex items-center gap-2 hover:opacity-90 transition"
+                >
+                  Inspect Architecture Case Study <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </Link>
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
+                  <span>dashboardoptions.com · Domain Reserved · Cloud Launch Pending</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 lg:border-s border-slate-300/80 dark:border-slate-700/80 lg:ps-10 grid grid-cols-2 gap-x-6 gap-y-6 font-mono">
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">32 / 32</div>
+                <div className="text-xs text-slate-800 dark:text-slate-200">Live Quant Modules (Rust + Go)</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400">$0 LLM</div>
+                <div className="text-xs text-slate-800 dark:text-slate-200">Mr. Shark Deterministic AI</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400">-98.6%</div>
+                <div className="text-xs text-slate-800 dark:text-slate-200">MCP Token Overhead (~580 tok)</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">6 Langs</div>
+                <div className="text-xs text-slate-800 dark:text-slate-200">EN · AR (RTL) · FR · ES · DE · ZH</div>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* Open Architectural Trust & Enterprise Closing Band */}
       <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="pt-12 border-t border-slate-300/80 dark:border-slate-700/80 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">

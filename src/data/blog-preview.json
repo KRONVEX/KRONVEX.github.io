@@ -1,12 +1,24 @@
 {
-  "asOfDate": "2026-12-27",
+  "asOfDate": "2026-12-28",
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 8,
-    "upcomingCount": 16,
-    "nextPublishDate": "2026-12-28"
+    "publishedCount": 9,
+    "upcomingCount": 15,
+    "nextPublishDate": "2026-12-29"
   },
   "posts": [
+    {
+      "slug": "mojo-explained-python-ergonomics-gpu-speed",
+      "issueNumber": 9,
+      "title": "Mojo Explained: Uniting Python Syntax With GPU Speed",
+      "excerpt": "An objective look at Mojo’s compiler architecture: MLIR lowering, SIMD vector types, ownership semantics, Python interoperability, and real adoption trade-offs.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-28",
+      "readingMinutes": 7,
+      "diagramType": "mojo-stack",
+      "coverAlt": "Translucent sapphire and smoked-glass geometric polyhedra suspended over fine silver architectural hairlines"
+    },
     {
       "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
       "issueNumber": 8,

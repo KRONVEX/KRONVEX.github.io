@@ -1,16 +1,107 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-27T23:12:53.773Z",
-  "asOfDate": "2026-12-27",
-  "count": 8,
+  "generatedAt": "2026-12-28T19:26:11.130Z",
+  "asOfDate": "2026-12-28",
+  "count": 9,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 8,
-    "upcomingCount": 16,
-    "nextPublishDate": "2026-12-28"
+    "publishedCount": 9,
+    "upcomingCount": 15,
+    "nextPublishDate": "2026-12-29"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "mojo-explained-python-ergonomics-gpu-speed",
+      "issueNumber": 9,
+      "title": "Mojo Explained: Uniting Python Syntax With GPU Speed",
+      "subtitle": "Can an MLIR-native language close the historical divide between research Python and production C++/CUDA kernels?",
+      "excerpt": "An objective look at Mojo’s compiler architecture: MLIR lowering, SIMD vector types, ownership semantics, Python interoperability, and real adoption trade-offs.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-28",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Translucent sapphire and smoked-glass geometric polyhedra suspended over fine silver architectural hairlines",
+      "diagramType": "mojo-stack",
+      "diagramCaption": "Mojo compiles high-level Pythonic syntax directly through MLIR onto CPUs, GPUs, and AI accelerators.",
+      "tags": [
+        "Mojo",
+        "MLIR",
+        "GPU Kernels",
+        "SIMD",
+        "Languages"
+      ],
+      "tldr": [
+        "AI engineering currently suffers from the two-language problem: prototypes live in Python while production kernels require C++, CUDA, or Triton.",
+        "Mojo builds directly on LLVM’s MLIR infrastructure, letting engineers write SIMD-vectorized, memory-owned kernels using Python-familiar syntax.",
+        "Ecosystem maturity and licensing openness remain the primary evaluation factors compared to established Rust/C++/Triton toolchains."
+      ],
+      "metrics": [
+        {
+          "label": "Compiler IR",
+          "value": "MLIR / LLVM"
+        },
+        {
+          "label": "Vectorization",
+          "value": "First-Class SIMD"
+        },
+        {
+          "label": "Memory Model",
+          "value": "Ownership / Borrow"
+        },
+        {
+          "label": "Target Hardware",
+          "value": "CPU + Multi-GPU"
+        }
+      ],
+      "sections": [
+        {
+          "id": "the-two-language-wall",
+          "heading": "Why AI Teams Hit the Two-Language Wall",
+          "paragraphs": [
+            "Every time a research team invents a novel attention pattern or custom quantization layout in PyTorch, performance stalls until a systems engineer rewrites the kernel in C++ and CUDA. Debugging across that boundary—Python stack traces above, opaque GPU warp bugs below—slows iteration dramatically.",
+            "Mojo tackles that boundary head-on by making hardware primitives like SIMD widths, compile-time parameters, and value ownership native parts of a Python-family syntax."
+          ]
+        },
+        {
+          "id": "simd-and-mlir",
+          "heading": "Compile-Time Parameterization and SIMD Ergonomics",
+          "paragraphs": [
+            "Because Mojo lowers directly to MLIR (Multi-Level Intermediate Representation), the compiler can fuse elementwise operations, tile matrix loops for L1/L2 cache lines, and target both x86/ARM vector units and GPUs without vendor-locked CUDA syntax."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "dot_simd.mojo",
+            "snippet": "fn dot_product[width: Int](a: UnsafePointer[Float32], b: UnsafePointer[Float32], n: Int) -> Float32:\n    var acc = SIMD[DType.float32, width](0.0)\n    var i = 0\n    while i + width <= n:\n        acc += a.load[width=width](i) * b.load[width=width](i)\n        i += width\n    return acc.reduce_add()"
+          }
+        },
+        {
+          "id": "pragmatic-verdict",
+          "heading": "A Pragmatic Adoption Lens",
+          "paragraphs": [
+            "For teams writing custom inference kernels across heterogeneous GPU fleets, Mojo’s MLIR foundation is genuinely compelling. At the same time, standard application backends and open-source libraries still benefit from the battle-tested package ecosystems of Python, Rust, and C++.",
+            "Watching how Mojo’s open-source compiler ecosystem matures over the next 24 months is well worth every AI systems architect’s attention."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Read: Python 3.15 & Free-Threaded AI",
+          "href": "/blog/python-315-free-threaded-ai-era"
+        },
+        {
+          "label": "Read: Physics of Silicon & AI Compute",
+          "href": "/blog/physics-of-silicon-and-ai-compute"
+        }
+      ],
+      "url": "https://kronvex.org/blog/mojo-explained-python-ergonomics-gpu-speed"
+    },
     {
       "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
       "issueNumber": 8,
