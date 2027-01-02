@@ -1,12 +1,13 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-28T19:26:11.130Z",
+  "generatedAt": "2027-01-02T15:19:54.342Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
     "handle": "KRONVEX",
     "tagline": "Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.",
     "githubUrl": "https://github.com/KRONVEX",
+    "huggingfaceUrl": "https://huggingface.co/Kronvex",
     "linkedinUrl": "https://www.linkedin.com/company/kronvex-org/",
     "orgProfileRepoUrl": "https://github.com/KRONVEX/.github",
     "founderName": "Khalid Naami",
@@ -1458,6 +1459,128 @@
     }
   ],
   "blog": [
+    {
+      "slug": "hybrid-rag-knowledge-graphs-sqlite-fts5",
+      "issueNumber": 14,
+      "title": "Hybrid RAG & Knowledge Graphs: BM25, Vectors & SQLite",
+      "subtitle": "Why combining lexical FTS5 search, semantic vectors, and graph PageRank inside a single SQLite WAL file beats naive embeddings.",
+      "excerpt": "Deep dive into Reciprocal Rank Fusion (RRF), SQLite WAL + FTS5, PageRank symbol graphs, and why naive vector-only RAG misses exact code identifiers.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2027-01-02",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "RAG",
+        "SQLite",
+        "FTS5",
+        "Knowledge Graph",
+        "PageRank",
+        "Technology"
+      ],
+      "url": "https://kronvex.org/blog/hybrid-rag-knowledge-graphs-sqlite-fts5"
+    },
+    {
+      "slug": "go-golang-at-cloud-scale-goroutines",
+      "issueNumber": 13,
+      "title": "Go (Golang) at Cloud Scale: Goroutines & Backends",
+      "subtitle": "Why radical language simplicity, M:N goroutine scheduling, and static single binaries made Go the backbone of cloud infrastructure.",
+      "excerpt": "Examine Go’s GMP scheduler, CSP channels, sub-millisecond GC, and why Kubernetes, Docker, and cloud gateways rely on Go for predictable throughput.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2027-01-01",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Go",
+        "Golang",
+        "Concurrency",
+        "Cloud Native",
+        "Languages"
+      ],
+      "url": "https://kronvex.org/blog/go-golang-at-cloud-scale-goroutines"
+    },
+    {
+      "slug": "seven-golden-production-templates-kronvex",
+      "issueNumber": 12,
+      "title": "7 Golden Templates: SaaS, Web, Rust, Mobile, Cloud & AI",
+      "subtitle": "Why we open-sourced seven opinionated, CI-verified production starters sharing one security and accessibility standard.",
+      "excerpt": "Inside KRONVEX’s 7 Apache-2.0 Templates: Next.js 16 SaaS, Astro 5 Web, Tauri v2 Desktop, Expo 53 Mobile, Hono 4 Cloud, Agentic RAG AI & UI kit.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-31",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "Golden Templates",
+        "Next.js 16",
+        "Astro 5",
+        "Tauri v2",
+        "Expo",
+        "Open Source"
+      ],
+      "url": "https://kronvex.org/blog/seven-golden-production-templates-kronvex"
+    },
+    {
+      "slug": "information-theory-shannon-entropy-ai-context",
+      "issueNumber": 11,
+      "title": "Information Theory for AI: Shannon Entropy & Context",
+      "subtitle": "Applying Claude Shannon’s 1948 entropy math to compress bloated agent logs, detect leaked secrets, and stabilize KV prompt caches.",
+      "excerpt": "How Shannon entropy H(X) powers modern AI engineering: separating high-value signal from repetitive terminal noise, lossless hash recall, and secret detection.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-30",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Information Theory",
+        "Shannon Entropy",
+        "Token Optimization",
+        "KV Cache",
+        "Science"
+      ],
+      "url": "https://kronvex.org/blog/information-theory-shannon-entropy-ai-context"
+    },
+    {
+      "slug": "inside-model-context-protocol-mcp-agents",
+      "issueNumber": 10,
+      "title": "Inside Model Context Protocol (MCP): Safe AI Agents",
+      "subtitle": "How JSON-RPC 2.0 transports, capability discovery, and strict trust boundaries turn language models into auditable software operators.",
+      "excerpt": "A complete guide to the Model Context Protocol (MCP): stdio vs Streamable HTTP transports, read-only annotations, origin guards & poisoning defense.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-29",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Agent Infrastructure",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "MCP",
+        "AI Agents",
+        "JSON-RPC",
+        "Security",
+        "Technology"
+      ],
+      "url": "https://kronvex.org/blog/inside-model-context-protocol-mcp-agents"
+    },
     {
       "slug": "mojo-explained-python-ergonomics-gpu-speed",
       "issueNumber": 9,

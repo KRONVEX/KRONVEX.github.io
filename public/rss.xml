@@ -5,8 +5,48 @@
     <link>https://kronvex.org/blog/</link>
     <description>Parent-company engineering dispatches from KRONVEX covering open-source systems, programming languages, local-first AI, cybersecurity, and compute science.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 19:26:11 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:19:54 GMT</lastBuildDate>
     <atom:link href="https://kronvex.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hybrid RAG &amp; Knowledge Graphs: BM25, Vectors &amp; SQLite</title>
+      <link>https://kronvex.org/blog/hybrid-rag-knowledge-graphs-sqlite-fts5/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/hybrid-rag-knowledge-graphs-sqlite-fts5/</guid>
+      <pubDate>Sat, 02 Jan 2027 10:00:00 GMT</pubDate>
+      <category>Technology &amp; AI</category>
+      <description>Deep dive into Reciprocal Rank Fusion (RRF), SQLite WAL + FTS5, PageRank symbol graphs, and why naive vector-only RAG misses exact code identifiers.</description>
+    </item>
+    <item>
+      <title>Go (Golang) at Cloud Scale: Goroutines &amp; Backends</title>
+      <link>https://kronvex.org/blog/go-golang-at-cloud-scale-goroutines/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/go-golang-at-cloud-scale-goroutines/</guid>
+      <pubDate>Fri, 01 Jan 2027 10:00:00 GMT</pubDate>
+      <category>Programming Languages</category>
+      <description>Examine Go’s GMP scheduler, CSP channels, sub-millisecond GC, and why Kubernetes, Docker, and cloud gateways rely on Go for predictable throughput.</description>
+    </item>
+    <item>
+      <title>7 Golden Templates: SaaS, Web, Rust, Mobile, Cloud &amp; AI</title>
+      <link>https://kronvex.org/blog/seven-golden-production-templates-kronvex/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/seven-golden-production-templates-kronvex/</guid>
+      <pubDate>Thu, 31 Dec 2026 10:00:00 GMT</pubDate>
+      <category>KRONVEX Projects</category>
+      <description>Inside KRONVEX’s 7 Apache-2.0 Templates: Next.js 16 SaaS, Astro 5 Web, Tauri v2 Desktop, Expo 53 Mobile, Hono 4 Cloud, Agentic RAG AI &amp; UI kit.</description>
+    </item>
+    <item>
+      <title>Information Theory for AI: Shannon Entropy &amp; Context</title>
+      <link>https://kronvex.org/blog/information-theory-shannon-entropy-ai-context/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/information-theory-shannon-entropy-ai-context/</guid>
+      <pubDate>Wed, 30 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Science &amp; Math</category>
+      <description>How Shannon entropy H(X) powers modern AI engineering: separating high-value signal from repetitive terminal noise, lossless hash recall, and secret detection.</description>
+    </item>
+    <item>
+      <title>Inside Model Context Protocol (MCP): Safe AI Agents</title>
+      <link>https://kronvex.org/blog/inside-model-context-protocol-mcp-agents/</link>
+      <guid isPermaLink="true">https://kronvex.org/blog/inside-model-context-protocol-mcp-agents/</guid>
+      <pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Technology &amp; AI</category>
+      <description>A complete guide to the Model Context Protocol (MCP): stdio vs Streamable HTTP transports, read-only annotations, origin guards &amp; poisoning defense.</description>
+    </item>
     <item>
       <title>Mojo Explained: Uniting Python Syntax With GPU Speed</title>
       <link>https://kronvex.org/blog/mojo-explained-python-ergonomics-gpu-speed/</link>

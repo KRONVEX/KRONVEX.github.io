@@ -13,6 +13,7 @@ export const ORG_META = {
   handle: 'KRONVEX',
   tagline: 'Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.',
   githubUrl: 'https://github.com/KRONVEX',
+  huggingfaceUrl: 'https://huggingface.co/Kronvex',
   linkedinUrl: 'https://www.linkedin.com/company/kronvex-org/',
   orgProfileRepoUrl: 'https://github.com/KRONVEX/.github',
   founderName: 'Khalid Naami',

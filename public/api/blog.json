@@ -1,16 +1,454 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-28T19:26:11.130Z",
-  "asOfDate": "2026-12-28",
-  "count": 9,
+  "generatedAt": "2027-01-02T15:19:54.342Z",
+  "asOfDate": "2027-01-02",
+  "count": 14,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 9,
-    "upcomingCount": 15,
-    "nextPublishDate": "2026-12-29"
+    "publishedCount": 14,
+    "upcomingCount": 10,
+    "nextPublishDate": "2027-01-03"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "hybrid-rag-knowledge-graphs-sqlite-fts5",
+      "issueNumber": 14,
+      "title": "Hybrid RAG & Knowledge Graphs: BM25, Vectors & SQLite",
+      "subtitle": "Why combining lexical FTS5 search, semantic vectors, and graph PageRank inside a single SQLite WAL file beats naive embeddings.",
+      "excerpt": "Deep dive into Reciprocal Rank Fusion (RRF), SQLite WAL + FTS5, PageRank symbol graphs, and why naive vector-only RAG misses exact code identifiers.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2027-01-02",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Optical glass neural lens refracting luminous cyan beams over dark carbon symbolizing hybrid retrieval",
+      "diagramType": "hybrid-rag",
+      "diagramCaption": "Reciprocal Rank Fusion merges exact BM25 matches, vector similarity, and graph centrality without tuning brittle weights.",
+      "tags": [
+        "RAG",
+        "SQLite",
+        "FTS5",
+        "Knowledge Graph",
+        "PageRank",
+        "Technology"
+      ],
+      "tldr": [
+        "Pure vector embeddings routinely fail on exact error codes, CVE numbers, function names, and domain acronyms.",
+        "Combining BM25 lexical search (SQLite FTS5) with semantic retrieval and code-graph PageRank via Reciprocal Rank Fusion fixes both recall and precision.",
+        "SynapseGraph runs the entire codebase, architecture, and episodic memory graph out of one portable SQLite WAL database with zero external servers."
+      ],
+      "metrics": [
+        {
+          "label": "Fusion Formula",
+          "value": "1 / (60 + rank)"
+        },
+        {
+          "label": "Storage Engine",
+          "value": "SQLite WAL + FTS5"
+        },
+        {
+          "label": "External Vector DB",
+          "value": "None Needed"
+        },
+        {
+          "label": "Query Latency",
+          "value": "< 10 ms Local"
+        }
+      ],
+      "sections": [
+        {
+          "id": "where-naive-vectors-fail",
+          "heading": "Why Naive Vector Search Fails Technical Queries",
+          "paragraphs": [
+            "Ask a vector-only RAG pipeline for \"CVE-2026-111497\" or \"routeRestGet\" and cosine similarity frequently returns vaguely related security prose while missing the exact line where that symbol is defined. Dense embeddings compress meaning into smooth geometry, smoothing away exact identifiers in the process.",
+            "Meanwhile, classic BM25 lexical search nails exact strings but struggles when a user asks conceptually about \"preventing cross-site framing\" while the document says \"Origin CSRF validation.\""
+          ]
+        },
+        {
+          "id": "reciprocal-rank-fusion-math",
+          "heading": "Reciprocal Rank Fusion (RRF) + Graph Blast Radius",
+          "paragraphs": [
+            "Reciprocal Rank Fusion blends multiple ranked lists cleanly without normalizing incompatible score scales: each document receives Σ 1 / (k + rank_i) with k = 60. Documents corroborated by both lexical and semantic retrievers rise decisively to rank 1.",
+            "Adding a lightweight dependency graph in SQLite lets an AI agent trace callers, blast radius, and prior architectural decisions in milliseconds."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "rrf_fusion.py",
+            "snippet": "def reciprocal_rank_fusion(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:\n    scores: dict[str, float] = {}\n    for ranked_list in rankings:\n        for rank, doc_id in enumerate(ranked_list, start=1):\n            scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)\n    return sorted(scores.items(), key=lambda x: x[1], reverse=True)\n\nbm25_hits = [\"mcp_doc\", \"cli_doc\", \"api_doc\"]\nvector_hits = [\"rag_doc\", \"mcp_doc\", \"webgpu_doc\"]\nprint(reciprocal_rank_fusion([bm25_hits, vector_hits]))"
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect SynapseGraph Engine on GitHub",
+          "href": "https://github.com/KRONVEX/synapse-graph",
+          "external": true
+        },
+        {
+          "label": "Inspect kronvex-template-ai (Hybrid RAG)",
+          "href": "https://github.com/KRONVEX/kronvex-template-ai",
+          "external": true
+        }
+      ],
+      "url": "https://kronvex.org/blog/hybrid-rag-knowledge-graphs-sqlite-fts5"
+    },
+    {
+      "slug": "go-golang-at-cloud-scale-goroutines",
+      "issueNumber": 13,
+      "title": "Go (Golang) at Cloud Scale: Goroutines & Backends",
+      "subtitle": "Why radical language simplicity, M:N goroutine scheduling, and static single binaries made Go the backbone of cloud infrastructure.",
+      "excerpt": "Examine Go’s GMP scheduler, CSP channels, sub-millisecond GC, and why Kubernetes, Docker, and cloud gateways rely on Go for predictable throughput.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2027-01-01",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Sculptural translucent sapphire and smoked-glass geometric polyhedra representing Go cloud concurrency",
+      "diagramType": "go-concurrency",
+      "diagramCaption": "Go’s work-stealing GMP scheduler multiplexes hundreds of thousands of 2 KB goroutines onto OS threads.",
+      "tags": [
+        "Go",
+        "Golang",
+        "Concurrency",
+        "Cloud Native",
+        "Languages"
+      ],
+      "tldr": [
+        "Go intentionally omits complex inheritance hierarchies and macros so any engineer can read a production service written five years ago in minutes.",
+        "Goroutines start with ~2 KB stacks and multiplex over OS threads via a work-stealing scheduler with an integrated non-blocking network poller.",
+        "Compiling directly into a single static binary makes Go ideal for minimal distroless Docker images and Kubernetes controllers."
+      ],
+      "metrics": [
+        {
+          "label": "Initial Goroutine Stack",
+          "value": "~2 KB"
+        },
+        {
+          "label": "Typical GC Pause",
+          "value": "< 1 ms"
+        },
+        {
+          "label": "Deployment Artifact",
+          "value": "1 Static Binary"
+        },
+        {
+          "label": "Core Ecosystem",
+          "value": "Docker / K8s"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gmp-scheduler-architecture",
+          "heading": "How Go Handles 100,000 Concurrent Connections Cleanly",
+          "paragraphs": [
+            "Traditional OS threads reserve megabytes of stack memory and require expensive kernel traps on every context switch. Go’s runtime implements an M:N scheduler (G = goroutines, M = OS threads, P = logical processors) that parks goroutines in user space whenever they block on network I/O.",
+            "When a socket becomes readable via epoll, kqueue, or IOCP, the runtime wakes only the waiting goroutine without burning CPU cycles on polling loops."
+          ],
+          "code": {
+            "lang": "go",
+            "filename": "bounded_worker_pool.go",
+            "snippet": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"sync\"\n)\n\nfunc fanOut(ctx context.Context, jobs []string, workers int) {\n    ch := make(chan string)\n    var wg sync.WaitGroup\n    for i := 0; i < workers; i++ {\n        wg.Add(1)\n        go func(id int) {\n            defer wg.Done()\n            for job := range ch {\n                select {\n                case <-ctx.Done():\n                    return\n                default:\n                    fmt.Printf(\"worker=%d processed=%s\\n\", id, job)\n                }\n            }\n        }(i)\n    }\n    for _, j := range jobs {\n        ch <- j\n    }\n    close(ch)\n    wg.Wait()\n}"
+          }
+        },
+        {
+          "id": "go-vs-rust-tradeoff",
+          "heading": "Choosing Between Go and Rust in Practice",
+          "paragraphs": [
+            "Go trades absolute zero-overhead control for fast compilation, ergonomic concurrency, and low cognitive load across large backend teams. When building control planes, API gateways, CLI infrastructure tools, and microservices, Go ships quickly and operates predictably under heavy load.",
+            "When microsecond tail latency, zero GC overhead, or embedding inside browsers via WebAssembly is required, Rust remains the sharper instrument."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect kronvex-template-cloud",
+          "href": "https://github.com/KRONVEX/kronvex-template-cloud",
+          "external": true
+        },
+        {
+          "label": "Read: Rust Beyond the Hype",
+          "href": "/blog/rust-beyond-hype-memory-safety-systems"
+        }
+      ],
+      "url": "https://kronvex.org/blog/go-golang-at-cloud-scale-goroutines"
+    },
+    {
+      "slug": "seven-golden-production-templates-kronvex",
+      "issueNumber": 12,
+      "title": "7 Golden Templates: SaaS, Web, Rust, Mobile, Cloud & AI",
+      "subtitle": "Why we open-sourced seven opinionated, CI-verified production starters sharing one security and accessibility standard.",
+      "excerpt": "Inside KRONVEX’s 7 Apache-2.0 Templates: Next.js 16 SaaS, Astro 5 Web, Tauri v2 Desktop, Expo 53 Mobile, Hono 4 Cloud, Agentic RAG AI & UI kit.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-31",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Precision modular dark titanium blocks aligned in cyan rim lighting symbolizing KRONVEX Golden Templates",
+      "diagramType": "golden-templates",
+      "diagramCaption": "Seven platform-specific GitHub templates share identical TypeScript strictness, security baselines, and CI verification.",
+      "tags": [
+        "Golden Templates",
+        "Next.js 16",
+        "Astro 5",
+        "Tauri v2",
+        "Expo",
+        "Open Source"
+      ],
+      "tldr": [
+        "Most teams waste the first two weeks of every new project re-wiring authentication, strict TypeScript, Dockerfiles, CI gates, and WCAG contrast tokens.",
+        "KRONVEX published 7 Apache-2.0 GitHub Template repositories covering SaaS, Web/GEO, Rust Desktop, Mobile, Multi-Cloud, Agentic AI/RAG, and UI Design Systems.",
+        "Every template supports one-click GitHub generation and ships with automated tests rather than toy hello-world scaffolds."
+      ],
+      "metrics": [
+        {
+          "label": "Template Repos",
+          "value": "7 Starters"
+        },
+        {
+          "label": "UI Components",
+          "value": "47 WAI-ARIA"
+        },
+        {
+          "label": "Cloud Targets",
+          "value": "9 Providers"
+        },
+        {
+          "label": "License",
+          "value": "Apache-2.0"
+        }
+      ],
+      "sections": [
+        {
+          "id": "eliminating-day-zero-drift",
+          "heading": "Solving Day-Zero Architecture Drift",
+          "paragraphs": [
+            "When each new repository starts from a blank folder or an outdated blog tutorial, security headers, accessibility rules, and CI workflows diverge immediately. Our seven Golden Templates encode KRONVEX’s production standards once so any developer can start shipping real domain logic in minutes."
+          ],
+          "bullets": [
+            "kronvex-template-saas: Next.js 16, Better Auth, Drizzle PostgreSQL, multi-billing adapters, MCP endpoint, and 6-language RTL support.",
+            "kronvex-template-web: Astro 5, Tailwind v4, MDX publishing, llms.txt, JSON-LD structured data, and zero-JS static speed.",
+            "kronvex-template-desktop: Tauri v2 Rust core with AES-GCM-256 encrypted local vault and Ed25519 signed auto-updates.",
+            "kronvex-template-mobile: Expo SDK 53, Universal Links, Maestro end-to-end tests, and strict TypeScript navigation.",
+            "kronvex-template-cloud: Hono 4 edge-native API with OpenAPI 3.1 and infrastructure blueprints spanning 9 cloud providers.",
+            "kronvex-template-ai & kronvex-template-ui: Hybrid BM25 + pgvector RRF RAG with 4-layer guardrails, plus 47 WAI-ARIA WCAG 2.2 components."
+          ]
+        },
+        {
+          "id": "generating-from-cli",
+          "heading": "Listing and Cloning Templates Instantly",
+          "paragraphs": [
+            "Every template is indexed inside our official CLI, REST API (/v1/projects?category=Golden+Template), and /apps#github-projects storefront with direct GitHub \"Use this template\" buttons."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "use-golden-template.sh",
+            "snippet": "# List all 7 Golden Templates via KRONVEX CLI v2.1\nnode kronvex.mjs projects templates\n\n# Create a new repository from a template using GitHub CLI\ngh repo create my-new-app --template KRONVEX/kronvex-template-ai --public --clone"
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Browse All 7 Templates in Storefront",
+          "href": "/apps#github-projects"
+        },
+        {
+          "label": "Explore KRONVEX on GitHub",
+          "href": "https://github.com/KRONVEX",
+          "external": true
+        }
+      ],
+      "url": "https://kronvex.org/blog/seven-golden-production-templates-kronvex"
+    },
+    {
+      "slug": "information-theory-shannon-entropy-ai-context",
+      "issueNumber": 11,
+      "title": "Information Theory for AI: Shannon Entropy & Context",
+      "subtitle": "Applying Claude Shannon’s 1948 entropy math to compress bloated agent logs, detect leaked secrets, and stabilize KV prompt caches.",
+      "excerpt": "How Shannon entropy H(X) powers modern AI engineering: separating high-value signal from repetitive terminal noise, lossless hash recall, and secret detection.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-30",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Luminous cyan and violet mathematical lattice and wave interference geometry on obsidian",
+      "diagramType": "shannon-entropy",
+      "diagramCaption": "Structural deduplication boosts context signal density while local content-hash recall prevents data loss.",
+      "tags": [
+        "Information Theory",
+        "Shannon Entropy",
+        "Token Optimization",
+        "KV Cache",
+        "Science"
+      ],
+      "tldr": [
+        "Claude Shannon defined information content as surprise: repetitive build logs and boilerplate JSON carry low entropy yet consume full billed LLM tokens.",
+        "High Shannon entropy (>4.5 bits/character) simultaneously serves as a reliable mathematical detector for cryptographic API keys and leaked tokens.",
+        "ZeroBurn combines structural log compression with local hash-addressed recall (CCR) so agents save tokens without ever guessing omitted lines."
+      ],
+      "metrics": [
+        {
+          "label": "Entropy Formula",
+          "value": "-Σ p log₂ p"
+        },
+        {
+          "label": "Secret Threshold",
+          "value": "> 4.5 bits/ch"
+        },
+        {
+          "label": "ZeroBurn Layers",
+          "value": "6 Layers"
+        },
+        {
+          "label": "Recall Fidelity",
+          "value": "100% Exact"
+        }
+      ],
+      "sections": [
+        {
+          "id": "shannon-entropy-in-code",
+          "heading": "Measuring Surprise in Bytes and Tokens",
+          "paragraphs": [
+            "In 1948, Claude Shannon showed that the theoretical minimum bits required to encode a symbol stream equals H(X) = -Σ p(x) log₂ p(x). A 10,000-line test log where 9,980 lines print identical \"PASS\" banners has extraordinarily low entropy—almost zero new information—yet a raw LLM context window pays full quadratic attention cost on every token.",
+            "Conversely, a randomly generated 32-byte HMAC secret exhibits near-maximal entropy (~5.2+ bits per base64 character), making Shannon entropy a fast, zero-dependency signal for both compression and security scanning."
+          ],
+          "code": {
+            "lang": "javascript",
+            "filename": "shannon-entropy.mjs",
+            "snippet": "export function shannonEntropy(str) {\n  if (!str.length) return 0;\n  const freq = new Map();\n  for (const ch of str) freq.set(ch, (freq.get(ch) || 0) + 1);\n  let h = 0;\n  for (const count of freq.values()) {\n    const p = count / str.length;\n    h -= p * Math.log2(p);\n  }\n  return Number(h.toFixed(3));\n}\n\nconsole.log('Boilerplate:', shannonEntropy('PASS PASS PASS PASS PASS'));\nconsole.log('Secret-like:', shannonEntropy('k9XvQ7mP2zR8nL4wT6bJ1cF5hY3dG0aS'));"
+          }
+        },
+        {
+          "id": "kv-cache-hygiene",
+          "heading": "Protecting the KV Prompt Cache Prefix",
+          "paragraphs": [
+            "Modern LLM inference servers cache key-value (KV) attention tensors for identical prompt prefixes. Injecting dynamic timestamps or shifting tool schemas at the top of a system prompt invalidates the entire prefix cache and forces full recomputation.",
+            "By keeping static instructions immutable at the start of context and compressing noisy tool outputs at the tail—with exact local recall via content hashes—engineering teams cut token burn dramatically while maintaining strict factual accuracy."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect ZeroBurn Token Optimizer",
+          "href": "https://github.com/KRONVEX/zeroburn-token-optimizer",
+          "external": true
+        },
+        {
+          "label": "Browse All 12 Agent Skills",
+          "href": "/skills"
+        }
+      ],
+      "url": "https://kronvex.org/blog/information-theory-shannon-entropy-ai-context"
+    },
+    {
+      "slug": "inside-model-context-protocol-mcp-agents",
+      "issueNumber": 10,
+      "title": "Inside Model Context Protocol (MCP): Safe AI Agents",
+      "subtitle": "How JSON-RPC 2.0 transports, capability discovery, and strict trust boundaries turn language models into auditable software operators.",
+      "excerpt": "A complete guide to the Model Context Protocol (MCP): stdio vs Streamable HTTP transports, read-only annotations, origin guards & poisoning defense.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-29",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Agent Infrastructure",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Optical glass neural lens focusing cyan and emerald light beams on a dark slate architectural plane",
+      "diagramType": "mcp-protocol",
+      "diagramCaption": "MCP standardizes tool discovery and resource reading while enforcing transport-level security invariants.",
+      "tags": [
+        "MCP",
+        "AI Agents",
+        "JSON-RPC",
+        "Security",
+        "Technology"
+      ],
+      "tldr": [
+        "Before MCP, every AI client wrote bespoke connectors for every database, repository, and API—an unsustainable M×N integration matrix.",
+        "Modern MCP runs over local stdio (pure stdout framing) or stateless Streamable HTTP (/mcp), replacing legacy stateful /sse connections.",
+        "Production MCP servers must enforce Origin CSRF checks, read-only annotations, payload limits, and untrusted-data boundaries to stop tool poisoning."
+      ],
+      "metrics": [
+        {
+          "label": "Wire Protocol",
+          "value": "JSON-RPC 2.0"
+        },
+        {
+          "label": "Transports",
+          "value": "Stdio + HTTP"
+        },
+        {
+          "label": "Spec Support",
+          "value": "2025 + 2026"
+        },
+        {
+          "label": "Max Body Guard",
+          "value": "4 MiB Cap"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why-mcp-standardized-agents",
+          "heading": "Solving the M×N Integration Problem",
+          "paragraphs": [
+            "Connecting five AI coding environments to twenty internal services used to require one hundred brittle glue adapters. The Model Context Protocol replaces custom plugins with a single JSON-RPC 2.0 contract exposing three clean primitives: Tools (callable actions), Resources (readable URIs), and Prompts (reusable templates).",
+            "Write one compliant MCP server and it immediately works across Antigravity, Claude Code, Cursor, VS Code, and automated CI agents."
+          ]
+        },
+        {
+          "id": "four-security-non-negotiables",
+          "heading": "Four Security Non-Negotiables for Production MCP",
+          "paragraphs": [
+            "Giving an autonomous agent access to real systems raises the security bar immediately. Any production MCP gateway should enforce four invariants from line one:"
+          ],
+          "bullets": [
+            "Pure Stdio Framing: never emit console.log() debug lines to stdout in a stdio server; route diagnostics strictly to stderr.",
+            "Stateless Streamable HTTP + Origin Checks: validate the HTTP Origin header on /mcp to block browser-based CSRF/DNS-rebinding attacks against localhost servers.",
+            "Explicit Read-Only & Lockdown Modes: expose readOnlyHint annotations and physically omit mutating handlers when running in read-only mode.",
+            "UUID Untrusted-Data Boundaries: isolate external API or file content inside randomized tags so attacker-controlled text cannot hijack tool execution."
+          ],
+          "code": {
+            "lang": "json",
+            "filename": "mcp-client-config.json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"kronvex-remote\": {\n      \"url\": \"https://mcp.kronvex.org/mcp\",\n      \"transport\": \"streamable-http\"\n    }\n  }\n}"
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect KRONVEX Live MCP Gateway",
+          "href": "/mcp"
+        },
+        {
+          "label": "Download NexusMCP Engine Skill",
+          "href": "/skills"
+        }
+      ],
+      "url": "https://kronvex.org/blog/inside-model-context-protocol-mcp-agents"
+    },
     {
       "slug": "mojo-explained-python-ergonomics-gpu-speed",
       "issueNumber": 9,

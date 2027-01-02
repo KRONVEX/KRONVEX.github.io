@@ -1,12 +1,72 @@
 {
-  "asOfDate": "2026-12-28",
+  "asOfDate": "2027-01-02",
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 9,
-    "upcomingCount": 15,
-    "nextPublishDate": "2026-12-29"
+    "publishedCount": 14,
+    "upcomingCount": 10,
+    "nextPublishDate": "2027-01-03"
   },
   "posts": [
+    {
+      "slug": "hybrid-rag-knowledge-graphs-sqlite-fts5",
+      "issueNumber": 14,
+      "title": "Hybrid RAG & Knowledge Graphs: BM25, Vectors & SQLite",
+      "excerpt": "Deep dive into Reciprocal Rank Fusion (RRF), SQLite WAL + FTS5, PageRank symbol graphs, and why naive vector-only RAG misses exact code identifiers.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2027-01-02",
+      "readingMinutes": 8,
+      "diagramType": "hybrid-rag",
+      "coverAlt": "Optical glass neural lens refracting luminous cyan beams over dark carbon symbolizing hybrid retrieval"
+    },
+    {
+      "slug": "go-golang-at-cloud-scale-goroutines",
+      "issueNumber": 13,
+      "title": "Go (Golang) at Cloud Scale: Goroutines & Backends",
+      "excerpt": "Examine Go’s GMP scheduler, CSP channels, sub-millisecond GC, and why Kubernetes, Docker, and cloud gateways rely on Go for predictable throughput.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2027-01-01",
+      "readingMinutes": 7,
+      "diagramType": "go-concurrency",
+      "coverAlt": "Sculptural translucent sapphire and smoked-glass geometric polyhedra representing Go cloud concurrency"
+    },
+    {
+      "slug": "seven-golden-production-templates-kronvex",
+      "issueNumber": 12,
+      "title": "7 Golden Templates: SaaS, Web, Rust, Mobile, Cloud & AI",
+      "excerpt": "Inside KRONVEX’s 7 Apache-2.0 Templates: Next.js 16 SaaS, Astro 5 Web, Tauri v2 Desktop, Expo 53 Mobile, Hono 4 Cloud, Agentic RAG AI & UI kit.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-31",
+      "readingMinutes": 7,
+      "diagramType": "golden-templates",
+      "coverAlt": "Precision modular dark titanium blocks aligned in cyan rim lighting symbolizing KRONVEX Golden Templates"
+    },
+    {
+      "slug": "information-theory-shannon-entropy-ai-context",
+      "issueNumber": 11,
+      "title": "Information Theory for AI: Shannon Entropy & Context",
+      "excerpt": "How Shannon entropy H(X) powers modern AI engineering: separating high-value signal from repetitive terminal noise, lossless hash recall, and secret detection.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-30",
+      "readingMinutes": 7,
+      "diagramType": "shannon-entropy",
+      "coverAlt": "Luminous cyan and violet mathematical lattice and wave interference geometry on obsidian"
+    },
+    {
+      "slug": "inside-model-context-protocol-mcp-agents",
+      "issueNumber": 10,
+      "title": "Inside Model Context Protocol (MCP): Safe AI Agents",
+      "excerpt": "A complete guide to the Model Context Protocol (MCP): stdio vs Streamable HTTP transports, read-only annotations, origin guards & poisoning defense.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-29",
+      "readingMinutes": 7,
+      "diagramType": "mcp-protocol",
+      "coverAlt": "Optical glass neural lens focusing cyan and emerald light beams on a dark slate architectural plane"
+    },
     {
       "slug": "mojo-explained-python-ergonomics-gpu-speed",
       "issueNumber": 9,
